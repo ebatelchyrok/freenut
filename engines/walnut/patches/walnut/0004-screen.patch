@@ -1,0 +1,81 @@
+diff --git a/third_party/blink/renderer/core/css/media_values.cc b/third_party/blink/renderer/core/css/media_values.cc
+--- a/third_party/blink/renderer/core/css/media_values.cc
++++ b/third_party/blink/renderer/core/css/media_values.cc
+@@ -30,6 +30,7 @@
+ #include "third_party/blink/renderer/platform/widget/frame_widget.h"
+ #include "ui/base/mojom/window_show_state.mojom-blink.h"
+ #include "ui/display/screen_info.h"
++#include "third_party/walnut/walnut_fingerprint.h"
+ 
+ namespace blink {
+ 
+@@ -167,6 +168,9 @@ int MediaValues::CalculateDeviceWidth(LocalFrame* frame) {
+   const display::ScreenInfo& screen_info =
+       frame->GetPage()->GetChromeClient().GetScreenInfo(*frame);
+   int device_width = screen_info.rect.width();
++  if (const walnut::Fingerprint* wfp = walnut::Get(); wfp && wfp->screen_width) {
++    device_width = *wfp->screen_width;
++  }
+   if (frame->GetSettings()->GetReportScreenSizeInPhysicalPixelsQuirk()) {
+     device_width = static_cast<int>(
+         lroundf(device_width * screen_info.device_scale_factor));
+@@ -179,6 +183,10 @@ int MediaValues::CalculateDeviceHeight(LocalFrame* frame) {
+   const display::ScreenInfo& screen_info =
+       frame->GetPage()->GetChromeClient().GetScreenInfo(*frame);
+   int device_height = screen_info.rect.height();
++  if (const walnut::Fingerprint* wfp = walnut::Get();
++      wfp && wfp->screen_height) {
++    device_height = *wfp->screen_height;
++  }
+   if (frame->GetSettings()->GetReportScreenSizeInPhysicalPixelsQuirk()) {
+     device_height = static_cast<int>(
+         lroundf(device_height * screen_info.device_scale_factor));
+diff --git a/third_party/blink/renderer/core/frame/screen.cc b/third_party/blink/renderer/core/frame/screen.cc
+--- a/third_party/blink/renderer/core/frame/screen.cc
++++ b/third_party/blink/renderer/core/frame/screen.cc
+@@ -38,6 +38,7 @@
+ #include "third_party/blink/renderer/core/page/chrome_client.h"
+ #include "ui/display/screen_info.h"
+ #include "ui/display/screen_infos.h"
++#include "third_party/walnut/walnut_fingerprint.h"
+ 
+ namespace blink {
+ 
+@@ -109,6 +110,10 @@ unsigned Screen::colorDepth() const {
+   if (!DomWindow()) {
+     return unknown_color_depth;
+   }
++  if (const walnut::Fingerprint* wfp = walnut::Get();
++      wfp && wfp->color_depth && *wfp->color_depth > 0) {
++    return static_cast<unsigned>(*wfp->color_depth);
++  }
+   return GetScreenInfo().depth == 0
+              ? unknown_color_depth
+              : base::saturated_cast<unsigned>(GetScreenInfo().depth);
+@@ -166,6 +171,10 @@ bool Screen::isExtended() const {
+     return false;
+   }
+ 
++  if (const walnut::Fingerprint* wfp = walnut::Get();
++      wfp && wfp->screen_is_extended) {
++    return *wfp->screen_is_extended;
++  }
+   return GetScreenInfo().is_extended;
+ }
+ 
+@@ -175,6 +184,15 @@ gfx::Rect Screen::GetRect(bool available) const {
+   LocalFrame* frame = DomWindow()->GetFrame();
+   const display::ScreenInfo& screen_info = GetScreenInfo();
+   gfx::Rect rect = available ? screen_info.available_rect : screen_info.rect;
++  // Walnut: report the profile's screen geometry (in DIPs, like Chrome).
++  if (const walnut::Fingerprint* wfp = walnut::Get();
++      wfp && wfp->screen_width && wfp->screen_height) {
++    rect = available ? gfx::Rect(wfp->avail_left.value_or(0),
++                                 wfp->avail_top.value_or(0),
++                                 wfp->avail_width.value_or(*wfp->screen_width),
++                                 wfp->avail_height.value_or(*wfp->screen_height))
++                     : gfx::Rect(*wfp->screen_width, *wfp->screen_height);
++  }
+   if (frame->GetSettings()->GetReportScreenSizeInPhysicalPixelsQuirk())
+     return gfx::ScaleToRoundedRect(rect, screen_info.device_scale_factor);
+   if (frame->GetDocument() && frame->GetDocument()->TextScaleMetaTagPresent()) {

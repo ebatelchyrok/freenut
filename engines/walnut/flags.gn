@@ -1,0 +1,27 @@
+# Walnut GN arguments. build.py concatenates ungoogled-chromium's flags.gn,
+# this file and the per-run options into out/<dir>/args.gn.
+#
+# Goal: a release build whose web-visible surface matches stock Google Chrome
+# of the same version. Everything that a page can observe (codecs, DRM key
+# systems, floating point behaviour) follows Chrome's official configuration.
+
+is_official_build=true
+is_debug=false
+is_component_build=false
+dcheck_always_on=false
+
+symbol_level=0
+blink_symbol_level=0
+v8_symbol_level=0
+
+# Chrome ships H.264/AAC/HEVC (platform decoders). Without these
+# MediaSource.isTypeSupported() and canPlayType() reveal a Chromium build.
+proprietary_codecs=true
+ffmpeg_branding="Chrome"
+rtc_use_h264=true
+
+# Thorium-derived performance options (see patches/thorium/). Defaults keep
+# stock code generation; build.py --x86-level/--o3 change them.
+walnut_optimize_o3=false
+walnut_x86_level=""
+walnut_thinlto_import_instr_limit=0

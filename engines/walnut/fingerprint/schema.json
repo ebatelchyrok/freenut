@@ -1,0 +1,299 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/freenut/freenutbrowser/engines/walnut/fingerprint/schema.json",
+  "title": "Walnut fingerprint profile",
+  "description": "Read by third_party/walnut/walnut_fingerprint.h. Pass with --walnut-fingerprint=<file>. Every field is optional; a missing field keeps the real value. Values must describe one coherent device: the launcher (FreeNut) generates them per profile.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "seed": {
+      "description": "Profile seed for all deterministic noise. Decimal uint64 as a string (preferred, exact), any other string (hashed) or a number.",
+      "type": [
+        "string",
+        "integer"
+      ]
+    },
+    "userAgent": {
+      "description": "navigator.userAgent and the User-Agent header. Use Chrome's reduced format, e.g. 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36'.",
+      "type": "string"
+    },
+    "uaData": {
+      "description": "User-Agent Client Hints (navigator.userAgentData and Sec-CH-UA-* headers).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "brand": {
+          "description": "Main brand, e.g. 'Google Chrome' (the GREASE and 'Chromium' brands are kept).",
+          "type": "string"
+        },
+        "fullVersion": {
+          "description": "Full version, e.g. '156.0.8078.79'. Major version must match the binary.",
+          "type": "string"
+        },
+        "platform": {
+          "enum": [
+            "Windows",
+            "macOS",
+            "Linux",
+            "Chrome OS",
+            "Android"
+          ]
+        },
+        "platformVersion": {
+          "description": "Windows: '10.0.0' (Win10) or '13.0.0'..'19.0.0' (Win11); macOS: '15.5.0'; Linux: kernel version.",
+          "type": "string"
+        },
+        "architecture": {
+          "enum": [
+            "x86",
+            "arm",
+            ""
+          ]
+        },
+        "bitness": {
+          "enum": [
+            "64",
+            "32",
+            ""
+          ]
+        },
+        "model": {
+          "type": "string"
+        },
+        "mobile": {
+          "type": "boolean"
+        },
+        "wow64": {
+          "type": "boolean"
+        },
+        "formFactors": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "Desktop",
+              "Automotive",
+              "Mobile",
+              "Tablet",
+              "XR",
+              "EInk",
+              "Watch"
+            ]
+          }
+        }
+      }
+    },
+    "navigator": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "platform": {
+          "description": "navigator.platform: 'Win32', 'MacIntel', 'Linux x86_64'.",
+          "type": "string"
+        },
+        "hardwareConcurrency": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        },
+        "deviceMemory": {
+          "description": "navigator.deviceMemory. Chrome desktop reports a power of two between 2 and 32.",
+          "enum": [
+            2,
+            4,
+            8,
+            16,
+            32
+          ]
+        },
+        "maxTouchPoints": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32
+        },
+        "hideWebdriver": {
+          "description": "Keep navigator.webdriver false even when automation switches are present. Default true.",
+          "type": "boolean"
+        }
+      }
+    },
+    "screen": {
+      "description": "window.screen and CSS device-width/height media queries, in CSS pixels. devicePixelRatio is set by the launcher with --force-device-scale-factor.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 320
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 240
+        },
+        "availLeft": {
+          "type": "integer"
+        },
+        "availTop": {
+          "type": "integer"
+        },
+        "availWidth": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "availHeight": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "colorDepth": {
+          "enum": [
+            24,
+            30,
+            32,
+            48
+          ]
+        },
+        "isExtended": {
+          "type": "boolean"
+        }
+      }
+    },
+    "timezone": {
+      "description": "IANA time zone for Date, Intl and the renderer's ICU default, e.g. 'Europe/Kyiv'. Should match the proxy exit.",
+      "type": "string"
+    },
+    "webgl": {
+      "description": "UNMASKED_VENDOR_WEBGL / UNMASKED_RENDERER_WEBGL. Must describe a GPU of the same vendor/class as the real one, otherwise rendering-based tests disagree.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "vendor": {
+          "type": "string"
+        },
+        "renderer": {
+          "type": "string"
+        }
+      }
+    },
+    "webgpu": {
+      "description": "GPUAdapterInfo fields.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "vendor": {
+          "type": "string"
+        },
+        "architecture": {
+          "type": "string"
+        },
+        "device": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "noise": {
+      "description": "Deterministic, seed-based noise. Repeated reads return identical values (unlike random-noise browsers).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "canvas": {
+          "description": "2D canvas getImageData/toDataURL/toBlob: +-1 on ~1/8 of edge pixels, solid areas untouched.",
+          "type": "boolean"
+        },
+        "audio": {
+          "description": "OfflineAudioContext rendering and AnalyserNode float data, ~1e-6 relative.",
+          "type": "boolean"
+        },
+        "clientRects": {
+          "description": "getClientRects/getBoundingClientRect scaling. Detectable by layout cross-checks; off by default.",
+          "type": "boolean"
+        },
+        "textMetrics": {
+          "description": "measureText and SVG text metrics scaling.",
+          "type": "boolean"
+        }
+      }
+    },
+    "fonts": {
+      "description": "Font family allowlist (case-insensitive). Families not listed behave as not installed. Generic families and the last-resort fallback are always available. Only list fonts that are installed on the host.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "speechVoices": {
+      "description": "speechSynthesis.getVoices() result.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "lang"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "lang": {
+            "type": "string"
+          },
+          "voiceURI": {
+            "type": "string"
+          },
+          "localService": {
+            "type": "boolean"
+          },
+          "default": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "battery": {
+      "description": "navigator.getBattery() values; constant for the session.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "charging": {
+          "type": "boolean"
+        },
+        "level": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "chargingTime": {
+          "description": "Seconds, negative = Infinity.",
+          "type": "number"
+        },
+        "dischargingTime": {
+          "description": "Seconds, negative = Infinity.",
+          "type": "number"
+        }
+      }
+    },
+    "keyboardLayout": {
+      "description": "navigator.keyboard.getLayoutMap(): 'us' reports a US QWERTY layout instead of the host layout.",
+      "enum": [
+        "us"
+      ]
+    },
+    "diskSizeBytes": {
+      "description": "Disk size used for storage quota (navigator.storage.estimate().quota).",
+      "type": [
+        "integer",
+        "string"
+      ]
+    },
+    "jsHeapSizeLimit": {
+      "description": "performance.memory.jsHeapSizeLimit.",
+      "type": [
+        "integer",
+        "string"
+      ]
+    }
+  }
+}

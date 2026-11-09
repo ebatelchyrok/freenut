@@ -1,0 +1,71 @@
+name: Build Walnut (trusted self-hosted Windows)
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'auto, pinned, or a supported ungoogled-chromium tag'
+        default: pinned
+        type: string
+      jobs:
+        description: 'Compiler jobs (0 = automatic)'
+        default: '0'
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: walnut-self-hosted-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  walnut:
+    # Never run fork PRs, arbitrary branches, or untrusted code on a persistent machine.
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: [self-hosted, Windows, X64, walnut]
+    timeout-minutes: 7200
+    env:
+      WALNUT_WORK: ${{ vars.WALNUT_WORK_DIR || 'C:\walnut-ci\work' }}
+      WALNUT_DIST: ${{ vars.WALNUT_DIST_DIR || 'C:\walnut-ci\dist' }}
+      WALNUT_VERSION: ${{ inputs.version }}
+      WALNUT_JOBS: ${{ inputs.jobs }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate runner inputs and available storage
+        shell: pwsh
+        run: |
+          if ($env:WALNUT_JOBS -notmatch '^\d{1,3}$' -or [int]$env:WALNUT_JOBS -gt 256) { throw 'jobs must be 0-256' }
+          if ($env:WALNUT_VERSION -notmatch '^(auto|pinned|[0-9][0-9A-Za-z._-]{0,40})$') { throw 'Invalid version' }
+          New-Item -ItemType Directory -Force -Path $env:WALNUT_WORK, $env:WALNUT_DIST | Out-Null
+          $root = [System.IO.Path]::GetPathRoot((Resolve-Path $env:WALNUT_WORK).Path)
+          $free = [System.IO.DriveInfo]::new($root).AvailableFreeSpace / 1GB
+          Write-Host ("Work drive free space: {0:N1} GiB. A clean Chromium build typically needs 100 GB or more." -f $free)
+          if ($free -lt 40) { throw 'Less than 40 GiB free; preserve existing sources and free space before retrying.' }
+      - name: Build and retain sources for incremental retries
+        id: build
+        shell: pwsh
+        run: |
+          $events = Join-Path $env:WALNUT_WORK 'ci-events.jsonl'
+          py -3 engines/walnut/autobuild.py build --work-dir "$env:WALNUT_WORK" --install-root "$env:WALNUT_DIST" --version "$env:WALNUT_VERSION" --jobs "$env:WALNUT_JOBS" --profile lean --keep-sources --json | Tee-Object -FilePath $events
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $done = @(Get-Content $events | ForEach-Object { try { $_ | ConvertFrom-Json } catch {} } | Where-Object { $_.type -eq 'done' }) | Select-Object -Last 1
+          if (-not $done.path) { throw 'No installed version reported by builder' }
+          $dir = [System.IO.Path]::GetFullPath($done.path)
+          $root = [System.IO.Path]::GetFullPath($env:WALNUT_DIST).TrimEnd('\') + '\'
+          if (-not $dir.StartsWith($root, [System.StringComparison]::OrdinalIgnoreCase) -or -not (Test-Path $dir)) { throw 'Unexpected installed path' }
+          "directory=$dir" >> $env:GITHUB_OUTPUT
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: walnut-log-${{ github.run_id }}
+          path: ${{ env.WALNUT_WORK }}\build.log
+          if-no-files-found: warn
+          retention-days: 3
+      - name: Upload installed Walnut tree
+        if: success()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Walnut-Windows-${{ github.run_id }}
+          path: ${{ steps.build.outputs.directory }}
+          if-no-files-found: error
+          retention-days: 3

@@ -1,0 +1,43 @@
+Walnut, the Chromium engine of FreeNut Browser
+Copyright (C) FreeNut Browser contributors
+
+Walnut's own work in this directory (patches/walnut/, build.py, flags.gn,
+tools/, tests/ and fingerprint/) is licensed under the GNU Affero General
+Public License v3.0 or later, like the rest of FreeNut. See ../../LICENSE.
+patches/walnut/0001-walnut-core.patch adds the same license text to the
+Chromium tree as third_party/walnut/LICENSE.
+
+A Walnut build is made from, and contains, the following third-party work.
+
+Chromium (https://www.chromium.org)
+  Copyright The Chromium Authors. BSD-3-Clause license, plus the licenses of
+  its third-party components, which every build lists at chrome://credits.
+
+ungoogled-chromium (https://github.com/ungoogled-software/ungoogled-chromium)
+  Copyright The ungoogled-chromium Authors. BSD-3-Clause license.
+  Its patches, pruning list and domain substitution are applied unchanged.
+
+Cromite (https://github.com/uazo/cromite)
+  Copyright uazo and the Cromite contributors, and csagan5 and the Bromite
+  contributors. GNU General Public License v3.0.
+  patches/cromite/ holds modified ports of Cromite patches. Each one names
+  its origin and keeps the license that patch carries upstream:
+    override-navigator-language.patch    GPL-3.0-only
+    svg-text-metrics-noise.patch         GPL-3.0-only
+    windows-wheel-and-text-tuner.patch   GPL-2.0-or-later
+
+Thorium (https://github.com/Alex313031/thorium)
+  Copyright Alex313031 and the Thorium contributors. BSD-3-Clause license.
+  patches/thorium/compiler-optimizations.patch is derived from Thorium's
+  compiler configuration.
+
+A Walnut build therefore combines BSD-3-Clause code, GPL-3.0 code (the
+Cromite ports) and AGPL-3.0-or-later code (Walnut's patches). Section 13 of
+the GNU GPL v3 and of the GNU AGPL v3 permits this combination; each part
+keeps its own license. Whoever distributes Walnut binaries has to offer the
+corresponding source: this directory at the same revision, together with the
+Chromium and ungoogled-chromium versions named in VERSIONS.ini.
+
+Walnut is not affiliated with or endorsed by Google, the Chromium project,
+ungoogled-chromium, Cromite or Thorium. Chrome and Google Chrome are
+trademarks of Google LLC.

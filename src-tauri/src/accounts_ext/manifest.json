@@ -1,0 +1,85 @@
+{
+  "manifest_version": 2,
+  "name": "FreeNut Assistant",
+  "version": "1.3.0",
+  "description": "Accounts, passwords, 2FA codes, mail aliases and a robust selector helper for this FreeNut profile.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "accounts@freenut.local",
+      "strict_min_version": "115.0"
+    }
+  },
+  "permissions": [
+    "activeTab",
+    "menus",
+    "clipboardWrite",
+    "storage",
+    "proxy",
+    "http://127.0.0.1/*",
+    "webNavigation"
+  ],
+  "icons": {
+    "48": "icon.svg",
+    "96": "icon.svg"
+  },
+  "browser_action": {
+    "default_title": "FreeNut Assistant",
+    "default_popup": "popup.html",
+    "default_icon": "icon.svg"
+  },
+  "background": {
+    "scripts": [
+      "data.js",
+      "compat.js",
+      "totp.js",
+      "gen.js",
+      "fill.js",
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "capture.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "selectors.js",
+        "pick.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "frame-diagnostics.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "commands": {
+    "_execute_browser_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+L"
+      },
+      "description": "Open FreeNut Assistant"
+    }
+  }
+}

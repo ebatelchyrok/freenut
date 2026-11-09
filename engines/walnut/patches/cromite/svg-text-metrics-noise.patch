@@ -1,0 +1,102 @@
+Walnut port of the SVG part of "Multiple fingerprinting mitigations"
+(build/patches/Multiple-fingerprinting-mitigations.patch, Cromite
+153.0.8010.37, by csagan5 <32685696+csagan5@users.noreply.github.com>, SVG
+noise credited to uazo).
+
+Modified for Walnut in 2026: the factors come from Walnut's per-profile
+text metrics noise (walnut/0008) instead of Cromite's random ones.
+
+License: GPL-3.0-only - https://spdx.org/licenses/GPL-3.0-only.html
+---
+diff --git a/third_party/blink/renderer/core/svg/svg_text_content_element.cc b/third_party/blink/renderer/core/svg/svg_text_content_element.cc
+--- a/third_party/blink/renderer/core/svg/svg_text_content_element.cc
++++ b/third_party/blink/renderer/core/svg/svg_text_content_element.cc
+@@ -39,11 +39,26 @@
+ #include "third_party/blink/renderer/platform/bindings/exception_state.h"
+ #include "third_party/blink/renderer/platform/heap/garbage_collected.h"
+ #include "third_party/blink/renderer/platform/instrumentation/use_counter.h"
++#include "third_party/blink/renderer/platform/runtime_enabled_features.h"
+ 
+ namespace blink {
+ 
+ namespace {
+ 
++// Text metrics noise for SVG (from Cromite), reusing the per-document factors
++// of the measureText noise patch.
++float TextNoiseX(Document& document) {
++  return RuntimeEnabledFeatures::FingerprintingCanvasMeasureTextNoiseEnabled()
++             ? static_cast<float>(document.GetNoiseFactorX())
++             : 1.0f;
++}
++
++float TextNoiseY(Document& document) {
++  return RuntimeEnabledFeatures::FingerprintingCanvasMeasureTextNoiseEnabled()
++             ? static_cast<float>(document.GetNoiseFactorY())
++             : 1.0f;
++}
++
+ bool IsNGTextOrInline(const LayoutObject* object) {
+   return object &&
+          (object->IsSVGText() || object->IsInLayoutNGInlineFormattingContext());
+@@ -116,8 +131,9 @@ float SVGTextContentElement::getComputedTextLength() {
+   if (IsNGTextOrInline(layout_object)) {
+     SvgTextQuery query(*layout_object);
+     return NoopWillBeInvScaleScalar(
+-        query.SubStringLength(0, query.NumberOfCharacters()),
+-        layout_object->StyleRef().EffectiveZoom());
++               query.SubStringLength(0, query.NumberOfCharacters()),
++               layout_object->StyleRef().EffectiveZoom()) *
++           TextNoiseX(GetDocument());
+   }
+   return 0;
+ }
+@@ -144,8 +160,9 @@ float SVGTextContentElement::getSubStringLength(
+   auto* layout_object = GetLayoutObject();
+   if (IsNGTextOrInline(layout_object)) {
+     return NoopWillBeInvScaleScalar(
+-        SvgTextQuery(*layout_object).SubStringLength(charnum, nchars),
+-        layout_object->StyleRef().EffectiveZoom());
++               SvgTextQuery(*layout_object).SubStringLength(charnum, nchars),
++               layout_object->StyleRef().EffectiveZoom()) *
++           TextNoiseX(GetDocument());
+   }
+   return 0;
+ }
+@@ -170,6 +187,7 @@ SVGPointTearOff* SVGTextContentElement::getStartPositionOfChar(
+     point = NoopWillBeInvScalePoint(
+         SvgTextQuery(*layout_object).StartPositionOfCharacter(charnum),
+         layout_object->StyleRef().EffectiveZoom());
++    point.Scale(TextNoiseX(GetDocument()), TextNoiseY(GetDocument()));
+   }
+   return SVGPointTearOff::CreateDetached(point);
+ }
+@@ -194,6 +212,7 @@ SVGPointTearOff* SVGTextContentElement::getEndPositionOfChar(
+     point = NoopWillBeInvScalePoint(
+         SvgTextQuery(*layout_object).EndPositionOfCharacter(charnum),
+         layout_object->StyleRef().EffectiveZoom());
++    point.Scale(TextNoiseX(GetDocument()), TextNoiseY(GetDocument()));
+   }
+   return SVGPointTearOff::CreateDetached(point);
+ }
+@@ -218,6 +237,7 @@ SVGRectTearOff* SVGTextContentElement::getExtentOfChar(
+     rect = NoopWillBeInvScaleRect(
+         SvgTextQuery(*layout_object).ExtentOfCharacter(charnum),
+         layout_object->StyleRef().EffectiveZoom());
++    rect.Scale(TextNoiseX(GetDocument()), TextNoiseY(GetDocument()));
+   }
+   return SVGRectTearOff::CreateDetached(rect);
+ }
+@@ -252,8 +272,11 @@ int SVGTextContentElement::getCharNumAtPosition(const DOMPointInit* point) {
+                                             DocumentUpdateReason::kJavaScript);
+   auto* layout_object = GetLayoutObject();
+   if (IsNGTextOrInline(layout_object)) {
+-    const gfx::PointF local_point(ClampTo<float>(point->x()),
+-                                  ClampTo<float>(point->y()));
++    gfx::PointF local_point(ClampTo<float>(point->x()),
++                            ClampTo<float>(point->y()));
++    // Map back through the noise so hit testing stays consistent.
++    local_point.Scale(1.0f / TextNoiseX(GetDocument()),
++                      1.0f / TextNoiseY(GetDocument()));
+     const gfx::PointF query_point = NoopWillBeScalePoint(
+         local_point, layout_object->StyleRef().EffectiveZoom());
+     return SvgTextQuery(*layout_object).CharacterNumberAtPosition(query_point);

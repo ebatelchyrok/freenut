@@ -1,0 +1,5 @@
+{
+  "_comment": "Which patches the on-demand build may skip when upstream drifted too far. Everything not listed as optional is required: a build without it would leak a different fingerprint than the profile asks for. Patterns are fnmatch against names in patches/series.",
+  "optional": ["cromite/*", "thorium/*"],
+  "max_fuzz": 2
+}

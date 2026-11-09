@@ -1,0 +1,16 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name={{name}}
+Name[en]={{name}}
+GenericName=Web Browser
+X-GNOME-FullName=FreeNut Browser
+Comment=Free open-source anti-detect browser with built-in automation
+Exec={{exec}} %u
+Icon={{icon}}
+StartupNotify=true
+NoDisplay=false
+Categories=Network;WebBrowser;
+MimeType=x-scheme-handler/http;x-scheme-handler/https;text/html;application/xhtml+xml;
+StartupWMClass={{exec}}
+Keywords=browser;web;internet;antidetect;automation;

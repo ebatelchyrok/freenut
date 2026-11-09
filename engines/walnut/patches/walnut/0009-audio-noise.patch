@@ -1,0 +1,80 @@
+diff --git a/third_party/blink/renderer/modules/webaudio/offline_audio_context.cc b/third_party/blink/renderer/modules/webaudio/offline_audio_context.cc
+--- a/third_party/blink/renderer/modules/webaudio/offline_audio_context.cc
++++ b/third_party/blink/renderer/modules/webaudio/offline_audio_context.cc
+@@ -49,6 +49,7 @@
+ #include "third_party/blink/renderer/platform/wtf/cross_thread_functional.h"
+ #include "third_party/blink/renderer/platform/wtf/math_extras.h"
+ #include "third_party/blink/renderer/platform/wtf/text/strcat.h"
++#include "third_party/walnut/walnut_fingerprint.h"
+ 
+ namespace blink {
+ 
+@@ -442,6 +443,23 @@ void OfflineAudioContext::FireCompletionEvent() {
+       return;
+     }
+ 
++    // Walnut: deterministic audio noise (OfflineAudioContext fingerprints).
++    if (const walnut::Fingerprint* wfp = walnut::Get();
++        wfp && wfp->audio_noise) {
++      for (unsigned channel = 0; channel < rendered_buffer->numberOfChannels();
++           ++channel) {
++        NotShared<DOMFloat32Array> data =
++            rendered_buffer->getChannelData(channel);
++        if (!data) {
++          continue;
++        }
++        base::span<float> samples = data->AsSpan();
++        for (size_t i = 0; i < samples.size(); ++i) {
++          samples[i] = walnut::PerturbAudioSample(wfp->seed, i, samples[i]);
++        }
++      }
++    }
++
+     // Call the offline rendering completion event listener and resolve the
+     // promise too.
+     DispatchEvent(*OfflineAudioCompletionEvent::Create(rendered_buffer));
+diff --git a/third_party/blink/renderer/modules/webaudio/realtime_analyser.cc b/third_party/blink/renderer/modules/webaudio/realtime_analyser.cc
+--- a/third_party/blink/renderer/modules/webaudio/realtime_analyser.cc
++++ b/third_party/blink/renderer/modules/webaudio/realtime_analyser.cc
+@@ -37,6 +37,7 @@
+ #include "third_party/blink/renderer/platform/audio/audio_utilities.h"
+ #include "third_party/blink/renderer/platform/audio/vector_math.h"
+ #include "third_party/blink/renderer/platform/wtf/math_extras.h"
++#include "third_party/walnut/walnut_fingerprint.h"
+ 
+ namespace blink {
+ 
+@@ -125,10 +126,16 @@ void RealtimeAnalyser::GetFloatFrequencyData(DOMFloat32Array* destination_array,
+   const size_t len = std::min(source_length, destination_array->length());
+   if (len > 0) {
+     base::span<float> destination = destination_array->AsSpan();
++    const walnut::Fingerprint* wfp = walnut::Get();
++    const bool walnut_noise = wfp && wfp->audio_noise;
+     for (unsigned i = 0; i < len; ++i) {
+       const float linear_value = magnitude_buffer_[i];
+       const double db_mag = audio_utilities::LinearToDecibels(linear_value);
+       destination[i] = static_cast<float>(db_mag);
++      if (walnut_noise) {
++        destination[i] =
++            walnut::PerturbAudioSample(wfp->seed, i, destination[i]);
++      }
+     }
+   }
+ }
+@@ -189,11 +196,16 @@ void RealtimeAnalyser::GetFloatTimeDomainData(
+     const unsigned write_index = GetWriteIndex();
+ 
+     base::span<float> destination = destination_array->AsSpan();
++    const walnut::Fingerprint* wfp = walnut::Get();
++    const bool walnut_noise = wfp && wfp->audio_noise;
+     for (unsigned i = 0; i < len; ++i) {
+       // Buffer access is protected due to modulo operation.
+       float value =
+           input_buffer_[(i + write_index - fft_size + kInputBufferSize) %
+                         kInputBufferSize];
++      if (walnut_noise) {
++        value = walnut::PerturbAudioSample(wfp->seed, i, value);
++      }
+ 
+       destination[i] = value;
+     }

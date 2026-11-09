@@ -1,0 +1,268 @@
+{
+  "seed": "4402957716630018813",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+  "uaData": {
+    "brand": "Google Chrome",
+    "fullVersion": "156.0.8078.79",
+    "platform": "macOS",
+    "platformVersion": "15.5.0",
+    "architecture": "arm",
+    "bitness": "64",
+    "model": "",
+    "mobile": false,
+    "wow64": false,
+    "formFactors": [
+      "Desktop"
+    ]
+  },
+  "navigator": {
+    "platform": "MacIntel",
+    "hardwareConcurrency": 8,
+    "deviceMemory": 8,
+    "maxTouchPoints": 0,
+    "hideWebdriver": true
+  },
+  "screen": {
+    "width": 1470,
+    "height": 956,
+    "availLeft": 0,
+    "availTop": 37,
+    "availWidth": 1470,
+    "availHeight": 919,
+    "colorDepth": 30,
+    "isExtended": false
+  },
+  "timezone": "America/New_York",
+  "webgl": {
+    "vendor": "Google Inc. (Apple)",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)"
+  },
+  "webgpu": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "",
+    "description": ""
+  },
+  "noise": {
+    "canvas": true,
+    "audio": true,
+    "clientRects": false,
+    "textMetrics": true
+  },
+  "fonts": [
+    "American Typewriter",
+    "Andale Mono",
+    "Apple Color Emoji",
+    "Apple SD Gothic Neo",
+    "Arial",
+    "Arial Black",
+    "Arial Narrow",
+    "Arial Rounded MT Bold",
+    "Arial Unicode MS",
+    "Avenir",
+    "Avenir Next",
+    "Avenir Next Condensed",
+    "Baskerville",
+    "Big Caslon",
+    "Bradley Hand",
+    "Brush Script MT",
+    "Chalkboard",
+    "Chalkboard SE",
+    "Chalkduster",
+    "Charter",
+    "Cochin",
+    "Comic Sans MS",
+    "Copperplate",
+    "Courier",
+    "Courier New",
+    "Didot",
+    "DIN Alternate",
+    "DIN Condensed",
+    "Futura",
+    "Geneva",
+    "Georgia",
+    "Gill Sans",
+    "Helvetica",
+    "Helvetica Neue",
+    "Herculanum",
+    "Hiragino Sans",
+    "Hoefler Text",
+    "Impact",
+    "Lucida Grande",
+    "Luminari",
+    "Marker Felt",
+    "Menlo",
+    "Microsoft Sans Serif",
+    "Monaco",
+    "Noteworthy",
+    "Optima",
+    "Palatino",
+    "Papyrus",
+    "Phosphate",
+    "PingFang SC",
+    "Rockwell",
+    "Savoye LET",
+    "SignPainter",
+    "Skia",
+    "Snell Roundhand",
+    "Tahoma",
+    "Times",
+    "Times New Roman",
+    "Trattatello",
+    "Trebuchet MS",
+    "Verdana",
+    "Zapfino"
+  ],
+  "speechVoices": [
+    {
+      "name": "Samantha",
+      "lang": "en-US",
+      "localService": true,
+      "default": true
+    },
+    {
+      "name": "Daniel",
+      "lang": "en-GB",
+      "localService": true
+    },
+    {
+      "name": "Karen",
+      "lang": "en-AU",
+      "localService": true
+    },
+    {
+      "name": "Moira",
+      "lang": "en-IE",
+      "localService": true
+    },
+    {
+      "name": "Rishi",
+      "lang": "en-IN",
+      "localService": true
+    },
+    {
+      "name": "Tessa",
+      "lang": "en-ZA",
+      "localService": true
+    },
+    {
+      "name": "Thomas",
+      "lang": "fr-FR",
+      "localService": true
+    },
+    {
+      "name": "Anna",
+      "lang": "de-DE",
+      "localService": true
+    },
+    {
+      "name": "Milena",
+      "lang": "ru-RU",
+      "localService": true
+    },
+    {
+      "name": "Google Deutsch",
+      "lang": "de-DE",
+      "localService": false
+    },
+    {
+      "name": "Google US English",
+      "lang": "en-US",
+      "localService": false
+    },
+    {
+      "name": "Google UK English Female",
+      "lang": "en-GB",
+      "localService": false
+    },
+    {
+      "name": "Google UK English Male",
+      "lang": "en-GB",
+      "localService": false
+    },
+    {
+      "name": "Google español",
+      "lang": "es-ES",
+      "localService": false
+    },
+    {
+      "name": "Google español de Estados Unidos",
+      "lang": "es-US",
+      "localService": false
+    },
+    {
+      "name": "Google français",
+      "lang": "fr-FR",
+      "localService": false
+    },
+    {
+      "name": "Google हिन्दी",
+      "lang": "hi-IN",
+      "localService": false
+    },
+    {
+      "name": "Google Bahasa Indonesia",
+      "lang": "id-ID",
+      "localService": false
+    },
+    {
+      "name": "Google italiano",
+      "lang": "it-IT",
+      "localService": false
+    },
+    {
+      "name": "Google 日本語",
+      "lang": "ja-JP",
+      "localService": false
+    },
+    {
+      "name": "Google 한국의",
+      "lang": "ko-KR",
+      "localService": false
+    },
+    {
+      "name": "Google Nederlands",
+      "lang": "nl-NL",
+      "localService": false
+    },
+    {
+      "name": "Google polski",
+      "lang": "pl-PL",
+      "localService": false
+    },
+    {
+      "name": "Google português do Brasil",
+      "lang": "pt-BR",
+      "localService": false
+    },
+    {
+      "name": "Google русский",
+      "lang": "ru-RU",
+      "localService": false
+    },
+    {
+      "name": "Google 普通话（中国大陆）",
+      "lang": "zh-CN",
+      "localService": false
+    },
+    {
+      "name": "Google 粤語（香港）",
+      "lang": "zh-HK",
+      "localService": false
+    },
+    {
+      "name": "Google 國語（臺灣）",
+      "lang": "zh-TW",
+      "localService": false
+    }
+  ],
+  "battery": {
+    "charging": false,
+    "level": 0.87,
+    "chargingTime": -1,
+    "dischargingTime": -1
+  },
+  "keyboardLayout": "us",
+  "diskSizeBytes": "494384795648",
+  "jsHeapSizeLimit": 4294705152
+}

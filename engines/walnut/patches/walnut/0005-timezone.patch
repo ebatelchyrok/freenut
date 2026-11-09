@@ -1,0 +1,67 @@
+diff --git a/third_party/blink/renderer/core/timezone/timezone_controller.cc b/third_party/blink/renderer/core/timezone/timezone_controller.cc
+--- a/third_party/blink/renderer/core/timezone/timezone_controller.cc
++++ b/third_party/blink/renderer/core/timezone/timezone_controller.cc
+@@ -29,6 +29,7 @@
+ #include "third_party/blink/renderer/platform/wtf/text/unicode_string.h"
+ #include "third_party/blink/renderer/platform/wtf/wtf.h"
+ #include "third_party/icu/source/i18n/unicode/timezone.h"
++#include "third_party/walnut/walnut_fingerprint.h"
+ #include "v8/include/v8.h"
+ 
+ namespace blink {
+@@ -40,6 +41,14 @@ namespace {
+ // no later than January 2025.
+ BASE_FEATURE(kLazyBlinkTimezoneInit, base::FEATURE_DISABLED_BY_DEFAULT);
+ 
++// Walnut: the profile time zone acts as the host time zone of the renderer.
++String WalnutTimeZone() {
++  const walnut::Fingerprint* wfp = walnut::Get();
++  return wfp && wfp->timezone && !wfp->timezone->empty()
++             ? String::FromUtf8(*wfp->timezone)
++             : String();
++}
++
+ // Notify V8 that the date/time configuration of the system might have changed.
+ void NotifyTimezoneChangeToV8(v8::Isolate* isolate) {
+   DCHECK(isolate);
+@@ -105,6 +114,13 @@ TimeZoneController::~TimeZoneController() = default;
+ 
+ // static
+ void TimeZoneController::Init() {
++  if (const String walnut_timezone = WalnutTimeZone();
++      !walnut_timezone.empty()) {
++    base::AutoLock locker(instance().lock_);
++    if (SetIcuTimeZoneAndNotifyV8(walnut_timezone)) {
++      instance().host_timezone_id_ = walnut_timezone;
++    }
++  }
+   if (base::CommandLine::ForCurrentProcess()->HasSwitch(
+           blink::switches::kTopChromeWebUI) &&
+       base::FeatureList::IsEnabled(features::kWebUIBypassMojoConnections)) {
+@@ -248,9 +264,14 @@ bool TimeZoneController::SetIcuTimeZoneAndNotifyV8(const String& timezone_id) {
+   return true;
+ }
+ 
+-void TimeZoneController::OnTimeZoneChange(const String& timezone_id) {
++void TimeZoneController::OnTimeZoneChange(const String& host_timezone_id) {
+   DCHECK(IsMainThread());
+ 
++  // Walnut: ignore the real host time zone when the profile pins one.
++  const String walnut_timezone = WalnutTimeZone();
++  const String& timezone_id =
++      walnut_timezone.empty() ? host_timezone_id : walnut_timezone;
++
+   base::AutoLock locker(instance().lock_);
+ 
+   // Remember requested timezone id so we can set it when timezone
+@@ -265,7 +286,9 @@ const String& TimeZoneController::GetHostTimezoneId() {
+   lock_.AssertAcquired();
+   if (host_timezone_id_.IsNull()) {
+     CHECK(base::FeatureList::IsEnabled(kLazyBlinkTimezoneInit));
+-    host_timezone_id_ = GetCurrentTimezoneId();
++    const String walnut_timezone = WalnutTimeZone();
++    host_timezone_id_ =
++        walnut_timezone.empty() ? GetCurrentTimezoneId() : walnut_timezone;
+   }
+   return host_timezone_id_;
+ }

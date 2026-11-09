@@ -1,0 +1,61 @@
+diff --git a/third_party/blink/renderer/platform/fonts/font_cache.cc b/third_party/blink/renderer/platform/fonts/font_cache.cc
+--- a/third_party/blink/renderer/platform/fonts/font_cache.cc
++++ b/third_party/blink/renderer/platform/fonts/font_cache.cc
+@@ -73,6 +73,7 @@
+ #include "third_party/blink/renderer/platform/wtf/vector.h"
+ #include "third_party/blink/renderer/platform/wtf/wtf.h"
+ #include "ui/gfx/font_list.h"
++#include "third_party/walnut/walnut_fingerprint.h"
+ 
+ #if BUILDFLAG(IS_WIN)
+ #include "third_party/skia/include/ports/SkTypeface_win.h"
+@@ -153,12 +154,49 @@ const FontPlatformData* FontCache::SystemFontPlatformData(
+ }
+ #endif
+ 
++namespace {
++
++// Walnut: fonts outside the profile's allowlist behave as if they were not
++// installed. This covers CSS font-family, local() and document.fonts.check(),
++// while glyph fallback for missing characters keeps working.
++bool WalnutFontAllowed(const AtomicString& family, bool unique_name) {
++  const walnut::Fingerprint* wfp = walnut::Get();
++  if (!wfp || !wfp->fonts || family.empty()) {
++    return true;
++  }
++  // Generic and last-resort families must always resolve, otherwise pages
++  // render without text.
++  static constexpr std::string_view kAlwaysAllowed[] = {
++      "serif",      "sans-serif",      "monospace",       "cursive",
++      "fantasy",    "system-ui",       "math",            "emoji",
++      "fangsong",   "sans",            "arial",           "times new roman",
++      "courier new", "segoe ui",       "microsoft sans serif",
++      "ms ui gothic", "tahoma",        "helvetica",       "times",
++      "lucida grande", "dejavu sans",  "liberation sans", "noto sans"};
++  const std::string name = base::ToLowerASCII(family.Utf8());
++  for (std::string_view allowed : kAlwaysAllowed) {
++    if (name == allowed) {
++      return true;
++    }
++  }
++  return wfp->IsFontAllowed(name, unique_name);
++}
++
++}  // namespace
++
+ const FontPlatformData* FontCache::GetFontPlatformData(
+     const FontDescription& font_description,
+     const FontFaceCreationParams& creation_params,
+     AlternateFontName alternate_font_name) {
+   TRACE_EVENT0("fonts", "FontCache::GetFontPlatformData");
+ 
++  if (creation_params.CreationType() == kCreateFontByFamily &&
++      !WalnutFontAllowed(
++          creation_params.Family(),
++          alternate_font_name == AlternateFontName::kLocalUniqueFace)) {
++    return nullptr;
++  }
++
+ #if !BUILDFLAG(IS_MAC)
+   if (creation_params.CreationType() == kCreateFontByFamily &&
+       creation_params.Family() == font_family_names::kSystemUi) {

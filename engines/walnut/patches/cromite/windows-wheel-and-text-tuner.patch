@@ -1,0 +1,74 @@
+Walnut port of Cromite's "Prevent mouse wheel fingerprinting on Windows"
+and "Do not use Windows ClearType Text Tuner setting"
+(build/patches/Prevent-mouse-wheel-fingerprinting-on-Windows.patch and
+build/patches/Do-not-use-Windows-ClearType-Text-Tuner-setting.patch,
+Cromite 153.0.8010.37, by uazo <uazo@users.noreply.github.com>).
+
+Modified for Walnut in 2026: merged into one patch, the system wheel scroll
+settings are ignored as well, and ClearType's subpixel geometry is kept.
+
+License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
+---
+diff --git a/ui/events/blink/web_input_event_builders_win.cc b/ui/events/blink/web_input_event_builders_win.cc
+--- a/ui/events/blink/web_input_event_builders_win.cc
++++ b/ui/events/blink/web_input_event_builders_win.cc
+@@ -297,16 +297,23 @@ WebMouseWheelEvent WebMouseWheelEventBuilder::Build(
+   // |wheel_delta| is expressed in multiples or divisions of WHEEL_DELTA,
+   // divide this out here to get the number of wheel ticks.
+   float num_ticks = wheel_delta / WHEEL_DELTA;
++  // From Cromite (Prevent mouse wheel fingerprinting on Windows): report one
++  // wheel tick per event so that pages cannot measure wheel acceleration,
++  // high-resolution wheels or the user's "lines per notch" setting. The
++  // system scroll settings below are ignored for the same reason (walnut).
++  if (num_ticks > 0) {
++    num_ticks = 1;
++  } else if (num_ticks < 0) {
++    num_ticks = -1;
++  }
+   float scroll_delta = num_ticks;
+   if (horizontal_scroll) {
+     unsigned long scroll_chars = kDefaultScrollCharsPerWheelDelta;
+-    SystemParametersInfo(SPI_GETWHEELSCROLLCHARS, 0, &scroll_chars, 0);
+     TRACE_EVENT1("input", "WebMouseWheelEventBuilder::Build", "scroll_chars",
+                  scroll_chars);
+     scroll_delta *= static_cast<float>(scroll_chars);
+   } else {
+     unsigned long scroll_lines = kDefaultScrollLinesPerWheelDelta;
+-    SystemParametersInfo(SPI_GETWHEELSCROLLLINES, 0, &scroll_lines, 0);
+     TRACE_EVENT1("input", "WebMouseWheelEventBuilder::Build", "scroll_lines",
+                  scroll_lines);
+     if (scroll_lines == WHEEL_PAGESCROLL)
+diff --git a/ui/gfx/font_render_params_win.cc b/ui/gfx/font_render_params_win.cc
+--- a/ui/gfx/font_render_params_win.cc
++++ b/ui/gfx/font_render_params_win.cc
+@@ -82,8 +82,11 @@ class CachedFontRenderParams {
+     params_->hinting = FontRenderParams::HINTING_MEDIUM;
+     params_->subpixel_rendering = FontRenderParams::SUBPIXEL_RENDERING_NONE;
+ 
+-    BOOL enabled = false;
+-    if (SystemParametersInfo(SPI_GETFONTSMOOTHING, 0, &enabled, 0) && enabled) {
++    // From Cromite: font smoothing is always on (the Windows default), so a
++    // disabled system setting cannot be observed by pages. Unlike Cromite the
++    // ClearType geometry is kept: subpixel text is what default Windows
++    // installations render, and forcing grayscale would be the outlier.
++    if ((true)) {
+       params_->antialiasing = true;
+       params_->subpixel_positioning = true;
+ 
+diff --git a/ui/gfx/font_util_win.cc b/ui/gfx/font_util_win.cc
+--- a/ui/gfx/font_util_win.cc
++++ b/ui/gfx/font_util_win.cc
+@@ -54,6 +54,13 @@ TextParameters GetTextParameters() {
+ 
+ // static
+ base::win::RegKey FontUtilWin::GetTextSettingsRegistryKey(REGSAM access) {
++  // From Cromite (Do not use Windows ClearType Text Tuner setting): the
++  // per-user tuner values (contrast, gamma, pixel structure) change the
++  // rasterized glyphs and therefore canvas/text fingerprints. Always use the
++  // defaults instead.
++  if ((true)) {
++    return base::win::RegKey{};
++  }
+   DISPLAY_DEVICE display_device = {sizeof(DISPLAY_DEVICE)};
+   for (int i = 0; EnumDisplayDevices(nullptr, i, &display_device, 0); ++i) {
+     // TODO(scottmg): We only support the primary device currently.

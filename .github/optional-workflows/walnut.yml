@@ -1,0 +1,66 @@
+# Checks that the Walnut patch set still applies to the pinned Chromium and
+# ungoogled-chromium sources, validates the example fingerprints and runs the
+# engine's standalone C++ tests. The separate manual build-walnut-hosted.yml
+# attempts the full Windows build in checkpointed GitHub-hosted slices.
+
+name: Walnut
+
+# Pull requests reach this through pr-checks.yml.
+on:
+  workflow_call: {}
+  workflow_dispatch: {}
+  push:
+    branches:
+      - main
+    paths:
+      - "engines/walnut/**"
+      - ".github/workflows/walnut.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  # A called workflow sees its caller's `github.workflow`, so the literal
+  # prefix keeps this group apart from the caller's own.
+  group: walnut-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+
+jobs:
+  check:
+    name: Patches and engine tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: engines/walnut
+
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
+        with:
+          persist-credentials: false
+
+      # Downloads only the files the patches touch, not a Chromium checkout.
+      - name: Verify that the patch series applies
+        run: python3 tools/verify_patches.py
+
+      - name: Validate the example fingerprints
+        run: python3 tools/validate_profile.py fingerprint/examples/*.json
+
+      - name: Run the engine's C++ tests
+        run: bash tests/run_tests.sh
+
+  autobuilder-tests:
+    name: Autobuilder tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run offline Python unit tests
+        run: python -m unittest discover -s engines/walnut/tests -p 'test*.py'

@@ -1,0 +1,85 @@
+diff --git a/components/embedder_support/user_agent_utils.cc b/components/embedder_support/user_agent_utils.cc
+--- a/components/embedder_support/user_agent_utils.cc
++++ b/components/embedder_support/user_agent_utils.cc
+@@ -34,6 +34,7 @@
+ #include "net/http/http_util.h"
+ #include "third_party/blink/public/common/features.h"
+ #include "third_party/blink/public/common/user_agent/user_agent_metadata.h"
++#include "third_party/walnut/walnut_fingerprint.h"
+ 
+ #if BUILDFLAG(IS_WIN)
+ #include <windows.h>
+@@ -167,9 +168,22 @@ const blink::UserAgentBrandList GetUserAgentBrandList(
+   brand = version_info::GetProductName();
+ #endif
+ 
++  // Walnut: present the profile's brand (e.g. "Google Chrome") next to
++  // "Chromium", exactly like Chrome does. An empty brand means Chromium only.
++  std::string walnut_full_version = full_version;
++  if (const walnut::Fingerprint* wfp = walnut::Get()) {
++    if (wfp->ua_brand) {
++      brand = wfp->ua_brand->empty() ? std::nullopt
++                                     : std::optional<std::string>(*wfp->ua_brand);
++    }
++    if (wfp->ua_full_version) {
++      walnut_full_version = *wfp->ua_full_version;
++    }
++  }
++
+   std::string brand_version =
+       output_version_type == blink::UserAgentBrandVersionType::kFullVersion
+-          ? full_version
++          ? walnut_full_version
+           : major_version;
+ 
+   return GenerateBrandVersionList(major_version_number, brand, brand_version,
+@@ -485,6 +499,13 @@ std::string GetUserAgent() {
+     return custom_ua.value();
+   }
+ 
++  // Walnut: unlike --user-agent this keeps full User-Agent Client Hints, which
++  // are overridden consistently in GetUserAgentMetadata().
++  if (const walnut::Fingerprint* wfp = walnut::Get();
++      wfp && wfp->user_agent && net::HttpUtil::IsValidHeaderValue(*wfp->user_agent)) {
++    return *wfp->user_agent;
++  }
++
+   return GetUserAgentInternal();
+ }
+ 
+@@ -672,6 +693,11 @@ blink::UserAgentMetadata GetUserAgentMetadata(bool only_low_entropy_ch) {
+       GetUserAgentBrandMajorVersionListInternal(std::nullopt);
+   metadata.mobile = GetMobileBitForUAMetadata();
+   metadata.platform = GetPlatformForUAMetadata();
++  const walnut::Fingerprint* wfp = walnut::Get();
++  if (wfp) {
++    metadata.mobile = wfp->ua_mobile.value_or(metadata.mobile);
++    metadata.platform = wfp->ua_platform.value_or(metadata.platform);
++  }
+ 
+   // For users providing a valid user-agent override via the command line:
+   // If kUACHOverrideBlank is enabled, set user-agent metadata with the
+@@ -700,6 +726,23 @@ blink::UserAgentMetadata GetUserAgentMetadata(bool only_low_entropy_ch) {
+   metadata.bitness = GetCpuBitness();
+   metadata.wow64 = IsWoW64();
+   metadata.platform_version = GetPlatformVersion();
++  if (wfp) {
++    if (wfp->ua_full_version) {
++      metadata.full_version = *wfp->ua_full_version;
++    }
++    metadata.architecture = wfp->ua_architecture.value_or(metadata.architecture);
++    metadata.model = wfp->ua_model.value_or(metadata.model);
++    metadata.bitness = wfp->ua_bitness.value_or(metadata.bitness);
++    metadata.wow64 = wfp->ua_wow64.value_or(metadata.wow64);
++    metadata.platform_version =
++        wfp->ua_platform_version.value_or(metadata.platform_version);
++    if (wfp->ua_form_factors) {
++      metadata.form_factors = *wfp->ua_form_factors;
++    } else if (wfp->ua_mobile) {
++      metadata.form_factors =
++          GetFormFactorsClientHint(metadata, metadata.mobile);
++    }
++  }
+   return metadata;
+ }
+ 

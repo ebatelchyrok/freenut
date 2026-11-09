@@ -1,0 +1,671 @@
+   Compiling tauri-plugin v2.7.2
+   Compiling tauri-build v2.7.4
+   Compiling windows v0.62.2
+   Compiling av-scenechange v0.14.1
+   Compiling futures-io v0.3.34
+   Compiling alloc-no-stdlib v3.0.0
+   Compiling webview2-com-sys v0.39.1
+   Compiling toml_parser v1.1.5+spec-1.1.0
+   Compiling libm v0.2.16
+   Compiling rav1e v0.8.1
+   Compiling aligned v0.4.3
+   Compiling fdeflate v0.3.7
+   Compiling generic-array v0.14.7
+   Compiling typeid v1.0.3
+   Compiling zeroize_derive v1.5.0
+   Compiling arg_enum_proc_macro v0.3.4
+   Compiling profiling-procmacros v1.0.18
+   Compiling alloc-stdlib v0.3.0
+   Compiling toml_datetime v1.1.2+spec-1.1.0
+   Compiling winapi-util v0.1.11
+   Compiling futures-util v0.3.34
+   Compiling pulp v0.22.3
+   Compiling cookie v0.18.2
+   Compiling no_std_io2 v0.9.4
+   Compiling nom v8.0.0
+   Compiling zune-core v0.5.3
+   Compiling web-time v1.1.0
+   Compiling weezl v0.1.12
+   Compiling pastey v0.1.1
+   Compiling dunce v1.0.5
+   Compiling y4m v0.8.0
+   Compiling toml_writer v1.1.3+spec-1.1.0
+   Compiling zune-jpeg v0.5.15
+   Compiling cfb v0.14.0
+   Compiling bitstream-io v4.10.0
+   Compiling png v0.18.1
+   Compiling same-file v1.0.6
+   Compiling brotli-decompressor v6.2.0
+   Compiling erased-serde v0.4.11
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling profiling v1.0.18
+   Compiling zeroize v1.9.1
+   Compiling maybe-rayon v0.1.1
+   Compiling itertools v0.14.0
+   Compiling phf_shared v0.13.1
+   Compiling jsonptr v0.7.1
+   Compiling crossbeam-channel v0.5.17
+   Compiling num-complex v0.4.6
+   Compiling half v2.7.1
+   Compiling rgb v0.8.53
+   Compiling tauri v2.12.5
+   Compiling quick-xml v0.42.0
+   Compiling raw-cpuid v11.6.0
+   Compiling av1-grain v0.2.5
+   Compiling webview2-com-macros v0.8.1
+   Compiling num-derive v0.4.2
+   Compiling simd_helpers v0.1.0
+   Compiling serde_spanned v1.1.2
+   Compiling byteorder-lite v0.1.0
+   Compiling tauri-utils v2.10.2
+   Compiling color_quant v1.1.0
+   Compiling noop_proc_macro v0.3.0
+   Compiling new_debug_unreachable v1.0.6
+   Compiling pulp-wasm-simd-flag v0.1.1
+   Compiling reborrow v0.5.5
+   Compiling imgref v1.12.3
+   Compiling json-patch v4.2.0
+   Compiling image-webp v0.2.4
+   Compiling gif v0.14.2
+   Compiling plist v1.10.3
+   Compiling toml v1.1.8+spec-1.1.0
+   Compiling loop9 v0.1.5
+   Compiling brotli v9.1.1
+   Compiling phf v0.13.1
+   Compiling digest v0.10.7
+   Compiling serde-untagged v0.1.9
+   Compiling infer v0.22.0
+   Compiling walkdir v2.5.0
+   Compiling urlpattern v0.6.0
+   Compiling avif-serialize v0.8.9
+   Compiling zune-inflate v0.2.54
+   Compiling block-padding v0.4.2
+   Compiling serde_with v3.24.0
+   Compiling glob v0.3.4
+   Compiling pxfm v0.1.30
+   Compiling ctor v1.0.13
+   Compiling bit_field v0.10.3
+   Compiling tauri-runtime v2.12.2
+   Compiling option-ext v0.2.0
+   Compiling byteorder v1.5.0
+   Compiling semver v1.0.28
+   Compiling muda v0.20.0
+   Compiling fax v0.2.7
+   Compiling cpufeatures v0.2.17
+   Compiling lebe v0.5.3
+   Compiling wry v0.57.1
+   Compiling ico v0.6.0
+   Compiling tiff v0.11.3
+   Compiling sha2 v0.10.9
+   Compiling dirs-sys v0.5.0
+   Compiling inout v0.2.5
+   Compiling qoi v0.4.1
+   Compiling keyboard-types v0.8.3
+   Compiling tray-icon v0.25.1
+   Compiling tauri-runtime-wry v2.12.3
+   Compiling httparse v1.10.1
+   Compiling unicode-segmentation v1.13.3
+   Compiling tauri-codegen v2.7.4
+   Compiling softbuffer v0.4.8
+   Compiling serialize-to-javascript-impl v0.1.2
+   Compiling const-oid v0.10.2
+   Compiling digest v0.11.3
+   Compiling moxcms v0.8.1
+memory allocation of 1646608 bytes failed
+memory allocation of 2392080 bytes failed
+stack backtrace:
+stack backtrace:
+memory allocation of 2359296 bytes failed
+stack backtrace:
+error: failed to create encoded metadata from file: Файл подкачки слишком мал для завершения операции. (os error 1455)
+
+   0:     0x7ff96d8c8619 - std::backtrace_rs::backtrace::win64::trace
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\..\..\backtrace\src\backtrace\win64.rs:85
+   1:     0x7ff96d8c8619 - std::backtrace_rs::backtrace::trace_unsynchronized
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\..\..\backtrace\src\backtrace\mod.rs:66
+   2:     0x7ff96d8c8619 - std::sys::backtrace::_print_fmt
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\sys\backtrace.rs:74
+   0:     0x7ff96d8c8619 - std::backtrace_rs::backtrace::win64::trace
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\..\..\backtrace\src\backtrace\win64.rs:85
+   1:     0x7ff96d8c8619 - std::backtrace_rs::backtrace::trace_unsynchronized
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\..\..\backtrace\src\backtrace\mod.rs:66
+   2:     0x7ff96d8c8619 - std::sys::backtrace::_print_fmt
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\sys\backtrace.rs:74
+   0:     0x7ff96d8c8619 - std::backtrace_rs::backtrace::win64::trace
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\..\..\backtrace\src\backtrace\win64.rs:85
+   1:     0x7ff96d8c8619 - std::backtrace_rs::backtrace::trace_unsynchronized
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\..\..\backtrace\src\backtrace\mod.rs:66
+   2:     0x7ff96d8c8619 - std::sys::backtrace::_print_fmt
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\sys\backtrace.rs:74
+error: could not compile `pulp` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+   3:     0x7ff96d8c8619 - std::sys::backtrace::impl$0::print::impl$0::fmt
+   3:     0x7ff96d8c8619 - std::sys::backtrace::impl$0::print::impl$0::fmt
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\sys\backtrace.rs:44
+   4:     0x7ff96d8f1d0e - core::fmt::write
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\sys\backtrace.rs:44
+   4:     0x7ff96d8f1d0e - core::fmt::write
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\core\src\fmt\mod.rs:0
+   5:     0x7ff96d8d86b4 - core::io::write::default_write_fmt
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\core\src\io\write.rs:402
+   6:     0x7ff96d8d86b4 - core::io::write::Write::write_fmt<std::sys::stdio::windows::Stderr>
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\core\src\io\write.rs:335
+   7:     0x7ff96d8b995c - std::sys::backtrace::BacktraceLock::print
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\core\src\fmt\mod.rs:0
+   5:     0x7ff96d8d86b4 - core::io::write::default_write_fmt
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\sys\backtrace.rs:47
+   8:     0x7ff96d8b995c - std::alloc::default_alloc_error_hook
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\alloc.rs:409
+   9:     0x7ff96d89d7ac - std::alloc::rust_oom::closure$0
+   3:     0x7ff96d8c8619 - std::sys::backtrace::impl$0::print::impl$0::fmt
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\core\src\io\write.rs:402
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\sys\backtrace.rs:44
+   6:     0x7ff96d8d86b4 - core::io::write::Write::write_fmt<std::sys::stdio::windows::Stderr>
+   4:     0x7ff96d8f1d0e - core::fmt::write
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\alloc.rs:440
+  10:     0x7ff96d899c2f - std::sys::backtrace::__rust_end_short_backtrace<std::alloc::rust_oom::closure_env$0,never$>
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\core\src\fmt\mod.rs:0
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\sys\backtrace.rs:182
+   5:     0x7ff96d8d86b4 - core::io::write::default_write_fmt
+  11:     0x7ff96d8b99fb - std::alloc::rust_oom
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\core\src\io\write.rs:402
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\alloc.rs:436
+  12:     0x7ff96d89e528 - std::alloc::_::__rust_alloc_error_handler
+   6:     0x7ff96d8d86b4 - core::io::write::Write::write_fmt<std::sys::stdio::windows::Stderr>
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\core\src\io\write.rs:335
+   7:     0x7ff96d8b995c - std::sys::backtrace::BacktraceLock::print
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\alloc.rs:435
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\core\src\io\write.rs:335
+  13:     0x7ff971904778 - alloc::alloc::handle_alloc_error::rt_error
+   7:     0x7ff96d8b995c - std::sys::backtrace::BacktraceLock::print
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\alloc\src\alloc.rs:643
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\sys\backtrace.rs:47
+  14:     0x7ff971904778 - alloc::alloc::handle_alloc_error
+   8:     0x7ff96d8b995c - std::alloc::default_alloc_error_hook
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\alloc\src\alloc.rs:649
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\alloc.rs:409
+   9:     0x7ff96d89d7ac - std::alloc::rust_oom::closure$0
+  15:     0x7ff96e41f0de - RINvMs6_NtCsfu66TWg8Ngo_9hashbrown3rawINtB6_8RawTableTTNtNtNtCsk3tT0tErw7o_12rustc_middle2ty8instance8InstanceNtNtBX_4mono14CollectionModeETINtNtNtBX_5query5erase10ErasedDataAhj20_ENtNtNtBX_9dep_graph5graph12DepNodeIndexEEE14reserve_rehashNCNvMs1_NtCsdjiaF
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\alloc.rs:440
+  16:     0x7ff96e41bb3f - RINvMs6_NtCsfu66TWg8Ngo_9hashbrown3rawINtB6_8RawTableTTINtNtCs6N6COkjsNVi_13rustc_type_ir9canonical19CanonicalQueryInputNtNtNtCsk3tT0tErw7o_12rustc_middle2ty7context6TyCtxtINtB1Y_11ParamEnvAndNtNtNtNtB20_6traits5query7type_op21ImpliedOutlivesBoundsEEbETINt
+  10:     0x7ff96d899c2f - std::sys::backtrace::__rust_end_short_backtrace<std::alloc::rust_oom::closure_env$0,never$>
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\sys\backtrace.rs:47
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\sys\backtrace.rs:182
+   8:     0x7ff96d8b995c - std::alloc::default_alloc_error_hook
+  17:     0x7ff96e4cd876 - RINvMs6_NtCsfu66TWg8Ngo_9hashbrown3rawINtB6_8RawTableTTNtNtNtCsk3tT0tErw7o_12rustc_middle2ty8instance8InstanceNtNtBX_4mono14CollectionModeETINtNtNtBX_5query5erase10ErasedDataAhj20_ENtNtNtBX_9dep_graph5graph12DepNodeIndexEEE14reserve_rehashNCNvMs1_NtCsdjiaF
+  11:     0x7ff96d8b99fb - std::alloc::rust_oom
+  18:     0x7ff96e547f77 - rustc_query_impl[4c21ccdbc1b0f0ba]::query_system
+  19:     0x7ff96ed39dba - rustc_trait_selection[595da51af8c3ac22]::traits::outlives_bounds::implied_outlives_bounds
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\alloc.rs:436
+  12:     0x7ff96d89e528 - std::alloc::_::__rust_alloc_error_handler
+  20:     0x7ff96dd5936f - RINvMs6_NtCsfu66TWg8Ngo_9hashbrown3rawINtB6_8RawTablejE14reserve_rehashNCINvNtCsflAPf1FgdVJ_8indexmap5inner8get_hashTNtNtNtCsk3tT0tErw7o_12rustc_middle2ty9predicate6ClauseNtNtCs8H0XQarz0FA_10rustc_span13span_encoding4SpanEuE0ECs12RtQtjzbOX_18rustc_hir_anal
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\alloc.rs:409
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\alloc.rs:435
+  13:     0x7ff971904778 - alloc::alloc::handle_alloc_error::rt_error
+   9:     0x7ff96d89d7ac - std::alloc::rust_oom::closure$0
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\alloc\src\alloc.rs:643
+  14:     0x7ff971904778 - alloc::alloc::handle_alloc_error
+  21:     0x7ff96de15817 - rustc_hir_analysis[c2f766f1664c67d]::check::check::check_abi
+  22:     0x7ff96ddebc3f - rustc_hir_analysis[c2f766f1664c67d]::hir_ty_lowering::generics::check_generic_arg_count_for_value_path
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\alloc\src\alloc.rs:649
+  15:     0x7ff971904795 - alloc::raw_vec::handle_error
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\alloc.rs:440
+  10:     0x7ff96d899c2f - std::sys::backtrace::__rust_end_short_backtrace<std::alloc::rust_oom::closure_env$0,never$>
+  23:     0x7ff96de1f0d0 - rustc_hir_analysis[c2f766f1664c67d]::check::check::check_abi
+  24:     0x7ff96e54126b - rustc_query_impl[4c21ccdbc1b0f0ba]::query_system
+  25:     0x7ff96e42cfbf - RINvMs6_NtCsfu66TWg8Ngo_9hashbrown3rawINtB6_8RawTableTTNtNtNtCsk3tT0tErw7o_12rustc_middle2ty8instance8InstanceNtNtBX_4mono14CollectionModeETINtNtNtBX_5query5erase10ErasedDataAhj20_ENtNtNtBX_9dep_graph5graph12DepNodeIndexEEE14reserve_rehashNCNvMs1_NtCsdjiaF
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\alloc\src\raw_vec\mod.rs:890
+  16:     0x7ff96cf9bcc9 - <alloc[8703ebfdc8ec8da4]::raw_vec::RawVec<rustc_borrowck[bb7f47e2083ea03]::borrow_set::BorrowData>>::grow_one
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\sys\backtrace.rs:182
+  26:     0x7ff96e5412a9 - rustc_query_impl[4c21ccdbc1b0f0ba]::query_system
+  11:     0x7ff96d8b99fb - std::alloc::rust_oom
+  17:     0x7ff96e12c20c - <rustc_borrowck[bb7f47e2083ea03]::type_check::TypeChecker as rustc_middle[e99b453bf49830d4]::mir::visit::Visitor>::visit_body
+  27:     0x7ff96de1a9de - rustc_hir_analysis[c2f766f1664c67d]::check::check::check_abi
+  18:     0x7ff96e050123 - rustc_borrowck[bb7f47e2083ea03]::mir_borrowck
+  28:     0x7ff96d2ac8eb - rustc_query_impl[4c21ccdbc1b0f0ba]::self_profile::alloc_self_profile_query_strings
+  29:     0x7ff96d1ba209 - <rustc_privacy[d43b636ae759613e]::DefIdsToImplsCollector as rustc_privacy[d43b636ae759613e]::DefIdVisitor>::visit_def_id
+  19:     0x7ff96e069e4f - <rustc_borrowck[bb7f47e2083ea03]::borrow_set::BorrowSet>::build
+  20:     0x7ff96dff0a7a - rustc_borrowck[bb7f47e2083ea03]::mir_borrowck
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\alloc.rs:436
+  21:     0x7ff96e53c42b - rustc_query_impl[4c21ccdbc1b0f0ba]::query_system
+  30:     0x7ff96d2ac926 - rustc_query_impl[4c21ccdbc1b0f0ba]::self_profile::alloc_self_profile_query_strings
+  31:     0x7ff96dd76a02 - rustc_hir_analysis[c2f766f1664c67d]::check_crate
+  12:     0x7ff96d89e528 - std::alloc::_::__rust_alloc_error_handler
+  32:     0x7ff96d9219b4 - rustc_interface[518ca70478a64d68]::passes::analysis
+  33:     0x7ff96d2c53ea - rustc_query_impl[4c21ccdbc1b0f0ba]::self_profile::alloc_self_profile_query_strings
+  22:     0x7ff96e438482 - RINvMs6_NtCsfu66TWg8Ngo_9hashbrown3rawINtB6_8RawTableTTNtNtNtCsk3tT0tErw7o_12rustc_middle2ty8instance8InstanceNtNtBX_4mono14CollectionModeETINtNtNtBX_5query5erase10ErasedDataAhj20_ENtNtNtBX_9dep_graph5graph12DepNodeIndexEEE14reserve_rehashNCNvMs1_NtCsdjiaF
+  23:     0x7ff96e53c47b - rustc_query_impl[4c21ccdbc1b0f0ba]::query_system
+  24:     0x7ff96d921c55 - rustc_interface[518ca70478a64d68]::passes::analysis
+  34:     0x7ff96d1b2079 - <rustc_privacy[d43b636ae759613e]::DefIdsToImplsCollector as rustc_privacy[d43b636ae759613e]::DefIdVisitor>::visit_def_id
+  35:     0x7ff96d2c5426 - rustc_query_impl[4c21ccdbc1b0f0ba]::self_profile::alloc_self_profile_query_strings
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\alloc.rs:435
+  13:     0x7ff971904778 - alloc::alloc::handle_alloc_error::rt_error
+  36:     0x7ff969ffeadf - std[13f3ff147cb2f9b1]::sys::backtrace::__rust_begin_short_backtrace::<std[13f3ff147cb2f9b1]::thread::lifecycle::spawn_unchecked<ctrlc[9f0d884ff606bfa7]::set_handler_inner<rustc_driver_impl[667870bd21a6fed9]::install_ctrlc_handler::{closure#0}>::{closure#0}, ()>::{closure#1}::{closure#0}::{closure#0}, ()>
+  25:     0x7ff96d2c53ea - rustc_query_impl[4c21ccdbc1b0f0ba]::self_profile::alloc_self_profile_query_strings
+  37:     0x7ff969ff6ee5 - RINvNtNtCs1Id10Vryiuz_3std3sys9backtrace28___rust_begin_short_backtraceNCNCINvNtCs705jiZXUSy2_15rustc_interface4util26run_in_thread_with_globalsNCINvB1e_31run_in_thread_pool_with_globalsNCINvNtB1g_9interface12run_compileruNCNvCs8NrLLbBezmT_17rustc_driver_i
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\alloc\src\alloc.rs:643
+  14:     0x7ff971904778 - alloc::alloc::handle_alloc_error
+  26:     0x7ff96d1b2079 - <rustc_privacy[d43b636ae759613e]::DefIdsToImplsCollector as rustc_privacy[d43b636ae759613e]::DefIdVisitor>::visit_def_id
+  38:     0x7ff96a003a97 - std[13f3ff147cb2f9b1]::sys::backtrace::__rust_begin_short_backtrace::<std[13f3ff147cb2f9b1]::thread::lifecycle::spawn_unchecked<ctrlc[9f0d884ff606bfa7]::set_handler_inner<rustc_driver_impl[667870bd21a6fed9]::install_ctrlc_handler::{closure#0}>::{closure#0}, ()>::{closure#1}::{closure#0}::{closure#0}, ()>
+  27:     0x7ff96d2c5426 - rustc_query_impl[4c21ccdbc1b0f0ba]::self_profile::alloc_self_profile_query_strings
+  39:     0x7ff96d8c4d23 - std::sys::thread::windows::impl$0::new::thread_start
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\alloc\src\alloc.rs:649
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\sys\thread\windows.rs:58
+  40:     0x7ffa5500e8d7 - BaseThreadInitThunk
+  15:     0x7ff96d8decd5 - hashbrown::raw::Fallibility::alloc_err
+  28:     0x7ff969ffeadf - std[13f3ff147cb2f9b1]::sys::backtrace::__rust_begin_short_backtrace::<std[13f3ff147cb2f9b1]::thread::lifecycle::spawn_unchecked<ctrlc[9f0d884ff606bfa7]::set_handler_inner<rustc_driver_impl[667870bd21a6fed9]::install_ctrlc_handler::{closure#0}>::{closure#0}, ()>::{closure#1}::{closure#0}::{closure#0}, ()>
+  41:     0x7ffa5686c53c - RtlUserThreadStart
+                               at /rust/deps\hashbrown-0.17.1/src\raw.rs:45
+  29:     0x7ff969ff6ee5 - RINvNtNtCs1Id10Vryiuz_3std3sys9backtrace28___rust_begin_short_backtraceNCNCINvNtCs705jiZXUSy2_15rustc_interface4util26run_in_thread_with_globalsNCINvB1e_31run_in_thread_pool_with_globalsNCINvNtB1g_9interface12run_compileruNCNvCs8NrLLbBezmT_17rustc_driver_i
+  30:     0x7ff96a003a97 - std[13f3ff147cb2f9b1]::sys::backtrace::__rust_begin_short_backtrace::<std[13f3ff147cb2f9b1]::thread::lifecycle::spawn_unchecked<ctrlc[9f0d884ff606bfa7]::set_handler_inner<rustc_driver_impl[667870bd21a6fed9]::install_ctrlc_handler::{closure#0}>::{closure#0}, ()>::{closure#1}::{closure#0}::{closure#0}, ()>
+  31:     0x7ff96d8c4d23 - std::sys::thread::windows::impl$0::new::thread_start
+  16:     0x7ff96eb7bde2 - <hashbrown[b45e65bbd991ddfe]::raw::RawTable<usize>>::reserve_rehash::<indexmap[b2c561f2ee592f61]::inner::get_hash<rustc_middle[e99b453bf49830d4]::ty::Ty, ()>::{closure#0}>
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\sys\thread\windows.rs:58
+  32:     0x7ffa5500e8d7 - BaseThreadInitThunk
+  33:     0x7ffa5686c53c - RtlUserThreadStart
+  17:     0x7ff96eb56697 - RINvMs6_NtCs4io7ksZbN1n_9hashbrown3rawINtB6_8RawTableTINtNtCs6N6COkjsNVi_13rustc_type_ir9canonical19CanonicalQueryInputNtNtNtCsk3tT0tErw7o_12rustc_middle2ty7context6TyCtxtINtNtBV_5solve10QueryInputB1T_NtNtB1X_9predicate9PredicateEEINtNtNtBV_12search_graph1
+  18:     0x7ff96eca2b44 - <rustc_next_trait_solver[1c270f8f4c9a1aac]::solve::eval_ctxt::EvalCtxt<rustc_trait_selection[595da51af8c3ac22]::solve::delegate::SolverDelegate, rustc_middle[e99b453bf49830d4]::ty::context::TyCtxt>>::evaluate_goal_no_fast_paths
+  19:     0x7ff96ebede6b - <thin_vec[fb6820bdee7339]::ThinVec<_> as core[66330188fc1eb141]::clone::Clone>::clone::clone_non_singleton::<rustc_type_ir[4f1c754272256cf6]::solve::TyOrConstInferVar>
+  20:     0x7ff96ec50d35 - <rustc_data_structures[9b0b251a24f80966]::obligation_forest::ObligationForest<rustc_trait_selection[595da51af8c3ac22]::traits::fulfill::PendingPredicateObligation>>::uninlined_mark_dependents_as_waiting
+  21:     0x7ff96ec90962 - <rustc_next_trait_solver[1c270f8f4c9a1aac]::solve::eval_ctxt::EvalCtxt<rustc_trait_selection[595da51af8c3ac22]::solve::delegate::SolverDelegate, rustc_middle[e99b453bf49830d4]::ty::context::TyCtxt>>::evaluate_goal_no_fast_paths
+  22:     0x7ff96ed8e615 - <rustc_infer[7e8d2c574afd93d2]::infer::InferCtxt as rustc_trait_selection[595da51af8c3ac22]::traits::query::evaluate_obligation::InferCtxtExt>::evaluate_obligation_no_overflow
+  23:     0x7ff96ed3556c - rustc_trait_selection[595da51af8c3ac22]::traits::type_known_to_meet_bound_modulo_regions
+  24:     0x7ff96da63fd4 - rustc_ty_utils[df1905e7422fae83]::common_traits::is_copy_raw
+  25:     0x7ff96e5398cb - rustc_query_impl[4c21ccdbc1b0f0ba]::query_system
+  26:     0x7ff96e4812f6 - RINvMs6_NtCsfu66TWg8Ngo_9hashbrown3rawINtB6_8RawTableTTNtNtNtCsk3tT0tErw7o_12rustc_middle2ty8instance8InstanceNtNtBX_4mono14CollectionModeETINtNtNtBX_5query5erase10ErasedDataAhj20_ENtNtNtBX_9dep_graph5graph12DepNodeIndexEEE14reserve_rehashNCNvMs1_NtCsdjiaF
+  27:     0x7ff96e539909 - rustc_query_impl[4c21ccdbc1b0f0ba]::query_system
+  28:     0x7ff96f3011aa - <rustc_middle[e99b453bf49830d4]::ty::context::TyCtxt>::type_is_copy_modulo_regions
+  29:     0x7ff96da5fc04 - rustc_ty_utils[df1905e7422fae83]::needs_drop::needs_drop_raw
+  30:     0x7ff96e53f7fb - rustc_query_impl[4c21ccdbc1b0f0ba]::query_system
+  31:     0x7ff96e4812e4 - RINvMs6_NtCsfu66TWg8Ngo_9hashbrown3rawINtB6_8RawTableTTNtNtNtCsk3tT0tErw7o_12rustc_middle2ty8instance8InstanceNtNtBX_4mono14CollectionModeETINtNtNtBX_5query5erase10ErasedDataAhj20_ENtNtNtBX_9dep_graph5graph12DepNodeIndexEEE14reserve_rehashNCNvMs1_NtCsdjiaF
+  32:     0x7ff96e53f839 - rustc_query_impl[4c21ccdbc1b0f0ba]::query_system
+  33:     0x7ff96df2a9d9 - core[66330188fc1eb141]::slice::sort::stable::quicksort::quicksort::<(rustc_mir_build[fd0119566a6d9f79]::builder::scope::DropIdx, rustc_middle[e99b453bf49830d4]::mir::BasicBlock), <(rustc_mir_build[fd0119566a6d9f79]::builder::scope::DropIdx, rustc_middle[e99b453bf49830d4]::mir::BasicBlock) as core[66330188fc1eb141]::cmp::PartialOrd>::lt>
+  34:     0x7ff96df111f7 - core[66330188fc1eb141]::slice::sort::stable::quicksort::quicksort::<(rustc_mir_build[fd0119566a6d9f79]::builder::scope::DropIdx, rustc_middle[e99b453bf49830d4]::mir::BasicBlock), <(rustc_mir_build[fd0119566a6d9f79]::builder::scope::DropIdx, rustc_middle[e99b453bf49830d4]::mir::BasicBlock) as core[66330188fc1eb141]::cmp::PartialOrd>::lt>
+  35:     0x7ff96df129fd - core[66330188fc1eb141]::slice::sort::stable::quicksort::quicksort::<(rustc_mir_build[fd0119566a6d9f79]::builder::scope::DropIdx, rustc_middle[e99b453bf49830d4]::mir::BasicBlock), <(rustc_mir_build[fd0119566a6d9f79]::builder::scope::DropIdx, rustc_middle[e99b453bf49830d4]::mir::BasicBlock) as core[66330188fc1eb141]::cmp::PartialOrd>::lt>
+  36:     0x7ff96df12ced - core[66330188fc1eb141]::slice::sort::stable::quicksort::quicksort::<(rustc_mir_build[fd0119566a6d9f79]::builder::scope::DropIdx, rustc_middle[e99b453bf49830d4]::mir::BasicBlock), <(rustc_mir_build[fd0119566a6d9f79]::builder::scope::DropIdx, rustc_middle[e99b453bf49830d4]::mir::BasicBlock) as core[66330188fc1eb141]::cmp::PartialOrd>::lt>
+  37:     0x7ff96df16c9f - core[66330188fc1eb141]::slice::sort::stable::quicksort::quicksort::<(rustc_mir_build[fd0119566a6d9f79]::builder::scope::DropIdx, rustc_middle[e99b453bf49830d4]::mir::BasicBlock), <(rustc_mir_build[fd0119566a6d9f79]::builder::scope::DropIdx, rustc_middle[e99b453bf49830d4]::mir::BasicBlock) as core[66330188fc1eb141]::cmp::PartialOrd>::lt>
+  38:     0x7ff96df16280 - core[66330188fc1eb141]::slice::sort::stable::quicksort::quicksort::<(rustc_mir_build[fd0119566a6d9f79]::builder::scope::DropIdx, rustc_middle[e99b453bf49830d4]::mir::BasicBlock), <(rustc_mir_build[fd0119566a6d9f79]::builder::scope::DropIdx, rustc_middle[e99b453bf49830d4]::mir::BasicBlock) as core[66330188fc1eb141]::cmp::PartialOrd>::lt>
+  39:     0x7ff96df037b7 - core[66330188fc1eb141]::slice::sort::stable::quicksort::quicksort::<(rustc_mir_build[fd0119566a6d9f79]::builder::scope::DropIdx, rustc_middle[e99b453bf49830d4]::mir::BasicBlock), <(rustc_mir_build[fd0119566a6d9f79]::builder::scope::DropIdx, rustc_middle[e99b453bf49830d4]::mir::BasicBlock) as core[66330188fc1eb141]::cmp::PartialOrd>::lt>
+  40:     0x7ff96df17490 - core[66330188fc1eb141]::slice::sort::stable::quicksort::quicksort::<(rustc_mir_build[fd0119566a6d9f79]::builder::scope::DropIdx, rustc_middle[e99b453bf49830d4]::mir::BasicBlock), <(rustc_mir_build[fd0119566a6d9f79]::builder::scope::DropIdx, rustc_middle[e99b453bf49830d4]::mir::BasicBlock) as core[66330188fc1eb141]::cmp::PartialOrd>::lt>
+  41:     0x7ff96df16280 - core[66330188fc1eb141]::slice::sort::stable::quicksort::quicksort::<(rustc_mir_build[fd0119566a6d9f79]::builder::scope::DropIdx, rustc_middle[e99b453bf49830d4]::mir::BasicBlock), <(rustc_mir_build[fd0119566a6d9f79]::builder::scope::DropIdx, rustc_middle[e99b453bf49830d4]::mir::BasicBlock) as core[66330188fc1eb141]::cmp::PartialOrd>::lt>
+  42:     0x7ff96df67c84 - rustc_mir_build[fd0119566a6d9f79]::builder::build_mir_inner_impl
+  43:     0x7ff96e71fa85 - rustc_mir_transform[f6860e12021c85a5]::mir_built
+  44:     0x7ff96e55120b - rustc_query_impl[4c21ccdbc1b0f0ba]::query_system
+  45:     0x7ff96e438482 - RINvMs6_NtCsfu66TWg8Ngo_9hashbrown3rawINtB6_8RawTableTTNtNtNtCsk3tT0tErw7o_12rustc_middle2ty8instance8InstanceNtNtBX_4mono14CollectionModeETINtNtNtBX_5query5erase10ErasedDataAhj20_ENtNtNtBX_9dep_graph5graph12DepNodeIndexEEE14reserve_rehashNCNvMs1_NtCsdjiaF
+  46:     0x7ff96e551257 - rustc_query_impl[4c21ccdbc1b0f0ba]::query_system
+  47:     0x7ff96df63d8a - rustc_mir_build[fd0119566a6d9f79]::check_unsafety::check_unsafety
+  48:     0x7ff96e53de0a - rustc_query_impl[4c21ccdbc1b0f0ba]::query_system
+  49:     0x7ff96e427e3f - RINvMs6_NtCsfu66TWg8Ngo_9hashbrown3rawINtB6_8RawTableTTNtNtNtCsk3tT0tErw7o_12rustc_middle2ty8instance8InstanceNtNtBX_4mono14CollectionModeETINtNtNtBX_5query5erase10ErasedDataAhj20_ENtNtNtBX_9dep_graph5graph12DepNodeIndexEEE14reserve_rehashNCNvMs1_NtCsdjiaF
+  50:     0x7ff96e53de49 - rustc_query_impl[4c21ccdbc1b0f0ba]::query_system
+  51:     0x7ff96d921b6e - rustc_interface[518ca70478a64d68]::passes::analysis
+  52:     0x7ff96d2c53ea - rustc_query_impl[4c21ccdbc1b0f0ba]::self_profile::alloc_self_profile_query_strings
+  53:     0x7ff96d1b2079 - <rustc_privacy[d43b636ae759613e]::DefIdsToImplsCollector as rustc_privacy[d43b636ae759613e]::DefIdVisitor>::visit_def_id
+  54:     0x7ff96d2c5426 - rustc_query_impl[4c21ccdbc1b0f0ba]::self_profile::alloc_self_profile_query_strings
+  55:     0x7ff969ffeadf - std[13f3ff147cb2f9b1]::sys::backtrace::__rust_begin_short_backtrace::<std[13f3ff147cb2f9b1]::thread::lifecycle::spawn_unchecked<ctrlc[9f0d884ff606bfa7]::set_handler_inner<rustc_driver_impl[667870bd21a6fed9]::install_ctrlc_handler::{closure#0}>::{closure#0}, ()>::{closure#1}::{closure#0}::{closure#0}, ()>
+  56:     0x7ff969ff6ee5 - RINvNtNtCs1Id10Vryiuz_3std3sys9backtrace28___rust_begin_short_backtraceNCNCINvNtCs705jiZXUSy2_15rustc_interface4util26run_in_thread_with_globalsNCINvB1e_31run_in_thread_pool_with_globalsNCINvNtB1g_9interface12run_compileruNCNvCs8NrLLbBezmT_17rustc_driver_i
+  57:     0x7ff96a003a97 - std[13f3ff147cb2f9b1]::sys::backtrace::__rust_begin_short_backtrace::<std[13f3ff147cb2f9b1]::thread::lifecycle::spawn_unchecked<ctrlc[9f0d884ff606bfa7]::set_handler_inner<rustc_driver_impl[667870bd21a6fed9]::install_ctrlc_handler::{closure#0}>::{closure#0}, ()>::{closure#1}::{closure#0}::{closure#0}, ()>
+  58:     0x7ff96d8c4d23 - std::sys::thread::windows::impl$0::new::thread_start
+                               at /rustc/fb6531d550e0075b9eb9a51464f404805eec87d9/library\std\src\sys\thread\windows.rs:58
+  59:     0x7ffa5500e8d7 - BaseThreadInitThunk
+  60:     0x7ffa5686c53c - RtlUserThreadStart
+note: no errors encountered even though delayed bugs were created
+
+error: could not compile `keyboard-types` (lib)
+
+Caused by:
+  process didn't exit successfully: `C:\Users\user\.rustup\toolchains\nightly-x86_64-pc-windows-msvc\bin\rustc.exe --crate-name keyboard_types --edition=2021 C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\keyboard-types-0.8.3\src\lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -Z embed-metadata=no -C embed-bitcode=no -C codegen-units=256 -C debuginfo=2 --cfg "feature=\"default\"" --cfg "feature=\"serde\"" --cfg "feature=\"std\"" --check-cfg cfg(docsrs,test) --check-cfg "cfg(feature, values(\"default\", \"serde\", \"std\", \"webdriver\"))" -C metadata=c5007945b1da91b8 -C extra-filename=-a55db68b1d6c749e --out-dir G:\proj\freenut\src-tauri\target\debug\build\keyboard-types/a55db68b1d6c749e\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\bitflags/15bf902215793c34\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\serde/03f38391563ef3c3\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\serde_core/63da790fd22201f0\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\serde_derive/03ffeac528e7f927\out --extern bitflags=G:\proj\freenut\src-tauri\target\debug\build\bitflags/15bf902215793c34\out\libbitflags-15bf902215793c34.rmeta --extern serde=G:\proj\freenut\src-tauri\target\debug\build\serde/03f38391563ef3c3\out\libserde-03f38391563ef3c3.rmeta --cap-lints allow` (exit code: 0xc0000409, STATUS_STACK_BUFFER_OVERRUN)
+note: those delayed bugs will now be shown as internal compiler errors
+
+error: internal compiler error: no resolution for an import
+  --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\block_api\ct_variable.rs:14:12
+   |
+14 | use core::{fmt, marker::PhantomData};
+   |            ^^^
+   |
+note: delayed at /rustc-dev/fb6531d550e0075b9eb9a51464f404805eec87d9/compiler\rustc_ast_lowering\src\lib.rs:1010:24 - disabled backtrace
+  --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\block_api\ct_variable.rs:14:12
+   |
+14 | use core::{fmt, marker::PhantomData};
+   |            ^^^
+
+error: internal compiler error: no resolution for an import
+  --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\block_api\ct_variable.rs:14:17
+   |
+14 | use core::{fmt, marker::PhantomData};
+   |                 ^^^^^^^^^^^^^^^^^^^
+   |
+note: delayed at /rustc-dev/fb6531d550e0075b9eb9a51464f404805eec87d9/compiler\rustc_ast_lowering\src\lib.rs:1010:24 - disabled backtrace
+  --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\block_api\ct_variable.rs:14:17
+   |
+14 | use core::{fmt, marker::PhantomData};
+   |                 ^^^^^^^^^^^^^^^^^^^
+
+error: internal compiler error: could not resolve trait item being implemented
+   --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\block_api\ct_variable.rs:183:5
+    |
+183 | /     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+184 | |         Self::write_alg_name(f)
+185 | |     }
+    | |_____^
+    |
+note: delayed at /rustc-dev/fb6531d550e0075b9eb9a51464f404805eec87d9/compiler\rustc_ast_lowering\src\item.rs:1285:26 - disabled backtrace
+   --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\block_api\ct_variable.rs:183:5
+    |
+183 | /     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+184 | |         Self::write_alg_name(f)
+185 | |     }
+    | |_____^
+
+error: internal compiler error: no resolution for an import
+ --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\mac.rs:5:5
+  |
+5 | use core::fmt;
+  |     ^^^^^^^^^
+  |
+note: delayed at /rustc-dev/fb6531d550e0075b9eb9a51464f404805eec87d9/compiler\rustc_ast_lowering\src\lib.rs:1010:24 - disabled backtrace
+ --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\mac.rs:5:5
+  |
+5 | use core::fmt;
+  |     ^^^^^^^^^
+
+error: internal compiler error: could not resolve trait item being implemented
+   --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\mac.rs:236:5
+    |
+236 | /     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+237 | |         f.write_str("CtOutput { ... }")
+238 | |     }
+    | |_____^
+    |
+note: delayed at /rustc-dev/fb6531d550e0075b9eb9a51464f404805eec87d9/compiler\rustc_ast_lowering\src\item.rs:1285:26 - disabled backtrace
+   --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\mac.rs:236:5
+    |
+236 | /     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+237 | |         f.write_str("CtOutput { ... }")
+238 | |     }
+    | |_____^
+
+error: internal compiler error: could not resolve trait item being implemented
+   --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\mac.rs:261:5
+    |
+261 | /     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+262 | |         f.write_str("MAC tag mismatch")
+263 | |     }
+    | |_____^
+    |
+note: delayed at /rustc-dev/fb6531d550e0075b9eb9a51464f404805eec87d9/compiler\rustc_ast_lowering\src\item.rs:1285:26 - disabled backtrace
+   --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\mac.rs:261:5
+    |
+261 | /     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+262 | |         f.write_str("MAC tag mismatch")
+263 | |     }
+    | |_____^
+
+error: internal compiler error: no resolution for an import
+ --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\xof_fixed.rs:1:5
+  |
+1 | use core::fmt;
+  |     ^^^^^^^^^
+  |
+note: delayed at /rustc-dev/fb6531d550e0075b9eb9a51464f404805eec87d9/compiler\rustc_ast_lowering\src\lib.rs:1010:24 - disabled backtrace
+ --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\xof_fixed.rs:1:5
+  |
+1 | use core::fmt;
+  |     ^^^^^^^^^
+
+error: internal compiler error: no resolution for an import
+ --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\xof_fixed.rs:2:5
+  |
+2 | use core::marker::PhantomData;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+note: delayed at /rustc-dev/fb6531d550e0075b9eb9a51464f404805eec87d9/compiler\rustc_ast_lowering\src\lib.rs:1010:24 - disabled backtrace
+ --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\xof_fixed.rs:2:5
+  |
+2 | use core::marker::PhantomData;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: internal compiler error: could not resolve trait item being implemented
+  --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\xof_fixed.rs:29:5
+   |
+29 | /     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+30 | |         f.debug_struct("XofFixedWrapper")
+31 | |             .field("hash", &self.hash)
+32 | |             .field("_size", &self.size)
+33 | |             .finish()
+34 | |     }
+   | |_____^
+   |
+note: delayed at /rustc-dev/fb6531d550e0075b9eb9a51464f404805eec87d9/compiler\rustc_ast_lowering\src\item.rs:1285:26 - disabled backtrace
+  --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\xof_fixed.rs:29:5
+   |
+29 | /     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+30 | |         f.debug_struct("XofFixedWrapper")
+31 | |             .field("hash", &self.hash)
+32 | |             .field("_size", &self.size)
+33 | |             .finish()
+34 | |     }
+   | |_____^
+
+error: internal compiler error: no resolution for an import
+  --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\lib.rs:77:5
+   |
+77 | use core::fmt;
+   |     ^^^^^^^^^
+   |
+note: delayed at /rustc-dev/fb6531d550e0075b9eb9a51464f404805eec87d9/compiler\rustc_ast_lowering\src\lib.rs:1010:24 - disabled backtrace
+  --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\lib.rs:77:5
+   |
+77 | use core::fmt;
+   |     ^^^^^^^^^
+
+error: internal compiler error: could not resolve trait item being implemented
+   --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\lib.rs:244:5
+    |
+244 | /     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+245 | |         f.write_str("invalid output size")
+246 | |     }
+    | |_____^
+    |
+note: delayed at /rustc-dev/fb6531d550e0075b9eb9a51464f404805eec87d9/compiler\rustc_ast_lowering\src\item.rs:1285:26 - disabled backtrace
+   --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\lib.rs:244:5
+    |
+244 | /     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+245 | |         f.write_str("invalid output size")
+246 | |     }
+    | |_____^
+
+error: internal compiler error: could not resolve trait item being implemented
+   --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\lib.rs:256:5
+    |
+256 | /     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+257 | |         f.write_str("invalid buffer length")
+258 | |     }
+    | |_____^
+    |
+note: delayed at /rustc-dev/fb6531d550e0075b9eb9a51464f404805eec87d9/compiler\rustc_ast_lowering\src\item.rs:1285:26 - disabled backtrace
+   --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\lib.rs:256:5
+    |
+256 | /     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+257 | |         f.write_str("invalid buffer length")
+258 | |     }
+    | |_____^
+
+error: internal compiler error: path with `Res::Err` but no error emitted
+  --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\block_api\ct_variable.rs:23:11
+   |
+23 |     _out: PhantomData<OutSize>,
+   |           ^^^^^^^^^^^^^^^^^^^^
+   |
+note: delayed at /rustc-dev/fb6531d550e0075b9eb9a51464f404805eec87d9/compiler\rustc_hir_analysis\src\hir_ty_lowering\mod.rs:2313:22 - disabled backtrace
+  --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\block_api\ct_variable.rs:23:11
+   |
+23 |     _out: PhantomData<OutSize>,
+   |           ^^^^^^^^^^^^^^^^^^^^
+
+error: internal compiler error: path with `Res::Err` but no error emitted
+  --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\xof_fixed.rs:16:11
+   |
+16 |     size: PhantomData<S>,
+   |           ^^^^^^^^^^^^^^
+   |
+note: delayed at /rustc-dev/fb6531d550e0075b9eb9a51464f404805eec87d9/compiler\rustc_hir_analysis\src\hir_ty_lowering\mod.rs:2313:22 - disabled backtrace
+  --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\xof_fixed.rs:16:11
+   |
+16 |     size: PhantomData<S>,
+   |           ^^^^^^^^^^^^^^
+
+error: internal compiler error: path with `Res::Err` but no error emitted
+   --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\block_api\ct_variable.rs:163:31
+    |
+163 |     fn write_alg_name(f: &mut fmt::Formatter<'_>) -> fmt::Result {
+    |                               ^^^^^^^^^^^^^^^^^^
+    |
+note: delayed at /rustc-dev/fb6531d550e0075b9eb9a51464f404805eec87d9/compiler\rustc_hir_analysis\src\hir_ty_lowering\mod.rs:2313:22 - disabled backtrace
+   --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\block_api\ct_variable.rs:163:31
+    |
+163 |     fn write_alg_name(f: &mut fmt::Formatter<'_>) -> fmt::Result {
+    |                               ^^^^^^^^^^^^^^^^^^
+
+error: internal compiler error: path with `Res::Err` but no error emitted
+   --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\block_api\ct_variable.rs:163:54
+    |
+163 |     fn write_alg_name(f: &mut fmt::Formatter<'_>) -> fmt::Result {
+    |                                                      ^^^^^^^^^^^
+    |
+note: delayed at /rustc-dev/fb6531d550e0075b9eb9a51464f404805eec87d9/compiler\rustc_hir_analysis\src\hir_ty_lowering\mod.rs:2313:22 - disabled backtrace
+   --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\block_api\ct_variable.rs:163:54
+    |
+163 |     fn write_alg_name(f: &mut fmt::Formatter<'_>) -> fmt::Result {
+    |                                                      ^^^^^^^^^^^
+
+error: internal compiler error: path with `Res::Err` but no error emitted
+   --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\block_api\ct_variable.rs:183:27
+    |
+183 |     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+    |                           ^^^^^^^^^^^^^^^^^^
+    |
+note: delayed at /rustc-dev/fb6531d550e0075b9eb9a51464f404805eec87d9/compiler\rustc_hir_analysis\src\hir_ty_lowering\mod.rs:2313:22 - disabled backtrace
+   --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\block_api\ct_variable.rs:183:27
+    |
+183 |     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+    |                           ^^^^^^^^^^^^^^^^^^
+
+error: internal compiler error: path with `Res::Err` but no error emitted
+   --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\block_api\ct_variable.rs:183:50
+    |
+183 |     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+    |                                                  ^^^^^^^^^^^
+    |
+note: delayed at /rustc-dev/fb6531d550e0075b9eb9a51464f404805eec87d9/compiler\rustc_hir_analysis\src\hir_ty_lowering\mod.rs:2313:22 - disabled backtrace
+   --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\block_api\ct_variable.rs:183:50
+    |
+183 |     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+    |                                                  ^^^^^^^^^^^
+
+error: internal compiler error: path with `Res::Err` but no error emitted
+   --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\mac.rs:236:27
+    |
+236 |     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+    |                           ^^^^^^^^^^^^^^^^^^
+    |
+note: delayed at /rustc-dev/fb6531d550e0075b9eb9a51464f404805eec87d9/compiler\rustc_hir_analysis\src\hir_ty_lowering\mod.rs:2313:22 - disabled backtrace
+   --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\mac.rs:236:27
+    |
+236 |     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+    |                           ^^^^^^^^^^^^^^^^^^
+
+error: internal compiler error: path with `Res::Err` but no error emitted
+   --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\mac.rs:236:50
+    |
+236 |     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+    |                                                  ^^^^^^^^^^^
+    |
+note: delayed at /rustc-dev/fb6531d550e0075b9eb9a51464f404805eec87d9/compiler\rustc_hir_analysis\src\hir_ty_lowering\mod.rs:2313:22 - disabled backtrace
+   --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\mac.rs:236:50
+    |
+236 |     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+    |                                                  ^^^^^^^^^^^
+
+error: internal compiler error: path with `Res::Err` but no error emitted
+  --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\xof_fixed.rs:29:27
+   |
+29 |     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+   |                           ^^^^^^^^^^^^^^^^^^
+   |
+note: delayed at /rustc-dev/fb6531d550e0075b9eb9a51464f404805eec87d9/compiler\rustc_hir_analysis\src\hir_ty_lowering\mod.rs:2313:22 - disabled backtrace
+  --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\xof_fixed.rs:29:27
+   |
+29 |     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+   |                           ^^^^^^^^^^^^^^^^^^
+
+error: internal compiler error: path with `Res::Err` but no error emitted
+  --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\xof_fixed.rs:29:50
+   |
+29 |     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+   |                                                  ^^^^^^^^^^^
+   |
+note: delayed at /rustc-dev/fb6531d550e0075b9eb9a51464f404805eec87d9/compiler\rustc_hir_analysis\src\hir_ty_lowering\mod.rs:2313:22 - disabled backtrace
+  --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\xof_fixed.rs:29:50
+   |
+29 |     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+   |                                                  ^^^^^^^^^^^
+
+error: internal compiler error: path with `Res::Err` but no error emitted
+   --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\lib.rs:222:18
+    |
+222 |     type Error = core::convert::Infallible;
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: delayed at /rustc-dev/fb6531d550e0075b9eb9a51464f404805eec87d9/compiler\rustc_hir_analysis\src\hir_ty_lowering\mod.rs:2313:22 - disabled backtrace
+   --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\lib.rs:222:18
+    |
+222 |     type Error = core::convert::Infallible;
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note: we would appreciate a bug report: https://github.com/rust-lang/rust/issues/new?labels=C-bug%2C+I-ICE%2C+T-compiler&template=ice.md
+
+note: please make sure that you have updated to the latest nightly
+
+note: please attach the file at `C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\rustc-ice-2026-11-08T20_55_04-29088.txt` to your bug report
+
+note: rustc 1.100.0-nightly (fb6531d55 2026-08-23) running on x86_64-pc-windows-msvc
+
+note: compiler flags: --crate-type lib -Z embed-metadata=no -C embed-bitcode=no -C codegen-units=256 -C debuginfo=2
+
+note: some of the compiler flags provided by cargo are hidden
+
+query stack during panic:
+end of query stack
+error: could not compile `digest` (lib)
+
+Caused by:
+  process didn't exit successfully: `C:\Users\user\.rustup\toolchains\nightly-x86_64-pc-windows-msvc\bin\rustc.exe --crate-name digest --edition=2024 C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\digest-0.11.3\src\lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -Z embed-metadata=no -C embed-bitcode=no -C codegen-units=256 -C debuginfo=2 --cfg "feature=\"alloc\"" --cfg "feature=\"block-api\"" --cfg "feature=\"default\"" --cfg "feature=\"mac\"" --cfg "feature=\"oid\"" --check-cfg cfg(docsrs,test) --check-cfg "cfg(feature, values(\"alloc\", \"blobby\", \"block-api\", \"default\", \"dev\", \"getrandom\", \"mac\", \"oid\", \"rand_core\", \"zeroize\"))" -C metadata=e18de05e7f473a7d -C extra-filename=-15003adf2bd97e52 --out-dir G:\proj\freenut\src-tauri\target\debug\build\digest/15003adf2bd97e52\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\block-buffer/28aabc52aeab9b06\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\cfg-if/e67b161789979d05\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\cmov/9f12c1d1cb9de063\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\const-oid/3ac2e6256b888221\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\crypto-common/874ac262c2201ace\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\ctutils/9c5dd55abe1bc3b2\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\getrandom/bdf1c239f5e02f10\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\hybrid-array/19e047ec4d879728\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\rand_core/815265f9c9d9627b\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\typenum/a72b4f5aed5234d2\out --extern block_buffer=G:\proj\freenut\src-tauri\target\debug\build\block-buffer/28aabc52aeab9b06\out\libblock_buffer-28aabc52aeab9b06.rmeta --extern const_oid=G:\proj\freenut\src-tauri\target\debug\build\const-oid/3ac2e6256b888221\out\libconst_oid-3ac2e6256b888221.rmeta --extern common=G:\proj\freenut\src-tauri\target\debug\build\crypto-common/874ac262c2201ace\out\libcrypto_common-874ac262c2201ace.rmeta --extern ctutils=G:\proj\freenut\src-tauri\target\debug\build\ctutils/9c5dd55abe1bc3b2\out\libctutils-9c5dd55abe1bc3b2.rmeta --cap-lints allow` (exit code: 101)
+error: could not compile `windows` (lib)
+
+Caused by:
+  process didn't exit successfully: `C:\Users\user\.rustup\toolchains\nightly-x86_64-pc-windows-msvc\bin\rustc.exe --crate-name windows --edition=2021 C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-0.62.2\src\lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -Z embed-metadata=no -C embed-bitcode=no -C codegen-units=256 -C debuginfo=2 --cfg "feature=\"Data\"" --cfg "feature=\"Data_Xml\"" --cfg "feature=\"Data_Xml_Dom\"" --cfg "feature=\"Foundation\"" --cfg "feature=\"Foundation_Collections\"" --cfg "feature=\"UI\"" --cfg "feature=\"UI_Notifications\"" --cfg "feature=\"Wdk\"" --cfg "feature=\"Wdk_System\"" --cfg "feature=\"Wdk_System_SystemInformation\"" --cfg "feature=\"Wdk_System_SystemServices\"" --cfg "feature=\"Wdk_System_Threading\"" --cfg "feature=\"Win32\"" --cfg "feature=\"Win32_Devices\"" --cfg "feature=\"Win32_Devices_HumanInterfaceDevice\"" --cfg "feature=\"Win32_Foundation\"" --cfg "feature=\"Win32_Globalization\"" --cfg "feature=\"Win32_Graphics\"" --cfg "feature=\"Win32_Graphics_Dwm\"" --cfg "feature=\"Win32_Graphics_Gdi\"" --cfg "feature=\"Win32_Security\"" --cfg "feature=\"Win32_Security_Authorization\"" --cfg "feature=\"Win32_Security_Cryptography\"" --cfg "feature=\"Win32_Storage\"" --cfg "feature=\"Win32_Storage_FileSystem\"" --cfg "feature=\"Win32_System\"" --cfg "feature=\"Win32_System_Com\"" --cfg "feature=\"Win32_System_Com_StructuredStorage\"" --cfg "feature=\"Win32_System_DataExchange\"" --cfg "feature=\"Win32_System_Diagnostics\"" --cfg "feature=\"Win32_System_Diagnostics_Debug\"" --cfg "feature=\"Win32_System_Diagnostics_ToolHelp\"" --cfg "feature=\"Win32_System_IO\"" --cfg "feature=\"Win32_System_Kernel\"" --cfg "feature=\"Win32_System_LibraryLoader\"" --cfg "feature=\"Win32_System_Memory\"" --cfg "feature=\"Win32_System_Ole\"" --cfg "feature=\"Win32_System_Performance\"" --cfg "feature=\"Win32_System_Power\"" --cfg "feature=\"Win32_System_ProcessStatus\"" --cfg "feature=\"Win32_System_Registry\"" --cfg "feature=\"Win32_System_RemoteDesktop\"" --cfg "feature=\"Win32_System_SystemInformation\"" --cfg "feature=\"Win32_System_SystemServices\"" --cfg "feature=\"Win32_System_Threading\"" --cfg "feature=\"Win32_System_Variant\"" --cfg "feature=\"Win32_System_WinRT\"" --cfg "feature=\"Win32_System_WindowsProgramming\"" --cfg "feature=\"Win32_UI\"" --cfg "feature=\"Win32_UI_Accessibility\"" --cfg "feature=\"Win32_UI_Controls\"" --cfg "feature=\"Win32_UI_HiDpi\"" --cfg "feature=\"Win32_UI_Input\"" --cfg "feature=\"Win32_UI_Input_Ime\"" --cfg "feature=\"Win32_UI_Input_KeyboardAndMouse\"" --cfg "feature=\"Win32_UI_Input_Pointer\"" --cfg "feature=\"Win32_UI_Input_Touch\"" --cfg "feature=\"Win32_UI_Shell\"" --cfg "feature=\"Win32_UI_Shell_Common\"" --cfg "feature=\"Win32_UI_TextServices\"" --cfg "feature=\"Win32_UI_WindowsAndMessaging\"" --cfg "feature=\"default\"" --cfg "feature=\"std\"" --check-cfg cfg(docsrs,test) --check-cfg "cfg(feature, values(\"AI\", \"AI_Actions\", \"AI_Actions_Hosting\", \"AI_Actions_Provider\", \"AI_Agents\", \"AI_Agents_Mcp\", \"AI_MachineLearning\", \"ApplicationModel\", \"ApplicationModel_Activation\", \"ApplicationModel_AppExtensions\", \"ApplicationModel_AppService\", \"ApplicationModel_Appointments\", \"ApplicationModel_Appointments_AppointmentsProvider\", \"ApplicationModel_Appointments_DataProvider\", \"ApplicationModel_Background\", \"ApplicationModel_Calls\", \"ApplicationModel_Calls_Background\", \"ApplicationModel_Calls_Provider\", \"ApplicationModel_Chat\", \"ApplicationModel_CommunicationBlocking\", \"ApplicationModel_Contacts\", \"ApplicationModel_Contacts_DataProvider\", \"ApplicationModel_Contacts_Provider\", \"ApplicationModel_ConversationalAgent\", \"ApplicationModel_Core\", \"ApplicationModel_DataTransfer\", \"ApplicationModel_DataTransfer_DragDrop\", \"ApplicationModel_DataTransfer_DragDrop_Core\", \"ApplicationModel_DataTransfer_ShareTarget\", \"ApplicationModel_Email\", \"ApplicationModel_Email_DataProvider\", \"ApplicationModel_ExtendedExecution\", \"ApplicationModel_ExtendedExecution_Foreground\", \"ApplicationModel_Holographic\", \"ApplicationModel_LockScreen\", \"ApplicationModel_PackageExtensions\", \"ApplicationModel_Payments\", \"ApplicationModel_Payments_Provider\", \"ApplicationModel_Preview\", \"ApplicationModel_Preview_Holographic\", \"ApplicationModel_Preview_InkWorkspace\", \"ApplicationModel_Preview_Notes\", \"ApplicationModel_Resources\", \"ApplicationModel_Resources_Core\", \"ApplicationModel_Resources_Management\", \"ApplicationModel_Search\", \"ApplicationModel_Search_Core\", \"ApplicationModel_UserActivities\", \"ApplicationModel_UserActivities_Core\", \"ApplicationModel_UserDataAccounts\", \"ApplicationModel_UserDataAccounts_Provider\", \"ApplicationModel_UserDataAccounts_SystemAccess\", \"ApplicationModel_UserDataTasks\", \"ApplicationModel_UserDataTasks_DataProvider\", \"ApplicationModel_VoiceCommands\", \"ApplicationModel_Wallet\", \"ApplicationModel_Wallet_System\", \"Data\", \"Data_Html\", \"Data_Json\", \"Data_Pdf\", \"Data_Text\", \"Data_Xml\", \"Data_Xml_Dom\", \"Data_Xml_Xsl\", \"Devices\", \"Devices_Adc\", \"Devices_Adc_Provider\", \"Devices_Background\", \"Devices_Bluetooth\", \"Devices_Bluetooth_Advertisement\", \"Devices_Bluetooth_Background\", \"Devices_Bluetooth_GenericAttributeProfile\", \"Devices_Bluetooth_Rfcomm\", \"Devices_Custom\", \"Devices_Display\", \"Devices_Display_Core\", \"Devices_Enumeration\", \"Devices_Enumeration_Pnp\", \"Devices_Geolocation\", \"Devices_Geolocation_Geofencing\", \"Devices_Geolocation_Provider\", \"Devices_Gpio\", \"Devices_Gpio_Provider\", \"Devices_Haptics\", \"Devices_HumanInterfaceDevice\", \"Devices_I2c\", \"Devices_I2c_Provider\", \"Devices_Input\", \"Devices_Input_Preview\", \"Devices_Lights\", \"Devices_Lights_Effects\", \"Devices_Midi\", \"Devices_PointOfService\", \"Devices_PointOfService_Provider\", \"Devices_Portable\", \"Devices_Power\", \"Devices_Printers\", \"Devices_Printers_Extensions\", \"Devices_Pwm\", \"Devices_Pwm_Provider\", \"Devices_Radios\", \"Devices_Scanners\", \"Devices_Sensors\", \"Devices_Sensors_Custom\", \"Devices_SerialCommunication\", \"Devices_SmartCards\", \"Devices_Sms\", \"Devices_Spi\", \"Devices_Spi_Provider\", \"Devices_Usb\", \"Devices_WiFi\", \"Devices_WiFiDirect\", \"Devices_WiFiDirect_Services\", \"Foundation\", \"Foundation_Collections\", \"Foundation_Diagnostics\", \"Foundation_Metadata\", \"Foundation_Numerics\", \"Gaming\", \"Gaming_Input\", \"Gaming_Input_Custom\", \"Gaming_Input_ForceFeedback\", \"Gaming_Input_Preview\", \"Gaming_Preview\", \"Gaming_Preview_GamesEnumeration\", \"Gaming_UI\", \"Gaming_XboxLive\", \"Gaming_XboxLive_Storage\", \"Globalization\", \"Globalization_Collation\", \"Globalization_DateTimeFormatting\", \"Globalization_Fonts\", \"Globalization_NumberFormatting\", \"Globalization_PhoneNumberFormatting\", \"Graphics\", \"Graphics_Capture\", \"Graphics_DirectX\", \"Graphics_DirectX_Direct3D11\", \"Graphics_Display\", \"Graphics_Display_Core\", \"Graphics_Effects\", \"Graphics_Holographic\", \"Graphics_Imaging\", \"Graphics_Printing\", \"Graphics_Printing3D\", \"Graphics_Printing_OptionDetails\", \"Graphics_Printing_PrintSupport\", \"Graphics_Printing_PrintTicket\", \"Graphics_Printing_ProtectedPrint\", \"Graphics_Printing_Workflow\", \"Management\", \"Management_Core\", \"Management_Deployment\", \"Management_Deployment_Preview\", \"Management_Policies\", \"Management_Setup\", \"Management_Update\", \"Management_Workplace\", \"Media\", \"Media_AppBroadcasting\", \"Media_AppRecording\", \"Media_Audio\", \"Media_Capture\", \"Media_Capture_Core\", \"Media_Capture_Frames\", \"Media_Casting\", \"Media_ClosedCaptioning\", \"Media_ContentRestrictions\", \"Media_Control\", \"Media_Core\", \"Media_Core_Preview\", \"Media_Devices\", \"Media_Devices_Core\", \"Media_DialProtocol\", \"Media_Editing\", \"Media_Effects\", \"Media_FaceAnalysis\", \"Media_Import\", \"Media_MediaProperties\", \"Media_Miracast\", \"Media_Ocr\", \"Media_PlayTo\", \"Media_Playback\", \"Media_Playlists\", \"Media_Protection\", \"Media_Protection_PlayReady\", \"Media_Render\", \"Media_SpeechRecognition\", \"Media_SpeechSynthesis\", \"Media_Streaming\", \"Media_Streaming_Adaptive\", \"Media_Transcoding\", \"Networking\", \"Networking_BackgroundTransfer\", \"Networking_Connectivity\", \"Networking_NetworkOperators\", \"Networking_Proximity\", \"Networking_PushNotifications\", \"Networking_ServiceDiscovery\", \"Networking_ServiceDiscovery_Dnssd\", \"Networking_Sockets\", \"Networking_Vpn\", \"Networking_XboxLive\", \"Perception\", \"Perception_Automation\", \"Perception_Automation_Core\", \"Perception_People\", \"Perception_Spatial\", \"Perception_Spatial_Preview\", \"Perception_Spatial_Surfaces\", \"Security\", \"Security_Authentication\", \"Security_Authentication_Identity\", \"Security_Authentication_Identity_Core\", \"Security_Authentication_OnlineId\", \"Security_Authentication_Web\", \"Security_Authentication_Web_Core\", \"Security_Authentication_Web_Provider\", \"Security_Authorization\", \"Security_Authorization_AppCapabilityAccess\", \"Security_Credentials\", \"Security_Credentials_UI\", \"Security_Cryptography\", \"Security_Cryptography_Certificates\", \"Security_Cryptography_Core\", \"Security_Cryptography_DataProtection\", \"Security_DataProtection\", \"Security_EnterpriseData\", \"Security_ExchangeActiveSyncProvisioning\", \"Security_Isolation\", \"Services\", \"Services_Maps\", \"Services_Maps_Guidance\", \"Services_Maps_LocalSearch\", \"Services_Maps_OfflineMaps\", \"Services_Store\", \"Services_TargetedContent\", \"Storage\", \"Storage_AccessCache\", \"Storage_BulkAccess\", \"Storage_Compression\", \"Storage_FileProperties\", \"Storage_Pickers\", \"Storage_Pickers_Provider\", \"Storage_Provider\", \"Storage_Search\", \"Storage_Streams\", \"System\", \"System_Diagnostics\", \"System_Diagnostics_DevicePortal\", \"System_Diagnostics_Telemetry\", \"System_Diagnostics_TraceReporting\", \"System_Display\", \"System_Implementation\", \"System_Implementation_FileExplorer\", \"System_Inventory\", \"System_Power\", \"System_Profile\", \"System_Profile_SystemManufacturers\", \"System_RemoteDesktop\", \"System_RemoteDesktop_Input\", \"System_RemoteDesktop_Provider\", \"System_RemoteSystems\", \"System_Threading\", \"System_Threading_Core\", \"System_Update\", \"System_UserProfile\", \"UI\", \"UI_Accessibility\", \"UI_ApplicationSettings\", \"UI_Composition\", \"UI_Composition_Core\", \"UI_Composition_Desktop\", \"UI_Composition_Diagnostics\", \"UI_Composition_Effects\", \"UI_Composition_Interactions\", \"UI_Composition_Scenes\", \"UI_Core\", \"UI_Core_AnimationMetrics\", \"UI_Core_Preview\", \"UI_Input\", \"UI_Input_Core\", \"UI_Input_Inking\", \"UI_Input_Inking_Analysis\", \"UI_Input_Inking_Core\", \"UI_Input_Inking_Preview\", \"UI_Input_Preview\", \"UI_Input_Preview_Injection\", \"UI_Input_Preview_Text\", \"UI_Input_Spatial\", \"UI_Notifications\", \"UI_Notifications_Management\", \"UI_Notifications_Preview\", \"UI_Popups\", \"UI_Shell\", \"UI_StartScreen\", \"UI_Text\", \"UI_Text_Core\", \"UI_UIAutomation\", \"UI_UIAutomation_Core\", \"UI_ViewManagement\", \"UI_ViewManagement_Core\", \"UI_WebUI\", \"UI_WindowManagement\", \"UI_WindowManagement_Preview\", \"Wdk\", \"Wdk_Devices\", \"Wdk_Devices_Bluetooth\", \"Wdk_Devices_HumanInterfaceDevice\", \"Wdk_Foundation\", \"Wdk_Graphics\", \"Wdk_Graphics_Direct3D\", \"Wdk_NetworkManagement\", \"Wdk_NetworkManagement_Ndis\", \"Wdk_NetworkManagement_WindowsFilteringPlatform\", \"Wdk_Storage\", \"Wdk_Storage_FileSystem\", \"Wdk_Storage_FileSystem_Minifilters\", \"Wdk_System\", \"Wdk_System_IO\", \"Wdk_System_Memory\", \"Wdk_System_OfflineRegistry\", \"Wdk_System_Registry\", \"Wdk_System_SystemInformation\", \"Wdk_System_SystemServices\", \"Wdk_System_Threading\", \"Web\", \"Web_AtomPub\", \"Web_Http\", \"Web_Http_Diagnostics\", \"Web_Http_Filters\", \"Web_Http_Headers\", \"Web_Syndication\", \"Web_UI\", \"Web_UI_Interop\", \"Win32\", \"Win32_AI\", \"Win32_AI_MachineLearning\", \"Win32_AI_MachineLearning_DirectML\", \"Win32_AI_MachineLearning_WinML\", \"Win32_Data\", \"Win32_Data_HtmlHelp\", \"Win32_Data_RightsManagement\", \"Win32_Data_Xml\", \"Win32_Data_Xml_MsXml\", \"Win32_Data_Xml_XmlLite\", \"Win32_Devices\", \"Win32_Devices_AllJoyn\", \"Win32_Devices_Beep\", \"Win32_Devices_BiometricFramework\", \"Win32_Devices_Bluetooth\", \"Win32_Devices_Cdrom\", \"Win32_Devices_Communication\", \"Win32_Devices_DeviceAccess\", \"Win32_Devices_DeviceAndDriverInstallation\", \"Win32_Devices_DeviceQuery\", \"Win32_Devices_Display\", \"Win32_Devices_Dvd\", \"Win32_Devices_Enumeration\", \"Win32_Devices_Enumeration_Pnp\", \"Win32_Devices_Fax\", \"Win32_Devices_FunctionDiscovery\", \"Win32_Devices_Geolocation\", \"Win32_Devices_HumanInterfaceDevice\", \"Win32_Devices_ImageAcquisition\", \"Win32_Devices_Nfc\", \"Win32_Devices_Nfp\", \"Win32_Devices_PortableDevices\", \"Win32_Devices_Properties\", \"Win32_Devices_Pwm\", \"Win32_Devices_Sensors\", \"Win32_Devices_SerialCommunication\", \"Win32_Devices_Tapi\", \"Win32_Devices_Usb\", \"Win32_Devices_WebServicesOnDevices\", \"Win32_Foundation\", \"Win32_Gaming\", \"Win32_Globalization\", \"Win32_Graphics\", \"Win32_Graphics_CompositionSwapchain\", \"Win32_Graphics_DXCore\", \"Win32_Graphics_Direct2D\", \"Win32_Graphics_Direct2D_Common\", \"Win32_Graphics_Direct3D\", \"Win32_Graphics_Direct3D10\", \"Win32_Graphics_Direct3D11\", \"Win32_Graphics_Direct3D11on12\", \"Win32_Graphics_Direct3D12\", \"Win32_Graphics_Direct3D9\", \"Win32_Graphics_Direct3D9on12\", \"Win32_Graphics_Direct3D_Dxc\", \"Win32_Graphics_Direct3D_Fxc\", \"Win32_Graphics_DirectComposition\", \"Win32_Graphics_DirectDraw\", \"Win32_Graphics_DirectManipulation\", \"Win32_Graphics_DirectWrite\", \"Win32_Graphics_Dwm\", \"Win32_Graphics_Dxgi\", \"Win32_Graphics_Dxgi_Common\", \"Win32_Graphics_Gdi\", \"Win32_Graphics_GdiPlus\", \"Win32_Graphics_Hlsl\", \"Win32_Graphics_Imaging\", \"Win32_Graphics_Imaging_D2D\", \"Win32_Graphics_OpenGL\", \"Win32_Graphics_Printing\", \"Win32_Graphics_Printing_PrintTicket\", \"Win32_Management\", \"Win32_Management_MobileDeviceManagementRegistration\", \"Win32_Media\", \"Win32_Media_Audio\", \"Win32_Media_Audio_Apo\", \"Win32_Media_Audio_DirectMusic\", \"Win32_Media_Audio_DirectSound\", \"Win32_Media_Audio_Endpoints\", \"Win32_Media_Audio_XAudio2\", \"Win32_Media_DeviceManager\", \"Win32_Media_DirectShow\", \"Win32_Media_DirectShow_Tv\", \"Win32_Media_DirectShow_Xml\", \"Win32_Media_DxMediaObjects\", \"Win32_Media_KernelStreaming\", \"Win32_Media_LibrarySharingServices\", \"Win32_Media_MediaFoundation\", \"Win32_Media_MediaPlayer\", \"Win32_Media_Multimedia\", \"Win32_Media_PictureAcquisition\", \"Win32_Media_Speech\", \"Win32_Media_Streaming\", \"Win32_Media_WindowsMediaFormat\", \"Win32_NetworkManagement\", \"Win32_NetworkManagement_Dhcp\", \"Win32_NetworkManagement_Dns\", \"Win32_NetworkManagement_InternetConnectionWizard\", \"Win32_NetworkManagement_IpHelper\", \"Win32_NetworkManagement_MobileBroadband\", \"Win32_NetworkManagement_Multicast\", \"Win32_NetworkManagement_Ndis\", \"Win32_NetworkManagement_NetBios\", \"Win32_NetworkManagement_NetManagement\", \"Win32_NetworkManagement_NetShell\", \"Win32_NetworkManagement_NetworkDiagnosticsFramework\", \"Win32_NetworkManagement_NetworkPolicyServer\", \"Win32_NetworkManagement_P2P\", \"Win32_NetworkManagement_QoS\", \"Win32_NetworkManagement_Rras\", \"Win32_NetworkManagement_Snmp\", \"Win32_NetworkManagement_WNet\", \"Win32_NetworkManagement_WebDav\", \"Win32_NetworkManagement_WiFi\", \"Win32_NetworkManagement_WindowsConnectNow\", \"Win32_NetworkManagement_WindowsConnectionManager\", \"Win32_NetworkManagement_WindowsFilteringPlatform\", \"Win32_NetworkManagement_WindowsFirewall\", \"Win32_NetworkManagement_WindowsNetworkVirtualization\", \"Win32_Networking\", \"Win32_Networking_ActiveDirectory\", \"Win32_Networking_BackgroundIntelligentTransferService\", \"Win32_Networking_Clustering\", \"Win32_Networking_HttpServer\", \"Win32_Networking_Ldap\", \"Win32_Networking_NetworkListManager\", \"Win32_Networking_RemoteDifferentialCompression\", \"Win32_Networking_WebSocket\", \"Win32_Networking_WinHttp\", \"Win32_Networking_WinInet\", \"Win32_Networking_WinSock\", \"Win32_Networking_WindowsWebServices\", \"Win32_Security\", \"Win32_Security_AppLocker\", \"Win32_Security_Authentication\", \"Win32_Security_Authentication_Identity\", \"Win32_Security_Authentication_Identity_Provider\", \"Win32_Security_Authorization\", \"Win32_Security_Authorization_UI\", \"Win32_Security_ConfigurationSnapin\", \"Win32_Security_Credentials\", \"Win32_Security_Cryptography\", \"Win32_Security_Cryptography_Catalog\", \"Win32_Security_Cryptography_Certificates\", \"Win32_Security_Cryptography_Sip\", \"Win32_Security_Cryptography_UI\", \"Win32_Security_DiagnosticDataQuery\", \"Win32_Security_DirectoryServices\", \"Win32_Security_EnterpriseData\", \"Win32_Security_ExtensibleAuthenticationProtocol\", \"Win32_Security_Isolation\", \"Win32_Security_LicenseProtection\", \"Win32_Security_NetworkAccessProtection\", \"Win32_Security_Tpm\", \"Win32_Security_WinTrust\", \"Win32_Security_WinWlx\", \"Win32_Storage\", \"Win32_Storage_Cabinets\", \"Win32_Storage_CloudFilters\", \"Win32_Storage_Compression\", \"Win32_Storage_DataDeduplication\", \"Win32_Storage_DistributedFileSystem\", \"Win32_Storage_EnhancedStorage\", \"Win32_Storage_FileHistory\", \"Win32_Storage_FileServerResourceManager\", \"Win32_Storage_FileSystem\", \"Win32_Storage_Imapi\", \"Win32_Storage_IndexServer\", \"Win32_Storage_InstallableFileSystems\", \"Win32_Storage_IscsiDisc\", \"Win32_Storage_Jet\", \"Win32_Storage_Nvme\", \"Win32_Storage_OfflineFiles\", \"Win32_Storage_OperationRecorder\", \"Win32_Storage_Packaging\", \"Win32_Storage_Packaging_Appx\", \"Win32_Storage_Packaging_Opc\", \"Win32_Storage_ProjectedFileSystem\", \"Win32_Storage_StructuredStorage\", \"Win32_Storage_Vhd\", \"Win32_Storage_VirtualDiskService\", \"Win32_Storage_Vss\", \"Win32_Storage_Xps\", \"Win32_Storage_Xps_Printing\", \"Win32_System\", \"Win32_System_AddressBook\", \"Win32_System_Antimalware\", \"Win32_System_ApplicationInstallationAndServicing\", \"Win32_System_ApplicationVerifier\", \"Win32_System_AssessmentTool\", \"Win32_System_ClrHosting\", \"Win32_System_Com\", \"Win32_System_Com_CallObj\", \"Win32_System_Com_ChannelCredentials\", \"Win32_System_Com_Events\", \"Win32_System_Com_Marshal\", \"Win32_System_Com_StructuredStorage\", \"Win32_System_Com_UI\", \"Win32_System_Com_Urlmon\", \"Win32_System_ComponentServices\", \"Win32_System_Console\", \"Win32_System_Contacts\", \"Win32_System_CorrelationVector\", \"Win32_System_DataExchange\", \"Win32_System_DeploymentServices\", \"Win32_System_DesktopSharing\", \"Win32_System_DeveloperLicensing\", \"Win32_System_Diagnostics\", \"Win32_System_Diagnostics_Ceip\", \"Win32_System_Diagnostics_ClrProfiling\", \"Win32_System_Diagnostics_Debug\", \"Win32_System_Diagnostics_Debug_ActiveScript\", \"Win32_System_Diagnostics_Debug_Extensions\", \"Win32_System_Diagnostics_Etw\", \"Win32_System_Diagnostics_ProcessSnapshotting\", \"Win32_System_Diagnostics_ToolHelp\", \"Win32_System_Diagnostics_TraceLogging\", \"Win32_System_DistributedTransactionCoordinator\", \"Win32_System_Environment\", \"Win32_System_ErrorReporting\", \"Win32_System_EventCollector\", \"Win32_System_EventLog\", \"Win32_System_EventNotificationService\", \"Win32_System_GroupPolicy\", \"Win32_System_HostCompute\", \"Win32_System_HostComputeNetwork\", \"Win32_System_HostComputeSystem\", \"Win32_System_Hypervisor\", \"Win32_System_IO\", \"Win32_System_Iis\", \"Win32_System_Ioctl\", \"Win32_System_JobObjects\", \"Win32_System_Js\", \"Win32_System_Kernel\", \"Win32_System_LibraryLoader\", \"Win32_System_Mailslots\", \"Win32_System_Mapi\", \"Win32_System_Memory\", \"Win32_System_Memory_NonVolatile\", \"Win32_System_MessageQueuing\", \"Win32_System_MixedReality\", \"Win32_System_Mmc\", \"Win32_System_Ole\", \"Win32_System_ParentalControls\", \"Win32_System_PasswordManagement\", \"Win32_System_Performance\", \"Win32_System_Performance_HardwareCounterProfiling\", \"Win32_System_Pipes\", \"Win32_System_Power\", \"Win32_System_ProcessStatus\", \"Win32_System_RealTimeCommunications\", \"Win32_System_Recovery\", \"Win32_System_Registry\", \"Win32_System_RemoteAssistance\", \"Win32_System_RemoteDesktop\", \"Win32_System_RemoteManagement\", \"Win32_System_RestartManager\", \"Win32_System_Restore\", \"Win32_System_Rpc\", \"Win32_System_Search\", \"Win32_System_Search_Common\", \"Win32_System_SecurityCenter\", \"Win32_System_ServerBackup\", \"Win32_System_Services\", \"Win32_System_SettingsManagementInfrastructure\", \"Win32_System_SetupAndMigration\", \"Win32_System_Shutdown\", \"Win32_System_SideShow\", \"Win32_System_StationsAndDesktops\", \"Win32_System_SubsystemForLinux\", \"Win32_System_SystemInformation\", \"Win32_System_SystemServices\", \"Win32_System_TaskScheduler\", \"Win32_System_Threading\", \"Win32_System_Time\", \"Win32_System_TpmBaseServices\", \"Win32_System_TransactionServer\", \"Win32_System_UpdateAgent\", \"Win32_System_UpdateAssessment\", \"Win32_System_UserAccessLogging\", \"Win32_System_Variant\", \"Win32_System_VirtualDosMachines\", \"Win32_System_WinRT\", \"Win32_System_WinRT_AllJoyn\", \"Win32_System_WinRT_Composition\", \"Win32_System_WinRT_CoreInputView\", \"Win32_System_WinRT_Direct3D11\", \"Win32_System_WinRT_Display\", \"Win32_System_WinRT_Graphics\", \"Win32_System_WinRT_Graphics_Capture\", \"Win32_System_WinRT_Graphics_Direct2D\", \"Win32_System_WinRT_Graphics_Imaging\", \"Win32_System_WinRT_Holographic\", \"Win32_System_WinRT_Isolation\", \"Win32_System_WinRT_ML\", \"Win32_System_WinRT_Media\", \"Win32_System_WinRT_Metadata\", \"Win32_System_WinRT_Pdf\", \"Win32_System_WinRT_Printing\", \"Win32_System_WinRT_Shell\", \"Win32_System_WinRT_Storage\", \"Win32_System_WindowsProgramming\", \"Win32_System_WindowsSync\", \"Win32_System_Wmi\", \"Win32_UI\", \"Win32_UI_Accessibility\", \"Win32_UI_Animation\", \"Win32_UI_ColorSystem\", \"Win32_UI_Controls\", \"Win32_UI_Controls_Dialogs\", \"Win32_UI_Controls_RichEdit\", \"Win32_UI_HiDpi\", \"Win32_UI_Input\", \"Win32_UI_Input_Ime\", \"Win32_UI_Input_Ink\", \"Win32_UI_Input_KeyboardAndMouse\", \"Win32_UI_Input_Pointer\", \"Win32_UI_Input_Radial\", \"Win32_UI_Input_Touch\", \"Win32_UI_Input_XboxController\", \"Win32_UI_InteractionContext\", \"Win32_UI_LegacyWindowsEnvironmentFeatures\", \"Win32_UI_Magnification\", \"Win32_UI_Notifications\", \"Win32_UI_Ribbon\", \"Win32_UI_Shell\", \"Win32_UI_Shell_Common\", \"Win32_UI_Shell_PropertiesSystem\", \"Win32_UI_TabletPC\", \"Win32_UI_TextServices\", \"Win32_UI_WindowsAndMessaging\", \"Win32_UI_Wpf\", \"Win32_Web\", \"Win32_Web_InternetExplorer\", \"default\", \"docs\", \"std\"))" -C metadata=f7ab5bc186195f35 -C extra-filename=-d17d81a9d7399be0 --out-dir G:\proj\freenut\src-tauri\target\debug\build\windows/d17d81a9d7399be0\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\windows-collections/64e11592f0428406\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\windows-core/85b22d973dcc63d7\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\windows-future/2cddde201e32ab12\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\windows-implement/d1d6bdc81e0ab9e4\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\windows-interface/c4507c5444a9e401\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\windows-link/e82a10327b01da6a\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\windows-numerics/fb575863bd5f744c\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\windows-result/a73e94ac4be3662e\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\windows-strings/cff3739cb431c3dc\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\windows-threading/a84a69b561885bbc\out --extern windows_collections=G:\proj\freenut\src-tauri\target\debug\build\windows-collections/64e11592f0428406\out\libwindows_collections-64e11592f0428406.rmeta --extern windows_core=G:\proj\freenut\src-tauri\target\debug\build\windows-core/85b22d973dcc63d7\out\libwindows_core-85b22d973dcc63d7.rmeta --extern windows_future=G:\proj\freenut\src-tauri\target\debug\build\windows-future/2cddde201e32ab12\out\libwindows_future-2cddde201e32ab12.rmeta --extern windows_numerics=G:\proj\freenut\src-tauri\target\debug\build\windows-numerics/fb575863bd5f744c\out\libwindows_numerics-fb575863bd5f744c.rmeta --cap-lints allow` (exit code: 0xc0000409, STATUS_STACK_BUFFER_OVERRUN)
+error: could not compile `tauri-codegen` (lib)
+
+Caused by:
+  process didn't exit successfully: `C:\Users\user\.rustup\toolchains\nightly-x86_64-pc-windows-msvc\bin\rustc.exe --crate-name tauri_codegen --edition=2024 C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\tauri-codegen-2.7.4\src\lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -Z embed-metadata=no -C embed-bitcode=no --cfg "feature=\"brotli\"" --cfg "feature=\"compression\"" --check-cfg cfg(docsrs,test) --check-cfg "cfg(feature, values(\"brotli\", \"compression\", \"config-json5\", \"config-toml\", \"isolation\"))" -C metadata=59108fc2fbfc890a -C extra-filename=-c931b3197af7ebcc --out-dir G:\proj\freenut\src-tauri\target\debug\build\tauri-codegen/c931b3197af7ebcc\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\adler2/313bac26b5eb493d\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\aho-corasick/e18341349436c28b\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\alloc-no-stdlib/11f7ae7b048a5261\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\alloc-stdlib/39e34c6ff919a625\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\anyhow/ee155115ffc521f9\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\base64/8848ccf45a034eed\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\bit-set/4dbc2bcd1bd2ea69\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\bit-vec/35139f3e61d272af\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\bitflags/ef0b3e55cb607736\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\block-buffer/748756c3df799745\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\brotli/a4643ec96820dab9\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\brotli-decompressor/b2e944f89e1fd112\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\byteorder/388dca777b232cb7\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\bytes/cd24aaa0a7c60b9d\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\camino/825dec82d4d07785\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\cargo-platform/385b5179b9540125\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\cargo_metadata/66c626ca950afff4\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\cfb/35f4b6e2b2ab8b74\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\cfg-if/cfd8c50c4bd05d34\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\cpufeatures/7431a0458e916e68\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\crc32fast/c2da9341777742c8\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\crypto-common/ec9264850bad9f84\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\cssparser/7db9cd7bc9077853\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\cssparser-macros/5f8261d0be850393\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\ctor/355a2ea92c585bbe\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\deranged/c0c9d9f3811c18a0\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\derive_more/2cc38aecf2ce696e\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\derive_more-impl/cda3e6cb1addfce2\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\digest/2129cb58bdd0703c\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\displaydoc/53f0e6d972d08775\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\dom_query/a33b49d3f0389a21\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\dtoa/47d0d352311aba32\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\dtoa-short/1a40ba440cb2c229\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\dunce/b5a77c5172d90fbd\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\dyn-clone/59be26177d78f907\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\equivalent/0d28b728f0531fc7\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\erased-serde/221fd4487ffaca19\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\fdeflate/eceb0b3cbaabcdee\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\flate2/3a87f6a30b27508e\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\fnv/9e0dab7517d95d54\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\foldhash/6f862a0f708996fc\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\form_urlencoded/5f4c63deebde723f\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\generic-array/5a6e83dc511d7644\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\getrandom/5ec053889aabf811\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\glob/0ae6fdc219675e10\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\hashbrown/7b9c59a06ec6ac06\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\hashbrown/acc7afcc3ea81fac\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\html5ever/0999aea9bf849597\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\http/6dcd38c75a2d163a\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\ico/dac690510468a99d\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\icu_collections/92bbfc529807e92d\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\icu_locale_core/ca55909aba18cb9d\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\icu_normalizer/4506228b9e0aad54\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\icu_normalizer_data/ddb3523979410848\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\icu_properties/c363ec8fe1e6ce92\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\icu_properties_data/ba9f09fd643f1b89\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\icu_provider/72d7eedf35b92870\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\idna/8291bf53cbefb907\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\idna_adapter/999da3cdc1d01036\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\indexmap/8ef07afaf22ed0f1\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\indexmap/fa64b064cdb83e81\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\infer/ca3b61ace52ecfe7\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\itoa/39ceb4649ae9b769\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\json-patch/894d940be2520808\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\jsonptr/e55894948c2448fa\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\litemap/d177c4a7950abba5\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\lock_api/709d723ba92b620c\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\log/d66fce626600a903\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\markup5ever/8160f877bb9cb8aa\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\memchr/f4d3b52ceea3902a\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\miniz_oxide/0c5906bb13204964\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\miniz_oxide/5551318bfa5bc3fc\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\new_debug_unreachable/1df5dfdd4769daff\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\num-conv/671cb5cfc8b6a912\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\parking_lot/2e0633578271f8d4\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\parking_lot_core/35d99232ac916ea2\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\percent-encoding/d4323f9f9d4a423c\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\phf/45208a9e77ed383a\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\phf_macros/71b779fdd2316e14\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\phf_shared/790685eede900849\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\plist/da3210f6d5a03fd8\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\png/d6f4d228250dce97\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\potential_utf/4b02bcc3ea917564\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\powerfmt/2557ef6ee48fb308\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\precomputed-hash/901c6767e2efb3b3\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\proc-macro2/32b88f8bc1655287\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\quick-xml/9fd4679a56fae469\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\quote/ea0d4d2560286498\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\regex/e7612bb8b4e8a706\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\regex-automata/ec4c80b48cf3082c\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\regex-syntax/2d4cdcd7ae66d370\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\rustc-hash/5f100a3824917fa7\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\same-file/9a0776d26ac030f1\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\schemars/42665cb549638402\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\schemars_derive/8c6237149931b59d\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\scopeguard/db6281b65f231f01\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\selectors/b47c36e9fe08f100\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\semver/26202f37c6473b47\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\serde/b80eabc1ef8a5d6e\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\serde-untagged/c590ce544b77cbdc\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\serde_core/fb53aa4f09844b3c\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\serde_derive/03ffeac528e7f927\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\serde_json/feac8d8a27edad35\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\serde_spanned/8c4374f37da6f3a2\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\serde_with/8e8bef8b1dbafc55\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\serde_with_macros/7751b22fd8a171ea\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\servo_arc/a6d79c265ab4a259\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\sha2/ad46a4cbdc3d798f\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\simd-adler32/64b70592b45fe37f\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\siphasher/9070933db0d6b0ca\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\smallvec/b8cd8a4ea3059ca5\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\stable_deref_trait/c7a491446fa1d4dc\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\string_cache/c3efad21646a1d9c\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\syn/518c765b082cf527\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\tauri-utils/fe0fb726d7faaa8d\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\tendril/ac7d16519ada3426\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\thiserror/cab043dc2810b1eb\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\thiserror-impl/3a15856195ac968e\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\time/dc0d6bf49f687dc3\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\time-core/8a092226b7f9338a\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\tinystr/c2eea407049309d4\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\toml/ce009280d7636c92\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\toml_datetime/3de52fc2e34910d3\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\toml_parser/0179bc3eccf3904a\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\toml_writer/5baea74f4178b6a9\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\typeid/c43812f80dd00a2d\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\typenum/d54ef4dddedd0d67\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\unicode-ident/f9e785937df77dd7\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\url/0dc3ef15e70017e5\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\urlpattern/328bd067b9db99ec\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\utf8_iter/ef1f04e7f9ce124a\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\utf_types/34a3d40398393176\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\uuid/f6fdd343645003e3\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\walkdir/e19b3288dbb0a4f7\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\web-time/f98fb191f8ba1c21\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\web_atoms/30431a217fe9d122\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\winapi-util/227b3d4c62da6525\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\windows-link/cb4c716d40f07218\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\windows-sys/27672a717fcc9924\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\winnow/345b4389c9e6b446\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\writeable/2a2cd67b69345b8b\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\yoke/214bd40edd704ff4\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\yoke-derive/020fbefab232cc83\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\zerofrom/6f1ee64a0ba28795\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\zerofrom-derive/62df432dbf360888\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\zerotrie/61ad129092b28a26\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\zerovec/76bc304ef23c954f\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\zerovec-derive/578e5736ebb0c399\out -L dependency=G:\proj\freenut\src-tauri\target\debug\build\zmij/bdc5646b8dc4d328\out --extern base64=G:\proj\freenut\src-tauri\target\debug\build\base64/8848ccf45a034eed\out\libbase64-8848ccf45a034eed.rmeta --extern brotli=G:\proj\freenut\src-tauri\target\debug\build\brotli/a4643ec96820dab9\out\libbrotli-a4643ec96820dab9.rmeta --extern ico=G:\proj\freenut\src-tauri\target\debug\build\ico/dac690510468a99d\out\libico-dac690510468a99d.rmeta --extern json_patch=G:\proj\freenut\src-tauri\target\debug\build\json-patch/894d940be2520808\out\libjson_patch-894d940be2520808.rmeta --extern png=G:\proj\freenut\src-tauri\target\debug\build\png/d6f4d228250dce97\out\libpng-d6f4d228250dce97.rmeta --extern proc_macro2=G:\proj\freenut\src-tauri\target\debug\build\proc-macro2/32b88f8bc1655287\out\libproc_macro2-32b88f8bc1655287.rmeta --extern quote=G:\proj\freenut\src-tauri\target\debug\build\quote/ea0d4d2560286498\out\libquote-ea0d4d2560286498.rmeta --extern semver=G:\proj\freenut\src-tauri\target\debug\build\semver/26202f37c6473b47\out\libsemver-26202f37c6473b47.rmeta --extern serde=G:\proj\freenut\src-tauri\target\debug\build\serde/b80eabc1ef8a5d6e\out\libserde-b80eabc1ef8a5d6e.rmeta --extern serde_json=G:\proj\freenut\src-tauri\target\debug\build\serde_json/feac8d8a27edad35\out\libserde_json-feac8d8a27edad35.rmeta --extern sha2=G:\proj\freenut\src-tauri\target\debug\build\sha2/ad46a4cbdc3d798f\out\libsha2-ad46a4cbdc3d798f.rmeta --extern syn=G:\proj\freenut\src-tauri\target\debug\build\syn/518c765b082cf527\out\libsyn-518c765b082cf527.rmeta --extern tauri_utils=G:\proj\freenut\src-tauri\target\debug\build\tauri-utils/fe0fb726d7faaa8d\out\libtauri_utils-fe0fb726d7faaa8d.rmeta --extern thiserror=G:\proj\freenut\src-tauri\target\debug\build\thiserror/cab043dc2810b1eb\out\libthiserror-cab043dc2810b1eb.rmeta --extern url=G:\proj\freenut\src-tauri\target\debug\build\url/0dc3ef15e70017e5\out\liburl-0dc3ef15e70017e5.rmeta --extern uuid=G:\proj\freenut\src-tauri\target\debug\build\uuid/f6fdd343645003e3\out\libuuid-f6fdd343645003e3.rmeta --extern walkdir=G:\proj\freenut\src-tauri\target\debug\build\walkdir/e19b3288dbb0a4f7\out\libwalkdir-e19b3288dbb0a4f7.rmeta --cap-lints allow` (exit code: 0xc0000409, STATUS_STACK_BUFFER_OVERRUN)
+error[E0463]: can't find crate for `serde_json`
+  --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\tauri-utils-2.10.2\src\config.rs:36:5
+   |
+36 | use serde_json::Value as JsonValue;
+   |     ^^^^^^^^^^ can't find crate
+
+error[E0463]: can't find crate for `json_patch`
+ --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\tauri-utils-2.10.2\src\config\parse.rs:7:5
+  |
+7 | use json_patch::merge;
+  |     ^^^^^^^^^^ can't find crate
+
+error[E0463]: can't find crate for `plist`
+    --> C:\Users\user\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\tauri-utils-2.10.2\src\config.rs:1324:7
+     |
+1324 |   use plist::{Dictionary, Value};
+     |       ^^^^^ can't find crate
+
+For more information about this error, try `rustc --explain E0463`.
+error: could not compile `tauri-utils` (lib) due to 3 previous errors

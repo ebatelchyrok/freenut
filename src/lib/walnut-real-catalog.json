@@ -1,0 +1,1312 @@
+{
+  "_comment": "Real desktop Chrome distributions (Apify fingerprint network via browserforge, 2500 samples per OS). weight = samples out of `samples`. Software renderers are excluded. Used for weighted generation and for the 'how common is this' hints in the fingerprint studio. Keep src/lib/walnut-real-catalog.json identical (a test checks it).",
+  "source": "apify_fingerprint_datapoints via browserforge",
+  "windows": {
+    "samples": 2500,
+    "gpus": [
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 155
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00005917) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 68
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 64
+      },
+      {
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 62
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009B41) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 56
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 51
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) HD Graphics 620 (0x00005916) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 49
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 47
+      },
+      {
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x0000164C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 42
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 42
+      },
+      {
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 42
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 38
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 37
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00003E9B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 35
+      },
+      {
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon (TM) Graphics (0x000015E7) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 34
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 33
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00008A56) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 33
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A1) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 32
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 32
+      },
+      {
+        "vendor": "Google Inc. (NVIDIA)",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 27
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) HD Graphics Family (0x00000A16) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 25
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A78) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 25
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A68) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 25
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00004628) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 23
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046B3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 22
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009BC4) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 21
+      },
+      {
+        "vendor": "Google Inc. (NVIDIA)",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 21
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) Graphics (0x00007D45) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 21
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) HD Graphics 4600 (0x00000412) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 20
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) HD Graphics 530 (0x00001912) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 18
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 18
+      },
+      {
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015D8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 17
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00009BC8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 16
+      },
+      {
+        "vendor": "Google Inc. (NVIDIA)",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 (0x00001F99) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 15
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A721) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 15
+      },
+      {
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon RX 580 2048SP (0x00006FDF) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 15
+      },
+      {
+        "vendor": "Google Inc. (NVIDIA)",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 (0x00002584) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 15
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 15
+      },
+      {
+        "vendor": "Google Inc. (NVIDIA)",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 Ti (0x00001C82) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 15
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 15
+      },
+      {
+        "vendor": "Google Inc. (NVIDIA)",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 (0x00002484) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 14
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 730 (0x00004692) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 13
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) HD Graphics 630 (0x00005912) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 13
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) Iris(R) Plus Graphics (0x00008A52) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 13
+      },
+      {
+        "vendor": "Google Inc. (NVIDIA)",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1660 SUPER (0x000021C4) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 13
+      },
+      {
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 12
+      },
+      {
+        "vendor": "Google Inc. (NVIDIA)",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 12
+      },
+      {
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x000015D8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 12
+      },
+      {
+        "vendor": "Google Inc. (NVIDIA)",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1060 3GB (0x00001C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 12
+      },
+      {
+        "vendor": "Google Inc. (NVIDIA)",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 12
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00003E92) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 12
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) HD Graphics (0x00000152) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 12
+      },
+      {
+        "vendor": "Google Inc. (NVIDIA)",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 (0x00001F82) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 11
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) Graphics (0x00007D41) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 11
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) HD Graphics 4000 (0x00000166) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 11
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x0000A780) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 11
+      },
+      {
+        "vendor": "Google Inc. (NVIDIA)",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 11
+      },
+      {
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001506) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 11
+      },
+      {
+        "vendor": "Google Inc. (NVIDIA)",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 (0x00001F91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 10
+      },
+      {
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "weight": 10
+      }
+    ],
+    "screens": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "weight": 664
+      },
+      {
+        "width": 1536,
+        "height": 864,
+        "weight": 597
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "weight": 243
+      },
+      {
+        "width": 2560,
+        "height": 1440,
+        "weight": 194
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "weight": 166
+      },
+      {
+        "width": 1680,
+        "height": 1050,
+        "weight": 91
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "weight": 67
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "weight": 66
+      },
+      {
+        "width": 1536,
+        "height": 960,
+        "weight": 63
+      },
+      {
+        "width": 1707,
+        "height": 1067,
+        "weight": 35
+      },
+      {
+        "width": 1600,
+        "height": 900,
+        "weight": 31
+      },
+      {
+        "width": 3440,
+        "height": 1440,
+        "weight": 30
+      },
+      {
+        "width": 1920,
+        "height": 1200,
+        "weight": 24
+      },
+      {
+        "width": 2048,
+        "height": 1152,
+        "weight": 23
+      },
+      {
+        "width": 3840,
+        "height": 2160,
+        "weight": 20
+      }
+    ],
+    "coresMemory": [
+      {
+        "cores": 8,
+        "memory": 16,
+        "weight": 271
+      },
+      {
+        "cores": 12,
+        "memory": 16,
+        "weight": 241
+      },
+      {
+        "cores": 8,
+        "memory": 8,
+        "weight": 232
+      },
+      {
+        "cores": 12,
+        "memory": 8,
+        "weight": 161
+      },
+      {
+        "cores": 4,
+        "memory": 16,
+        "weight": 142
+      },
+      {
+        "cores": 16,
+        "memory": 16,
+        "weight": 141
+      },
+      {
+        "cores": 8,
+        "memory": 32,
+        "weight": 141
+      },
+      {
+        "cores": 12,
+        "memory": 32,
+        "weight": 114
+      },
+      {
+        "cores": 4,
+        "memory": 8,
+        "weight": 110
+      },
+      {
+        "cores": 16,
+        "memory": 8,
+        "weight": 90
+      },
+      {
+        "cores": 4,
+        "memory": 32,
+        "weight": 78
+      },
+      {
+        "cores": 16,
+        "memory": 32,
+        "weight": 54
+      },
+      {
+        "cores": 8,
+        "memory": 4,
+        "weight": 53
+      },
+      {
+        "cores": 4,
+        "memory": 4,
+        "weight": 44
+      },
+      {
+        "cores": 20,
+        "memory": 16,
+        "weight": 35
+      },
+      {
+        "cores": 2,
+        "memory": 16,
+        "weight": 35
+      },
+      {
+        "cores": 12,
+        "memory": 4,
+        "weight": 32
+      },
+      {
+        "cores": 16,
+        "memory": 4,
+        "weight": 28
+      },
+      {
+        "cores": 24,
+        "memory": 16,
+        "weight": 26
+      },
+      {
+        "cores": 20,
+        "memory": 32,
+        "weight": 23
+      }
+    ],
+    "cores": {
+      "2": 78,
+      "3": 43,
+      "4": 376,
+      "5": 24,
+      "6": 48,
+      "7": 10,
+      "8": 698,
+      "9": 15,
+      "10": 16,
+      "11": 18,
+      "12": 548,
+      "13": 2,
+      "14": 39,
+      "15": 3,
+      "16": 313,
+      "17": 2,
+      "18": 7,
+      "19": 2,
+      "20": 87,
+      "22": 22,
+      "24": 67,
+      "26": 1,
+      "28": 28,
+      "32": 40,
+      "36": 5,
+      "40": 2,
+      "44": 1,
+      "48": 1,
+      "56": 2,
+      "64": 2
+    },
+    "deviceMemory": {
+      "2": 3,
+      "4": 215,
+      "8": 756,
+      "16": 1022,
+      "32": 504
+    }
+  },
+  "macos": {
+    "samples": 2500,
+    "gpus": [
+      {
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "weight": 420
+      },
+      {
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+        "weight": 346
+      },
+      {
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+        "weight": 297
+      },
+      {
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)",
+        "weight": 233
+      },
+      {
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+        "weight": 194
+      },
+      {
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)",
+        "weight": 147
+      },
+      {
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)",
+        "weight": 126
+      },
+      {
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)",
+        "weight": 85
+      },
+      {
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+        "weight": 77
+      },
+      {
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+        "weight": 75
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) UHD Graphics 630, Unspecified Version)",
+        "weight": 75
+      },
+      {
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+        "weight": 70
+      },
+      {
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+        "weight": 37
+      },
+      {
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+        "weight": 35
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 645, Unspecified Version)",
+        "weight": 34
+      },
+      {
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Max, Unspecified Version)",
+        "weight": 34
+      },
+      {
+        "vendor": "Google Inc. (Intel Inc.)",
+        "renderer": "ANGLE (Intel Inc., Intel(R) HD Graphics 6000, OpenGL 4.1)",
+        "weight": 25
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics, Unspecified Version)",
+        "weight": 21
+      },
+      {
+        "vendor": "Google Inc. (Intel Inc.)",
+        "renderer": "ANGLE (Intel Inc., Intel Iris Pro OpenGL Engine, OpenGL 4.1)",
+        "weight": 17
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 640, Unspecified Version)",
+        "weight": 14
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) UHD Graphics 617, Unspecified Version)",
+        "weight": 13
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics 655, Unspecified Version)",
+        "weight": 12
+      },
+      {
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)",
+        "weight": 11
+      },
+      {
+        "vendor": "Google Inc. (Intel Inc.)",
+        "renderer": "ANGLE (Intel Inc., Intel Iris OpenGL Engine, OpenGL 4.1)",
+        "weight": 7
+      },
+      {
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, ANGLE Metal Renderer: AMD Radeon Pro Vega 56, Unspecified Version)",
+        "weight": 6
+      },
+      {
+        "vendor": "Google Inc. (Intel Inc.)",
+        "renderer": "ANGLE (Intel Inc., Intel(R) Iris(TM) Graphics 6100, OpenGL 4.1)",
+        "weight": 6
+      },
+      {
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, ANGLE Metal Renderer: AMD Radeon Pro 5300, Unspecified Version)",
+        "weight": 5
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) HD Graphics 630, Unspecified Version)",
+        "weight": 5
+      },
+      {
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+        "weight": 5
+      },
+      {
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Ultra, Unspecified Version)",
+        "weight": 4
+      }
+    ],
+    "screens": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "weight": 449
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "weight": 332
+      },
+      {
+        "width": 1470,
+        "height": 956,
+        "weight": 282
+      },
+      {
+        "width": 1512,
+        "height": 982,
+        "weight": 264
+      },
+      {
+        "width": 2560,
+        "height": 1440,
+        "weight": 216
+      },
+      {
+        "width": 1728,
+        "height": 1117,
+        "weight": 175
+      },
+      {
+        "width": 1680,
+        "height": 1050,
+        "weight": 167
+      },
+      {
+        "width": 3440,
+        "height": 1440,
+        "weight": 97
+      },
+      {
+        "width": 1710,
+        "height": 1107,
+        "weight": 65
+      },
+      {
+        "width": 1800,
+        "height": 1169,
+        "weight": 46
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "weight": 45
+      },
+      {
+        "width": 1792,
+        "height": 1120,
+        "weight": 33
+      },
+      {
+        "width": 3008,
+        "height": 1692,
+        "weight": 30
+      },
+      {
+        "width": 3840,
+        "height": 2160,
+        "weight": 25
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "weight": 23
+      }
+    ],
+    "coresMemory": [
+      {
+        "cores": 8,
+        "memory": 16,
+        "weight": 387
+      },
+      {
+        "cores": 10,
+        "memory": 16,
+        "weight": 339
+      },
+      {
+        "cores": 8,
+        "memory": 8,
+        "weight": 273
+      },
+      {
+        "cores": 10,
+        "memory": 8,
+        "weight": 215
+      },
+      {
+        "cores": 8,
+        "memory": 32,
+        "weight": 139
+      },
+      {
+        "cores": 10,
+        "memory": 32,
+        "weight": 110
+      },
+      {
+        "cores": 12,
+        "memory": 16,
+        "weight": 88
+      },
+      {
+        "cores": 2,
+        "memory": 16,
+        "weight": 63
+      },
+      {
+        "cores": 12,
+        "memory": 8,
+        "weight": 62
+      },
+      {
+        "cores": 2,
+        "memory": 8,
+        "weight": 55
+      },
+      {
+        "cores": 4,
+        "memory": 8,
+        "weight": 47
+      },
+      {
+        "cores": 14,
+        "memory": 16,
+        "weight": 46
+      },
+      {
+        "cores": 4,
+        "memory": 16,
+        "weight": 45
+      },
+      {
+        "cores": 14,
+        "memory": 8,
+        "weight": 44
+      },
+      {
+        "cores": 6,
+        "memory": 8,
+        "weight": 39
+      },
+      {
+        "cores": 6,
+        "memory": 16,
+        "weight": 38
+      },
+      {
+        "cores": 8,
+        "memory": 4,
+        "weight": 37
+      },
+      {
+        "cores": 10,
+        "memory": 4,
+        "weight": 35
+      },
+      {
+        "cores": 11,
+        "memory": 16,
+        "weight": 33
+      },
+      {
+        "cores": 12,
+        "memory": 32,
+        "weight": 30
+      }
+    ],
+    "cores": {
+      "2": 150,
+      "3": 36,
+      "4": 112,
+      "5": 27,
+      "6": 99,
+      "7": 23,
+      "8": 844,
+      "9": 21,
+      "10": 706,
+      "11": 69,
+      "12": 190,
+      "13": 2,
+      "14": 119,
+      "15": 23,
+      "16": 45,
+      "18": 22,
+      "24": 1,
+      "28": 3,
+      "32": 5,
+      "384": 3
+    },
+    "deviceMemory": {
+      "0.5": 13,
+      "1": 6,
+      "2": 11,
+      "4": 114,
+      "8": 824,
+      "16": 1141,
+      "32": 391
+    }
+  },
+  "linux": {
+    "samples": 2500,
+    "gpus": [
+      {
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL ES 3.2)",
+        "weight": 140
+      },
+      {
+        "vendor": "Google Inc. (NVIDIA Corporation)",
+        "renderer": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 3090/PCIe/SSE2, OpenGL 4.5.0)",
+        "weight": 126
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (CML GT2), OpenGL ES 3.2)",
+        "weight": 116
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) UHD Graphics 620 (KBL GT2), OpenGL ES 3.2)",
+        "weight": 70
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) Iris(R) Xe Graphics (TGL GT2), OpenGL ES 3.2)",
+        "weight": 55
+      },
+      {
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL 4.6)",
+        "weight": 50
+      },
+      {
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon RX 580 Series (polaris10 LLVM 15.0.7), OpenGL 4.6)",
+        "weight": 49
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) UHD Graphics 620 (WHL GT2), OpenGL 4.6)",
+        "weight": 49
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL 4.6)",
+        "weight": 44
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) HD Graphics 620 (KBL GT2), OpenGL ES 3.2)",
+        "weight": 38
+      },
+      {
+        "vendor": "Qualcomm",
+        "renderer": "Adreno (TM) 720",
+        "weight": 33
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) Iris(R) Xe Graphics (RPL-P), OpenGL ES 3.2)",
+        "weight": 33
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) HD Graphics 4600 (HSW GT2), OpenGL ES 3.2)",
+        "weight": 32
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) Arc(tm) Graphics (MTL), OpenGL ES 3.2)",
+        "weight": 31
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) UHD Graphics 620 (WHL GT2), OpenGL ES 3.2)",
+        "weight": 31
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (ADL GT2), OpenGL 4.6)",
+        "weight": 30
+      },
+      {
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon 660M (radeonsi rembrandt LLVM 20.1.2), OpenGL 4.6)",
+        "weight": 30
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (RPL-U), OpenGL 4.6)",
+        "weight": 30
+      },
+      {
+        "vendor": "Google Inc. (NVIDIA Corporation)",
+        "renderer": "ANGLE (NVIDIA Corporation, NVIDIA GeForce GTX 1060 6GB/PCIe/SSE2, OpenGL 4.5.0)",
+        "weight": 29
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) HD Graphics 3000 (SNB GT2), OpenGL 3.3)",
+        "weight": 28
+      },
+      {
+        "vendor": "Google Inc. (NVIDIA Corporation)",
+        "renderer": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4070 Ti/PCIe/SSE2, OpenGL 4.5.0)",
+        "weight": 27
+      },
+      {
+        "vendor": "Google Inc. (NVIDIA Corporation)",
+        "renderer": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4080 Laptop GPU/PCIe/SSE2, OpenGL ES 3.2)",
+        "weight": 26
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (RPL-P), OpenGL 4.6)",
+        "weight": 25
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) HD Graphics 5500 (BDW GT2), OpenGL 4.6)",
+        "weight": 24
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (ADL-S GT0.5), OpenGL ES 3.2)",
+        "weight": 24
+      },
+      {
+        "vendor": "Google Inc. (NVIDIA Corporation)",
+        "renderer": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 5090/PCIe/SSE2, OpenGL 4.5.0)",
+        "weight": 24
+      },
+      {
+        "vendor": "Google Inc. (Qualcomm)",
+        "renderer": "ANGLE (Qualcomm, Adreno (TM) 660, OpenGL ES 3.2)",
+        "weight": 23
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (ARL), OpenGL 4.6)",
+        "weight": 23
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (ADL GT2), OpenGL ES 3.2)",
+        "weight": 23
+      },
+      {
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon R7 200 Series (radeonsi oland ACO), OpenGL ES 3.2)",
+        "weight": 22
+      },
+      {
+        "vendor": "Google Inc. (NVIDIA Corporation)",
+        "renderer": "ANGLE (NVIDIA Corporation, NVIDIA GeForce GTX 1070 Ti/PCIe/SSE2, OpenGL 4.5.0)",
+        "weight": 22
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) HD Graphics 520 (SKL GT2), OpenGL ES 3.2)",
+        "weight": 22
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (RPL-P), OpenGL ES 3.2)",
+        "weight": 21
+      },
+      {
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon Graphics (radeonsi gfx1150 LLVM 20.1.2), OpenGL ES 3.2)",
+        "weight": 21
+      },
+      {
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon 860M (radeonsi gfx1152 LLVM 20.1.2 DRM 3.64 6.17.0-14-generic), OpenGL ES 3.2)",
+        "weight": 21
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) Graphics (LNL), OpenGL ES 3.2)",
+        "weight": 21
+      },
+      {
+        "vendor": "Google Inc. (NVIDIA Corporation)",
+        "renderer": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 3080 Ti/PCIe/SSE2, OpenGL ES 3.2)",
+        "weight": 20
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) HD Graphics 520 (SKL GT2), OpenGL 4.6)",
+        "weight": 20
+      },
+      {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Mesa Intel(R) UHD Graphics 630 (CFL GT2), OpenGL ES 3.2)",
+        "weight": 20
+      },
+      {
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, RENOIR(renoir LLVM 15.0.7), OpenGL 4.6)",
+        "weight": 20
+      }
+    ],
+    "screens": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "weight": 1004
+      },
+      {
+        "width": 2560,
+        "height": 1440,
+        "weight": 408
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "weight": 118
+      },
+      {
+        "width": 1536,
+        "height": 864,
+        "weight": 115
+      },
+      {
+        "width": 1680,
+        "height": 1050,
+        "weight": 98
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "weight": 97
+      },
+      {
+        "width": 3440,
+        "height": 1440,
+        "weight": 69
+      },
+      {
+        "width": 800,
+        "height": 600,
+        "weight": 67
+      },
+      {
+        "width": 3840,
+        "height": 2160,
+        "weight": 61
+      },
+      {
+        "width": 1600,
+        "height": 900,
+        "weight": 55
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "weight": 48
+      },
+      {
+        "width": 3072,
+        "height": 1728,
+        "weight": 32
+      },
+      {
+        "width": 2560,
+        "height": 1600,
+        "weight": 32
+      },
+      {
+        "width": 509,
+        "height": 1158,
+        "weight": 25
+      },
+      {
+        "width": 1920,
+        "height": 1200,
+        "weight": 25
+      }
+    ],
+    "coresMemory": [
+      {
+        "cores": 12,
+        "memory": 8,
+        "weight": 289
+      },
+      {
+        "cores": 8,
+        "memory": 8,
+        "weight": 182
+      },
+      {
+        "cores": 4,
+        "memory": 8,
+        "weight": 144
+      },
+      {
+        "cores": 16,
+        "memory": 32,
+        "weight": 110
+      },
+      {
+        "cores": 16,
+        "memory": 8,
+        "weight": 109
+      },
+      {
+        "cores": 8,
+        "memory": 32,
+        "weight": 101
+      },
+      {
+        "cores": 8,
+        "memory": 16,
+        "weight": 83
+      },
+      {
+        "cores": 8,
+        "memory": 4,
+        "weight": 79
+      },
+      {
+        "cores": 12,
+        "memory": 16,
+        "weight": 74
+      },
+      {
+        "cores": 12,
+        "memory": 32,
+        "weight": 74
+      },
+      {
+        "cores": 16,
+        "memory": 16,
+        "weight": 69
+      },
+      {
+        "cores": 32,
+        "memory": 8,
+        "weight": 60
+      },
+      {
+        "cores": 20,
+        "memory": 8,
+        "weight": 55
+      },
+      {
+        "cores": 4,
+        "memory": 16,
+        "weight": 54
+      },
+      {
+        "cores": 4,
+        "memory": 4,
+        "weight": 50
+      },
+      {
+        "cores": 16,
+        "memory": 4,
+        "weight": 48
+      },
+      {
+        "cores": 2,
+        "memory": 8,
+        "weight": 45
+      },
+      {
+        "cores": 12,
+        "memory": 4,
+        "weight": 45
+      },
+      {
+        "cores": 4,
+        "memory": 32,
+        "weight": 41
+      },
+      {
+        "cores": 2,
+        "memory": 4,
+        "weight": 37
+      }
+    ],
+    "cores": {
+      "2": 146,
+      "3": 93,
+      "4": 298,
+      "5": 10,
+      "6": 60,
+      "7": 93,
+      "8": 453,
+      "9": 16,
+      "10": 67,
+      "11": 12,
+      "12": 496,
+      "13": 3,
+      "14": 9,
+      "15": 26,
+      "16": 345,
+      "17": 19,
+      "20": 68,
+      "21": 4,
+      "22": 11,
+      "23": 19,
+      "24": 103,
+      "27": 21,
+      "28": 22,
+      "30": 12,
+      "32": 94
+    },
+    "deviceMemory": {
+      "0.5": 27,
+      "1": 21,
+      "2": 23,
+      "4": 355,
+      "8": 1109,
+      "16": 439,
+      "32": 526
+    }
+  }
+}

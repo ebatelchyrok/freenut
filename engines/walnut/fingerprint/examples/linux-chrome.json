@@ -1,0 +1,178 @@
+{
+  "seed": "13209981125578410437",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+  "uaData": {
+    "brand": "Google Chrome",
+    "fullVersion": "156.0.8078.79",
+    "platform": "Linux",
+    "platformVersion": "6.8.0",
+    "architecture": "x86",
+    "bitness": "64",
+    "model": "",
+    "mobile": false,
+    "wow64": false,
+    "formFactors": [
+      "Desktop"
+    ]
+  },
+  "navigator": {
+    "platform": "Linux x86_64",
+    "hardwareConcurrency": 8,
+    "deviceMemory": 8,
+    "maxTouchPoints": 0,
+    "hideWebdriver": true
+  },
+  "screen": {
+    "width": 1920,
+    "height": 1080,
+    "availLeft": 0,
+    "availTop": 32,
+    "availWidth": 1920,
+    "availHeight": 1048,
+    "colorDepth": 24,
+    "isExtended": false
+  },
+  "timezone": "Europe/Berlin",
+  "webgl": {
+    "vendor": "Google Inc. (Intel)",
+    "renderer": "ANGLE (Intel, Mesa Intel(R) UHD Graphics 620 (KBL GT2), OpenGL 4.6)"
+  },
+  "webgpu": {
+    "vendor": "intel",
+    "architecture": "gen-9",
+    "device": "",
+    "description": ""
+  },
+  "noise": {
+    "canvas": true,
+    "audio": true,
+    "clientRects": false,
+    "textMetrics": true
+  },
+  "fonts": [
+    "Cantarell",
+    "DejaVu Sans",
+    "DejaVu Sans Mono",
+    "DejaVu Serif",
+    "Liberation Mono",
+    "Liberation Sans",
+    "Liberation Serif",
+    "Noto Color Emoji",
+    "Noto Mono",
+    "Noto Sans",
+    "Noto Sans CJK JP",
+    "Noto Sans Mono",
+    "Noto Serif",
+    "Ubuntu",
+    "Ubuntu Condensed",
+    "Ubuntu Mono",
+    "Ubuntu Sans",
+    "Ubuntu Sans Mono"
+  ],
+  "speechVoices": [
+    {
+      "name": "Google Deutsch",
+      "lang": "de-DE",
+      "localService": false
+    },
+    {
+      "name": "Google US English",
+      "lang": "en-US",
+      "localService": false
+    },
+    {
+      "name": "Google UK English Female",
+      "lang": "en-GB",
+      "localService": false
+    },
+    {
+      "name": "Google UK English Male",
+      "lang": "en-GB",
+      "localService": false
+    },
+    {
+      "name": "Google español",
+      "lang": "es-ES",
+      "localService": false
+    },
+    {
+      "name": "Google español de Estados Unidos",
+      "lang": "es-US",
+      "localService": false
+    },
+    {
+      "name": "Google français",
+      "lang": "fr-FR",
+      "localService": false
+    },
+    {
+      "name": "Google हिन्दी",
+      "lang": "hi-IN",
+      "localService": false
+    },
+    {
+      "name": "Google Bahasa Indonesia",
+      "lang": "id-ID",
+      "localService": false
+    },
+    {
+      "name": "Google italiano",
+      "lang": "it-IT",
+      "localService": false
+    },
+    {
+      "name": "Google 日本語",
+      "lang": "ja-JP",
+      "localService": false
+    },
+    {
+      "name": "Google 한국의",
+      "lang": "ko-KR",
+      "localService": false
+    },
+    {
+      "name": "Google Nederlands",
+      "lang": "nl-NL",
+      "localService": false
+    },
+    {
+      "name": "Google polski",
+      "lang": "pl-PL",
+      "localService": false
+    },
+    {
+      "name": "Google português do Brasil",
+      "lang": "pt-BR",
+      "localService": false
+    },
+    {
+      "name": "Google русский",
+      "lang": "ru-RU",
+      "localService": false
+    },
+    {
+      "name": "Google 普通话（中国大陆）",
+      "lang": "zh-CN",
+      "localService": false
+    },
+    {
+      "name": "Google 粤語（香港）",
+      "lang": "zh-HK",
+      "localService": false
+    },
+    {
+      "name": "Google 國語（臺灣）",
+      "lang": "zh-TW",
+      "localService": false
+    }
+  ],
+  "battery": {
+    "charging": true,
+    "level": 1,
+    "chargingTime": 0,
+    "dischargingTime": -1
+  },
+  "keyboardLayout": "us",
+  "diskSizeBytes": "255953203200",
+  "jsHeapSizeLimit": 4294705152
+}

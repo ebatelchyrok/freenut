@@ -1,0 +1,32 @@
+FreeNut Browser
+Copyright (C) FreeNut Browser contributors
+
+This program is a modified version of Donut Browser
+(https://github.com/donutbrowser/donutbrowser), licensed under the GNU Affero
+General Public License v3.0. The modifications are licensed under the same
+terms. See LICENSE for the full text.
+
+Modifications include, among others:
+- all local features unlocked (automation API, MCP, bulk actions, fingerprint
+  editing, launch arguments), no request quota and no commercial-use trial;
+- Camoufox restored and used as the default engine;
+- a scenario automation engine, visual builder, run monitor and REST API
+  (src-tauri/src/freenut_automation, src/components/automation);
+- Firefox (.xpi) extension support;
+- renamed application identifiers and data directories.
+
+Camoufox (https://github.com/daijro/camoufox) is distributed under the Mozilla
+Public License 2.0 and is downloaded at runtime.
+
+Walnut (engines/walnut), FreeNut's own Chromium engine, is built from
+Chromium and ungoogled-chromium (BSD-3-Clause) with patches ported from
+Cromite (GPL-3.0) and build options from Thorium (BSD-3-Clause). FreeNut does
+not ship Walnut binaries; see engines/walnut/NOTICE for the licenses of a
+build.
+
+Wayfern is proprietary software of its authors; FreeNut does not modify it,
+bundle it or bypass its licensing.
+
+FreeNut Browser is not affiliated with or endorsed by the authors of Donut
+Browser, Wayfern, Dolphin{anty}, Cromite or Thorium. All trademarks belong to
+their owners.

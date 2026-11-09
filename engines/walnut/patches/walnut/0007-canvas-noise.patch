@@ -1,0 +1,249 @@
+diff --git a/third_party/blink/renderer/core/html/canvas/canvas_async_blob_creator.cc b/third_party/blink/renderer/core/html/canvas/canvas_async_blob_creator.cc
+--- a/third_party/blink/renderer/core/html/canvas/canvas_async_blob_creator.cc
++++ b/third_party/blink/renderer/core/html/canvas/canvas_async_blob_creator.cc
+@@ -212,6 +212,14 @@ CanvasAsyncBlobCreator::CanvasAsyncBlobCreator(
+       skia_image_->readPixels(info, pixel, info.minRowBytes(), 0, 0);
+     }
+ 
++    // Walnut: deterministic canvas noise for toBlob()/convertToBlob(), on an
++    // unpremultiplied private copy of the snapshot (same values as
++    // toDataURL() and getImageData()).
++    if (sk_sp<SkImage> noisy =
++            StaticBitmapImage::WalnutMakeNoisyImage(skia_image_)) {
++      skia_image_ = std::move(noisy);
++    }
++
+     if (skia_image_->peekPixels(&src_data_)) {
+       static_bitmap_image_loaded_ = true;
+ 
+diff --git a/third_party/blink/renderer/modules/canvas/canvas2d/base_rendering_context_2d.cc b/third_party/blink/renderer/modules/canvas/canvas2d/base_rendering_context_2d.cc
+--- a/third_party/blink/renderer/modules/canvas/canvas2d/base_rendering_context_2d.cc
++++ b/third_party/blink/renderer/modules/canvas/canvas2d/base_rendering_context_2d.cc
+@@ -555,7 +555,12 @@ ImageData* BaseRenderingContext2D::getImageDataInternal(
+     }
+ 
+     SkPixmap image_data_pixmap = image_data->GetSkPixmap();
++    // Walnut: deterministic noise, identical to toDataURL()/toBlob() for any
++    // sub-rectangle. Falls back to the normal read when noise is off.
++    const bool walnut_noised = StaticBitmapImage::WalnutReadPixelsWithNoise(
++        snapshot->PaintImageForCurrentFrame(), image_data_pixmap, sx, sy);
+     const bool read_pixels_successful =
++        walnut_noised ||
+         snapshot->PaintImageForCurrentFrame().readPixels(
+             image_data_pixmap.info(), image_data_pixmap.writable_addr(),
+             image_data_pixmap.rowBytes(), sx, sy);
+diff --git a/third_party/blink/renderer/platform/graphics/image_data_buffer.cc b/third_party/blink/renderer/platform/graphics/image_data_buffer.cc
+--- a/third_party/blink/renderer/platform/graphics/image_data_buffer.cc
++++ b/third_party/blink/renderer/platform/graphics/image_data_buffer.cc
+@@ -36,6 +36,7 @@
+ #include "base/logging.h"
+ #include "base/memory/ptr_util.h"
+ #include "third_party/blink/renderer/platform/image-encoders/image_encoder_utils.h"
++#include "third_party/blink/renderer/platform/graphics/static_bitmap_image.h"
+ #include "third_party/blink/renderer/platform/runtime_enabled_features.h"
+ #include "third_party/blink/renderer/platform/wtf/text/base64.h"
+ #include "third_party/blink/renderer/platform/wtf/text/strcat.h"
+@@ -97,6 +98,15 @@ ImageDataBuffer::ImageDataBuffer(scoped_refptr<StaticBitmapImage> image) {
+       return;
+     MSAN_CHECK_MEM_IS_INITIALIZED(pixmap_.addr(), pixmap_.computeByteSize());
+   }
++  // Walnut: deterministic canvas noise for toDataURL(), applied to a private
++  // copy so the canvas backing store itself is never modified.
++  if (sk_sp<SkImage> noisy =
++          StaticBitmapImage::WalnutMakeNoisyImage(retained_image_)) {
++    retained_image_ = std::move(noisy);
++    if (!retained_image_->peekPixels(&pixmap_)) {
++      return;
++    }
++  }
+   is_valid_ = true;
+ }
+ 
+diff --git a/third_party/blink/renderer/platform/graphics/static_bitmap_image.cc b/third_party/blink/renderer/platform/graphics/static_bitmap_image.cc
+--- a/third_party/blink/renderer/platform/graphics/static_bitmap_image.cc
++++ b/third_party/blink/renderer/platform/graphics/static_bitmap_image.cc
+@@ -4,6 +4,8 @@
+ 
+ #include "third_party/blink/renderer/platform/graphics/static_bitmap_image.h"
+ 
++#include <algorithm>
++
+ #include "base/rand_util.h"
+ #include "base/logging.h"
+ #include "base/numerics/checked_math.h"
+@@ -15,11 +17,13 @@
+ #include "third_party/blink/renderer/platform/graphics/unaccelerated_static_bitmap_image.h"
+ #include "third_party/blink/renderer/platform/runtime_enabled_features.h"
+ #include "third_party/blink/renderer/platform/transforms/affine_transform.h"
++#include "third_party/skia/include/core/SkBitmap.h"
+ #include "third_party/skia/include/core/SkCanvas.h"
+ #include "third_party/skia/include/core/SkImage.h"
+ #include "third_party/skia/include/core/SkPaint.h"
+ #include "third_party/skia/include/core/SkSurface.h"
+ #include "third_party/skia/src/core/SkColorData.h"
++#include "third_party/walnut/walnut_fingerprint.h"
+ #include "ui/gfx/geometry/skia_conversions.h"
+ #include "v8/include/v8.h"
+ 
+@@ -120,6 +124,121 @@ void StaticBitmapImage::DrawHelper(cc::PaintCanvas* canvas,
+                         ToSkiaRectConstraint(draw_options.clamping_mode));
+ }
+ 
++// static
++bool StaticBitmapImage::WalnutCanvasNoiseEnabled() {
++  const walnut::Fingerprint* wfp = walnut::Get();
++  return wfp && wfp->canvas_noise;
++}
++
++// static
++bool StaticBitmapImage::WalnutPerturbPixels(const SkPixmap& pixmap,
++                                            int origin_x,
++                                            int origin_y,
++                                            int canvas_width,
++                                            int canvas_height) {
++  const walnut::Fingerprint* wfp = walnut::Get();
++  if (!wfp || !wfp->canvas_noise || !pixmap.addr()) {
++    return false;
++  }
++  // Noise is defined on unpremultiplied values (what getImageData() returns
++  // and what the encoders consume), so every read path sees the same result.
++  if (pixmap.alphaType() == kPremul_SkAlphaType) {
++    return false;
++  }
++  walnut::PixelOrder order;
++  switch (pixmap.colorType()) {
++    case kRGBA_8888_SkColorType:
++      order = walnut::PixelOrder::kRGBA;
++      break;
++    case kBGRA_8888_SkColorType:
++      order = walnut::PixelOrder::kBGRA;
++      break;
++    default:
++      // Float16 / HDR canvases are left alone.
++      return false;
++  }
++  walnut::CanvasRegion region;
++  region.origin_x = origin_x;
++  region.origin_y = origin_y;
++  region.canvas_width = canvas_width;
++  region.canvas_height = canvas_height;
++  walnut::PerturbPixels(wfp->seed,
++                        static_cast<uint8_t*>(pixmap.writable_addr()),
++                        pixmap.width(), pixmap.height(), pixmap.rowBytes(),
++                        order, region);
++  return true;
++}
++
++// static
++sk_sp<SkImage> StaticBitmapImage::WalnutMakeNoisyImage(
++    const sk_sp<SkImage>& image) {
++  if (!image || !WalnutCanvasNoiseEnabled()) {
++    return nullptr;
++  }
++  SkImageInfo info = image->imageInfo();
++  if (info.colorType() != kRGBA_8888_SkColorType &&
++      info.colorType() != kBGRA_8888_SkColorType) {
++    return nullptr;
++  }
++  if (info.alphaType() == kPremul_SkAlphaType) {
++    info = info.makeAlphaType(kUnpremul_SkAlphaType);
++  }
++  SkBitmap bitmap;
++  if (!bitmap.tryAllocPixels(info) || !image->readPixels(bitmap.pixmap(), 0, 0) ||
++      !WalnutPerturbPixels(bitmap.pixmap(), 0, 0, info.width(),
++                           info.height())) {
++    return nullptr;
++  }
++  bitmap.setImmutable();
++  return bitmap.asImage();
++}
++
++// static
++bool StaticBitmapImage::WalnutReadPixelsWithNoise(const PaintImage& image,
++                                                  const SkPixmap& dst,
++                                                  int sx,
++                                                  int sy) {
++  if (!WalnutCanvasNoiseEnabled() || !dst.addr()) {
++    return false;
++  }
++  const SkImageInfo& dst_info = dst.info();
++  if ((dst_info.colorType() != kRGBA_8888_SkColorType &&
++       dst_info.colorType() != kBGRA_8888_SkColorType) ||
++      dst_info.alphaType() == kPremul_SkAlphaType) {
++    return false;
++  }
++  const SkIRect canvas = SkIRect::MakeWH(image.width(), image.height());
++  SkIRect clipped = SkIRect::MakeXYWH(sx, sy, dst.width(), dst.height());
++  if (!clipped.intersect(canvas)) {
++    return false;
++  }
++  // One extra column and row (inside the canvas) so that pixels on the right
++  // and bottom border of the requested rectangle see the same neighbours as in
++  // a full-canvas read.
++  const SkIRect extended = SkIRect::MakeLTRB(
++      clipped.left(), clipped.top(),
++      std::min(clipped.right() + 1, canvas.right()),
++      std::min(clipped.bottom() + 1, canvas.bottom()));
++  SkBitmap bitmap;
++  if (!bitmap.tryAllocPixels(
++          dst_info.makeWH(extended.width(), extended.height())) ||
++      !image.readPixels(bitmap.info(), bitmap.getPixels(), bitmap.rowBytes(),
++                        extended.left(), extended.top()) ||
++      !WalnutPerturbPixels(bitmap.pixmap(), extended.left(), extended.top(),
++                           canvas.width(), canvas.height())) {
++    return false;
++  }
++  SkPixmap noisy;
++  if (!bitmap.pixmap().extractSubset(
++          &noisy, SkIRect::MakeWH(clipped.width(), clipped.height()))) {
++    return false;
++  }
++  return noisy.readPixels(
++      dst_info.makeWH(clipped.width(), clipped.height()),
++      dst.writable_addr(clipped.left() - sx, clipped.top() - sy),
++      dst.rowBytes());
++}
++
+ // set the component to maximum-delta if it is >= maximum, or add to existing color component (color + delta)
+ #define shuffleComponent(color, max, delta) ( (color) >= (max) ? ((max)-(delta)) : ((color)+(delta)) )
+ 
+diff --git a/third_party/blink/renderer/platform/graphics/static_bitmap_image.h b/third_party/blink/renderer/platform/graphics/static_bitmap_image.h
+--- a/third_party/blink/renderer/platform/graphics/static_bitmap_image.h
++++ b/third_party/blink/renderer/platform/graphics/static_bitmap_image.h
+@@ -14,6 +14,7 @@
+ #include "third_party/blink/renderer/platform/wtf/casting.h"
+ #include "third_party/khronos/GLES2/gl2.h"
+ #include "third_party/skia/include/core/SkRefCnt.h"
++#include "third_party/skia/include/core/SkPixmap.h"
+ #include "ui/gfx/hdr_metadata.h"
+ 
+ namespace gpu {
+@@ -40,6 +41,28 @@ class PLATFORM_EXPORT StaticBitmapImage : public Image {
+ 
+   static void ShuffleSubchannelColorData(const void *addr, const SkImageInfo& info);
+ 
++  // Walnut: deterministic, seed based canvas noise (third_party/walnut).
++  static bool WalnutCanvasNoiseEnabled();
++  // Perturbs an unpremultiplied or opaque 8-bit |pixmap| in place. The
++  // pixmap starts at (|origin_x|, |origin_y|) of a |canvas_width| x
++  // |canvas_height| canvas. Returns false for unsupported formats.
++  static bool WalnutPerturbPixels(const SkPixmap& pixmap,
++                                  int origin_x,
++                                  int origin_y,
++                                  int canvas_width,
++                                  int canvas_height);
++  // toDataURL()/toBlob(): an unpremultiplied, noised copy of the whole
++  // |image|, or nullptr when noise is off or the format is not supported.
++  static sk_sp<SkImage> WalnutMakeNoisyImage(const sk_sp<SkImage>& image);
++  // getImageData(): reads |dst| from |image| at (|sx|, |sy|) together with
++  // the neighbours that the noise decision needs, so any sub-rectangle gets
++  // the same values as a full read. Returns false when noise is off or not
++  // applicable; the caller then performs its normal readPixels().
++  static bool WalnutReadPixelsWithNoise(const PaintImage& image,
++                                        const SkPixmap& dst,
++                                        int sx,
++                                        int sy);
++
+   bool IsStaticBitmapImage() const override { return true; }
+ 
+   // Methods overridden by all sub-classes

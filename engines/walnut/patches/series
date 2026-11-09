@@ -1,0 +1,25 @@
+# Walnut patch series, applied in order on top of ungoogled-chromium's series.
+# Paths are relative to this file. Keep in sync with tools/verify_patches.py.
+
+# Core: fingerprint profile plumbing and spoofing points.
+walnut/0001-walnut-core.patch
+walnut/0002-user-agent.patch
+walnut/0003-navigator.patch
+walnut/0004-screen.patch
+walnut/0005-timezone.patch
+walnut/0006-webgl-webgpu.patch
+walnut/0007-canvas-noise.patch
+walnut/0008-text-metrics-seed.patch
+walnut/0009-audio-noise.patch
+walnut/0010-font-allowlist.patch
+walnut/0011-speech-voices.patch
+walnut/0012-battery-keyboard-quota.patch
+walnut/0013-inspector-hardening.patch
+
+# Ported from Cromite (GPL-3.0-only / GPL-2.0-or-later, see each patch and NOTICE).
+cromite/override-navigator-language.patch
+cromite/svg-text-metrics-noise.patch
+cromite/windows-wheel-and-text-tuner.patch
+
+# Ported from Thorium (BSD-3-Clause, see NOTICE). Build options only.
+thorium/compiler-optimizations.patch

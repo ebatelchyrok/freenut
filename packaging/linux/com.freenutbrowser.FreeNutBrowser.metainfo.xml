@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2025 zhom@github and contributors; modifications 2026 FreeNut contributors -->
+<component type="desktop-application">
+  <id>com.freenutbrowser.FreeNutBrowser</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>AGPL-3.0-only</project_license>
+
+  <name>FreeNut Browser</name>
+  <summary>Free open-source anti-detect browser with built-in automation</summary>
+  <developer id="com.freenutbrowser">
+    <name>FreeNut Browser contributors</name>
+  </developer>
+
+  <description>
+    <p>
+      FreeNut Browser is a community fork of FreeNut Browser with every local
+      feature unlocked. It manages any number of isolated browser profiles, each
+      with its own fingerprint, cookies, extensions, proxy and data, on the
+      open-source Camoufox engine.
+    </p>
+    <ul>
+      <li>Unlimited profiles, unlimited automation, no account and no telemetry</li>
+      <li>Per-profile HTTP, HTTPS, SOCKS4 and SOCKS5 proxies, and WireGuard configs</li>
+      <li>No-code automation scenarios run on many profiles at once</li>
+      <li>Dolphin{anty}-compatible local API for Puppeteer and Selenium-style scripts</li>
+      <li>Per-profile DNS blocklists for ads and trackers</li>
+      <li>Cookie and extension management, optional self-hosted encrypted sync</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">com.freenutbrowser.FreeNutBrowser.desktop</launchable>
+  <provides>
+    <binary>freenutbrowser</binary>
+  </provides>
+
+  <url type="homepage">https://github.com/freenutbrowser/freenutbrowser</url>
+  <url type="bugtracker">https://github.com/freenutbrowser/freenutbrowser/issues</url>
+  <url type="vcs-browser">https://github.com/freenutbrowser/freenutbrowser</url>
+  <url type="contribute">https://github.com/freenutbrowser/freenutbrowser/blob/main/CONTRIBUTING.md</url>
+
+  <categories>
+    <category>Network</category>
+    <category>WebBrowser</category>
+  </categories>
+
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+
+  <content_rating type="oars-1.1" />
+
+  <releases>
+    <release version="0.36.0" date="2026-11-03">
+      <url type="details">https://github.com/freenutbrowser/freenutbrowser/releases/tag/v0.36.0</url>
+    </release>
+  </releases>
+</component>

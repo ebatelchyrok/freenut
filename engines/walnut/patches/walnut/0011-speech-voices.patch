@@ -1,0 +1,58 @@
+diff --git a/third_party/blink/renderer/modules/speech/speech_synthesis.cc b/third_party/blink/renderer/modules/speech/speech_synthesis.cc
+--- a/third_party/blink/renderer/modules/speech/speech_synthesis.cc
++++ b/third_party/blink/renderer/modules/speech/speech_synthesis.cc
+@@ -44,6 +44,7 @@
+ #include "third_party/blink/renderer/modules/speech/speech_synthesis_event.h"
+ #include "third_party/blink/renderer/modules/speech/speech_synthesis_voice.h"
+ #include "third_party/blink/renderer/platform/instrumentation/use_counter.h"
++#include "third_party/walnut/walnut_fingerprint.h"
+ 
+ namespace blink {
+ 
+@@ -82,8 +83,29 @@ SpeechSynthesis::SpeechSynthesis(LocalDOMWindow& window)
+       receiver_(this, &window),
+       mojom_synthesis_(&window) {}
+ 
++namespace {
++
++// Walnut: the profile's voice list replaces the host's voices (they reveal the
++// OS and installed language packs). Speaking falls back to a host voice.
++bool WalnutVoices(Vector<mojom::blink::SpeechSynthesisVoicePtr>& voices) {
++  const walnut::Fingerprint* wfp = walnut::Get();
++  if (!wfp || !wfp->speech_voices) {
++    return false;
++  }
++  voices.clear();
++  for (const walnut::Voice& voice : *wfp->speech_voices) {
++    voices.push_back(mojom::blink::SpeechSynthesisVoice::New(
++        String::FromUtf8(voice.voice_uri), String::FromUtf8(voice.name),
++        String::FromUtf8(voice.lang), voice.local_service, voice.is_default));
++  }
++  return true;
++}
++
++}  // namespace
++
+ void SpeechSynthesis::OnSetVoiceList(
+     Vector<mojom::blink::SpeechSynthesisVoicePtr> mojom_voices) {
++  WalnutVoices(mojom_voices);
+   voice_list_.clear();
+   for (auto& mojom_voice : mojom_voices) {
+     voice_list_.push_back(
+@@ -95,6 +117,16 @@ void SpeechSynthesis::OnSetVoiceList(
+ const HeapVector<Member<SpeechSynthesisVoice>>& SpeechSynthesis::getVoices() {
+   // Kick off initialization here to ensure voice list gets populated.
+   std::ignore = TryEnsureMojomSynthesis();
++  if (voice_list_.empty()) {
++    // Walnut: hosts without a speech engine never send a voice list.
++    Vector<mojom::blink::SpeechSynthesisVoicePtr> walnut_voices;
++    if (WalnutVoices(walnut_voices)) {
++      for (auto& voice : walnut_voices) {
++        voice_list_.push_back(
++            MakeGarbageCollected<SpeechSynthesisVoice>(std::move(voice)));
++      }
++    }
++  }
+   return voice_list_;
+ }
+ 

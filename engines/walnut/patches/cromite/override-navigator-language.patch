@@ -1,0 +1,36 @@
+Walnut port of Cromite's "Override Navigator Language"
+(build/patches/Override-Navigator-Language.patch, Cromite 153.0.8010.37,
+by uazo <uazo@users.noreply.github.com>).
+
+Modified for Walnut in 2026: only the renderer locale is kept (the Android
+UI part is dropped), and an empty first Accept-Language entry falls back to
+the application locale.
+
+License: GPL-3.0-only - https://spdx.org/licenses/GPL-3.0-only.html
+---
+diff --git a/content/browser/renderer_host/render_process_host_impl.cc b/content/browser/renderer_host/render_process_host_impl.cc
+--- a/content/browser/renderer_host/render_process_host_impl.cc
++++ b/content/browser/renderer_host/render_process_host_impl.cc
+@@ -3809,8 +3809,20 @@ void RenderProcessHostImpl::AppendRendererCommandLine(
+   PropagateBrowserCommandLineToRenderer(browser_command_line, command_line);
+ 
+   // Pass on the browser locale.
+-  const std::string locale =
+-      GetContentClient()->browser()->GetApplicationLocale();
++  std::string locale = GetContentClient()->browser()->GetApplicationLocale();
++  // From Cromite: the renderer's default locale (Intl.*, toLocaleString())
++  // follows the first Accept-Language entry instead of the UI language, so it
++  // always matches navigator.language.
++  if (browser_context_) {
++    const std::string accept_langs =
++        GetContentClient()->browser()->GetAcceptLangs(browser_context_);
++    const std::string first_language(base::TrimWhitespaceASCII(
++        std::string_view(accept_langs).substr(0, accept_langs.find(',')),
++        base::TRIM_ALL));
++    if (!first_language.empty()) {
++      locale = first_language;
++    }
++  }
+   command_line->AppendSwitchASCII(switches::kLang, locale);
+ 
+   // A non-empty RendererCmdPrefix implies that Zygote is disabled.

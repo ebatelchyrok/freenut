@@ -1,0 +1,307 @@
+name: Build Walnut Windows (GitHub-hosted)
+on:
+  workflow_dispatch:
+    inputs:
+      storage_checked:
+        description: 'Public repository; checked Actions artifact storage/budget first'
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: walnut-hosted-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check free-run assumptions
+        env:
+          VISIBILITY: ${{ github.event.repository.visibility }}
+          STORAGE_CHECKED: ${{ inputs.storage_checked }}
+        run: |
+          if [ "$VISIBILITY" != "public" ]; then echo '::error::Use a public repository: private Windows runners consume paid quota.'; exit 1; fi
+          if [ "$STORAGE_CHECKED" != "true" ]; then echo '::error::Check Actions artifact storage and a zero-spend budget before running, then confirm the checkbox.'; exit 1; fi
+          echo 'Standard public runner compute is free. Artifact storage may have separate limits or charges.'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: Test Walnut build and recovery scripts
+        run: python -m unittest discover -s engines/walnut/tests -p 'test_*.py'
+  slice_01:
+    needs: preflight
+    runs-on: windows-2022
+    timeout-minutes: 360
+    outputs:
+      state: ${{ steps.slice.outputs.state }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/walnut-hosted
+        id: slice
+        with:
+          stage: "01"
+  slice_02:
+    needs: slice_01
+    if: needs.slice_01.outputs.state == 'checkpoint'
+    runs-on: windows-2022
+    timeout-minutes: 360
+    outputs:
+      state: ${{ steps.slice.outputs.state }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/walnut-hosted
+        id: slice
+        with:
+          stage: "02"
+          previous: "01"
+  slice_03:
+    needs: slice_02
+    if: needs.slice_02.outputs.state == 'checkpoint'
+    runs-on: windows-2022
+    timeout-minutes: 360
+    outputs:
+      state: ${{ steps.slice.outputs.state }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/walnut-hosted
+        id: slice
+        with:
+          stage: "03"
+          previous: "02"
+  slice_04:
+    needs: slice_03
+    if: needs.slice_03.outputs.state == 'checkpoint'
+    runs-on: windows-2022
+    timeout-minutes: 360
+    outputs:
+      state: ${{ steps.slice.outputs.state }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/walnut-hosted
+        id: slice
+        with:
+          stage: "04"
+          previous: "03"
+  slice_05:
+    needs: slice_04
+    if: needs.slice_04.outputs.state == 'checkpoint'
+    runs-on: windows-2022
+    timeout-minutes: 360
+    outputs:
+      state: ${{ steps.slice.outputs.state }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/walnut-hosted
+        id: slice
+        with:
+          stage: "05"
+          previous: "04"
+  slice_06:
+    needs: slice_05
+    if: needs.slice_05.outputs.state == 'checkpoint'
+    runs-on: windows-2022
+    timeout-minutes: 360
+    outputs:
+      state: ${{ steps.slice.outputs.state }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/walnut-hosted
+        id: slice
+        with:
+          stage: "06"
+          previous: "05"
+  slice_07:
+    needs: slice_06
+    if: needs.slice_06.outputs.state == 'checkpoint'
+    runs-on: windows-2022
+    timeout-minutes: 360
+    outputs:
+      state: ${{ steps.slice.outputs.state }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/walnut-hosted
+        id: slice
+        with:
+          stage: "07"
+          previous: "06"
+  slice_08:
+    needs: slice_07
+    if: needs.slice_07.outputs.state == 'checkpoint'
+    runs-on: windows-2022
+    timeout-minutes: 360
+    outputs:
+      state: ${{ steps.slice.outputs.state }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/walnut-hosted
+        id: slice
+        with:
+          stage: "08"
+          previous: "07"
+  slice_09:
+    needs: slice_08
+    if: needs.slice_08.outputs.state == 'checkpoint'
+    runs-on: windows-2022
+    timeout-minutes: 360
+    outputs:
+      state: ${{ steps.slice.outputs.state }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/walnut-hosted
+        id: slice
+        with:
+          stage: "09"
+          previous: "08"
+  slice_10:
+    needs: slice_09
+    if: needs.slice_09.outputs.state == 'checkpoint'
+    runs-on: windows-2022
+    timeout-minutes: 360
+    outputs:
+      state: ${{ steps.slice.outputs.state }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/walnut-hosted
+        id: slice
+        with:
+          stage: "10"
+          previous: "09"
+  slice_11:
+    needs: slice_10
+    if: needs.slice_10.outputs.state == 'checkpoint'
+    runs-on: windows-2022
+    timeout-minutes: 360
+    outputs:
+      state: ${{ steps.slice.outputs.state }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/walnut-hosted
+        id: slice
+        with:
+          stage: "11"
+          previous: "10"
+  slice_12:
+    needs: slice_11
+    if: needs.slice_11.outputs.state == 'checkpoint'
+    runs-on: windows-2022
+    timeout-minutes: 360
+    outputs:
+      state: ${{ steps.slice.outputs.state }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/walnut-hosted
+        id: slice
+        with:
+          stage: "12"
+          previous: "11"
+  slice_13:
+    needs: slice_12
+    if: needs.slice_12.outputs.state == 'checkpoint'
+    runs-on: windows-2022
+    timeout-minutes: 360
+    outputs:
+      state: ${{ steps.slice.outputs.state }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/walnut-hosted
+        id: slice
+        with:
+          stage: "13"
+          previous: "12"
+  slice_14:
+    needs: slice_13
+    if: needs.slice_13.outputs.state == 'checkpoint'
+    runs-on: windows-2022
+    timeout-minutes: 360
+    outputs:
+      state: ${{ steps.slice.outputs.state }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/walnut-hosted
+        id: slice
+        with:
+          stage: "14"
+          previous: "13"
+  slice_15:
+    needs: slice_14
+    if: needs.slice_14.outputs.state == 'checkpoint'
+    runs-on: windows-2022
+    timeout-minutes: 360
+    outputs:
+      state: ${{ steps.slice.outputs.state }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/walnut-hosted
+        id: slice
+        with:
+          stage: "15"
+          previous: "14"
+  slice_16:
+    needs: slice_15
+    if: needs.slice_15.outputs.state == 'checkpoint'
+    runs-on: windows-2022
+    timeout-minutes: 360
+    outputs:
+      state: ${{ steps.slice.outputs.state }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/walnut-hosted
+        id: slice
+        with:
+          stage: "16"
+          previous: "15"
+  result:
+    if: always()
+    needs: [preflight, slice_01, slice_02, slice_03, slice_04, slice_05, slice_06, slice_07, slice_08, slice_09, slice_10, slice_11, slice_12, slice_13, slice_14, slice_15, slice_16]
+    runs-on: ubuntu-latest
+    env:
+      RESULTS: ${{ toJSON(needs) }}
+    steps:
+      - name: Check final result
+        run: |
+          python - <<'PYCODE'
+          import json, os, sys
+          jobs = json.loads(os.environ['RESULTS'])
+          if any(job['result'] in ('failure', 'cancelled') for job in jobs.values()):
+              sys.exit('A job failed or was cancelled; check its logs. The last successful checkpoint expires after one day.')
+          if not any(job.get('outputs', {}).get('state') == 'finished' for job in jobs.values()):
+              sys.exit('Walnut did not finish within 16 slices. The last checkpoint expires after one day.')
+          print('Walnut finished; download the Walnut-Windows-x64 artifact.')
+          PYCODE

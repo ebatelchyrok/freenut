@@ -1,0 +1,132 @@
+Walnut build options derived from Thorium's compiler configuration
+(build/config/compiler/BUILD.gn, Thorium M156.0.8078.28, by Alex313031).
+
+Modified for Walnut in 2026: every option is off by default and behind a
+walnut_* GN argument, and only options that keep floating point results
+identical to stock Chrome are offered (no AVX2/FMA, no fast-math).
+
+License: BSD-3-Clause - https://spdx.org/licenses/BSD-3-Clause.html
+---
+diff --git a/build/config/compiler/BUILD.gn b/build/config/compiler/BUILD.gn
+--- a/build/config/compiler/BUILD.gn
++++ b/build/config/compiler/BUILD.gn
+@@ -259,6 +259,28 @@ if (is_android) {
+   }
+ }
+ 
++declare_args() {
++  # walnut: performance options taken from Thorium. All of them default to
++  # stock Chromium code generation. Only options that keep IEEE floating point
++  # results bit-identical to stock Chrome are offered (no FMA, no fast-math),
++  # because rounding differences are observable from JavaScript (Math.*, Web
++  # Audio, canvas) and would make the build stand out.
++
++  # Use -O3 instead of -O2 for optimized desktop targets.
++  walnut_optimize_o3 = false
++
++  # Raise the x86-64 baseline: "" (Chromium default, SSE3), "sse4.2"
++  # (x86-64-v2) or "avx" (x86-64-v2 + AVX/AES/PCLMUL). AVX2 is deliberately not
++  # offered: Skia requires FMA together with AVX2, and FMA contraction changes
++  # floating point results everywhere else. The build machine must support the
++  # chosen level when host and target toolchains are the same.
++  walnut_x86_level = ""
++
++  # ThinLTO cross-module import limit (Chromium: 30, Thorium: 100). 0 keeps
++  # Chromium's value.
++  walnut_thinlto_import_instr_limit = 0
++}
++
+ declare_args() {
+   # Turn off the --call-graph-profile-sort flag for lld by default. Enable
+   # selectively for targets where it's beneficial.
+@@ -817,6 +839,9 @@ config("compiler") {
+     # [1]: https://pinpoint-dot-chromeperf.appspot.com/job/11984a18be0000
+     # [2]: https://ci.chromium.org/ui/p/chromium/builders/try/android-binary-size/1848442
+     import_instr_limit = 30
++    if (walnut_thinlto_import_instr_limit > 0) {
++      import_instr_limit = walnut_thinlto_import_instr_limit
++    }
+ 
+     if (is_win) {
+       ldflags += [
+@@ -1374,6 +1399,45 @@ config("compiler_codegen") {
+   }
+ 
+   asmflags = cflags
++
++  # walnut: optional x86-64 baseline (see walnut_x86_level). Added after
++  # asmflags so that ml64/assembler invocations are unaffected. With ThinLTO the
++  # target features travel with each function in the bitcode.
++  if (walnut_x86_level != "" && current_cpu == "x64" && is_a_target_toolchain) {
++    if (walnut_x86_level == "sse4.2") {
++      _walnut_cpu_flags = [
++        "-mssse3",
++        "-msse4.1",
++        "-msse4.2",
++        "-mpopcnt",
++      ]
++      _walnut_rust_features = "+ssse3,+sse4.1,+sse4.2,+popcnt"
++    } else if (walnut_x86_level == "avx") {
++      _walnut_cpu_flags = [
++        "-mssse3",
++        "-msse4.1",
++        "-msse4.2",
++        "-mpopcnt",
++        "-mavx",
++        "-maes",
++        "-mpclmul",
++      ]
++      _walnut_rust_features =
++          "+ssse3,+sse4.1,+sse4.2,+popcnt,+avx,+aes,+pclmulqdq"
++    } else {
++      assert(false,
++             "walnut_x86_level must be \"\", \"sse4.2\" or \"avx\", got " +
++                 "\"$walnut_x86_level\"")
++    }
++    if (is_win) {
++      foreach(_flag, _walnut_cpu_flags) {
++        cflags += [ "/clang:$_flag" ]
++      }
++    } else {
++      cflags += _walnut_cpu_flags
++    }
++    rustflags = [ "-Ctarget-feature=$_walnut_rust_features" ]
++  }
+ }
+ 
+ # This provides options that make the build deterministic, so that the same
+@@ -2652,10 +2716,17 @@ config("optimize") {
+   if (is_win) {
+     # clang-cl's /O2 corresponds to clang's -O3, and really want -O2 for
+     # consistency with the other platforms.
+-    cflags = [
+-               "/O2",
+-               "/clang:-O2",
+-             ] + common_optimize_on_cflags
++    if (walnut_optimize_o3) {
++      cflags = [
++                 "/O2",
++                 "/clang:-O3",
++               ] + common_optimize_on_cflags
++    } else {
++      cflags = [
++                 "/O2",
++                 "/clang:-O2",
++               ] + common_optimize_on_cflags
++    }
+ 
+     # The `-O3` for clang turns on extra optimizations compared to the standard
+     # `-O2`. But for rust, `-Copt-level=3` is the default and is thus reliable
+@@ -2686,7 +2757,11 @@ config("optimize") {
+     # vectorization while otherwise optimizing for size.
+     rustflags = [ "-Copt-level=s" ]
+   } else {
+-    cflags = [ "-O2" ] + common_optimize_on_cflags
++    if (walnut_optimize_o3) {
++      cflags = [ "-O3" ] + common_optimize_on_cflags
++    } else {
++      cflags = [ "-O2" ] + common_optimize_on_cflags
++    }
+ 
+     # The `-O3` for clang turns on extra optimizations compared to the standard
+     # `-O2`. But for rust, `-Copt-level=3` is the default and is thus reliable

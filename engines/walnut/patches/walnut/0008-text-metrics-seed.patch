@@ -1,0 +1,31 @@
+diff --git a/third_party/blink/renderer/core/dom/document.cc b/third_party/blink/renderer/core/dom/document.cc
+--- a/third_party/blink/renderer/core/dom/document.cc
++++ b/third_party/blink/renderer/core/dom/document.cc
+@@ -42,6 +42,7 @@
+ #include "base/metrics/histogram_functions.h"
+ #include "base/notreached.h"
+ #include "base/rand_util.h"
++#include "third_party/walnut/walnut_fingerprint.h"
+ #include "base/strings/stringprintf.h"
+ #include "base/task/single_thread_task_runner.h"
+ #include "base/time/time.h"
+@@ -1059,10 +1060,18 @@ Document::Document(const DocumentInit& initializer,
+       data_(MakeGarbageCollected<DocumentData>(GetExecutionContext())) {
+   TRACE_EVENT("blink", "Document::Document", perfetto::Flow::FromPointer(this));
+   DCHECK(agent_);
+-  if (RuntimeEnabledFeatures::FingerprintingClientRectsNoiseEnabled()) {
++  if (RuntimeEnabledFeatures::FingerprintingClientRectsNoiseEnabled() ||
++      RuntimeEnabledFeatures::FingerprintingCanvasMeasureTextNoiseEnabled()) {
++    if (const walnut::Fingerprint* wfp = walnut::Get()) {
++      // Walnut: stable per profile, so repeated measurements (and iframes)
++      // agree with each other.
++      noise_factor_x_ = walnut::NoiseFactor(wfp->seed, 1, 0.0000015);
++      noise_factor_y_ = walnut::NoiseFactor(wfp->seed, 2, 0.0000015);
++    } else {
+     // Precompute -0.0003% to 0.0003% noise factor for get*ClientRect*() fingerprinting
+     noise_factor_x_ = 1 + (base::RandDouble() - 0.5) * 0.000003;
+     noise_factor_y_ = 1 + (base::RandDouble() - 0.5) * 0.000003;
++    }
+   }
+   if (base::FeatureList::IsEnabled(features::kDelayAsyncScriptExecution) &&
+       features::kDelayAsyncScriptExecutionDelayByDefaultParam.Get()) {

@@ -1,0 +1,3 @@
+# Build tree of build.py (sources, out/, dist/) and tool caches.
+/build/
+__pycache__/
