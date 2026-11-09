@@ -53,6 +53,11 @@ pub fn apply(prefs: &mut Map<String, Value>, options: &Options) {
   // No preloading: preloads made outside a page's own requests are where
   // traffic slips past the route.
   object(prefs, "net").insert("network_prediction_options".into(), json!(2));
+  // Browser services that send what is typed or visited to a vendor, beside
+  // the page's own traffic. Pages can't observe any of them.
+  object(prefs, "spellcheck").insert("use_spelling_service".into(), json!(false));
+  object(prefs, "alternate_error_pages").insert("enabled".into(), json!(false));
+  object(prefs, "url_keyed_anonymized_data_collection").insert("enabled".into(), json!(false));
 }
 
 /// Reads, updates and atomically rewrites `<user_data_dir>/Default/Preferences`.
@@ -101,6 +106,18 @@ mod tests {
     assert!(prefs["profile"]["default_content_setting_values"]
       .get("images")
       .is_none());
+  }
+
+  #[test]
+  fn vendor_services_are_off() {
+    let mut prefs = Map::new();
+    apply(&mut prefs, &Options::default());
+    assert_eq!(prefs["spellcheck"]["use_spelling_service"], false);
+    assert_eq!(prefs["alternate_error_pages"]["enabled"], false);
+    assert_eq!(
+      prefs["url_keyed_anonymized_data_collection"]["enabled"],
+      false
+    );
   }
 
   #[test]

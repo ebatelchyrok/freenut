@@ -3066,6 +3066,7 @@ impl BrowserRunner {
       proxy_server: Some(proxy_server),
       languages,
       webrtc_policy: config.webrtc_policy(routed).to_string(),
+      lock_dns: routed,
       headless,
       window_size,
       no_sandbox,

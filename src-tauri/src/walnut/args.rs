@@ -78,6 +78,9 @@ pub struct LaunchSpec {
   /// Most preferred first; the first one is also the UI language.
   pub languages: Vec<String>,
   pub webrtc_policy: String,
+  /// The profile has a route (proxy or VPN): host names may only be resolved
+  /// behind it, never by this machine's DNS.
+  pub lock_dns: bool,
   pub headless: bool,
   /// `(width, height)` of the window, for headless launches.
   pub window_size: Option<(u32, u32)>,
@@ -171,6 +174,41 @@ pub fn expand_languages(locale: &str) -> Vec<String> {
   languages
 }
 
+/// Host resolver rules that fail every local lookup except loopback.
+///
+/// Behind an HTTP or SOCKS5 proxy Chromium hands host names to the proxy, so
+/// its own resolver has nothing legitimate to do; anything that still asks it
+/// (a feature that bypasses the proxy settings, a STUN server name) would put
+/// the visited host on this machine's DNS. Pages cannot observe the rule: a
+/// name they could only reach around the route fails as it would on a strict
+/// network. SOCKS4 resolves locally by design and is left alone.
+pub fn dns_lock(proxy: &str) -> Option<String> {
+  let (scheme, rest) = proxy.split_once("://")?;
+  if !matches!(
+    scheme.to_ascii_lowercase().as_str(),
+    "http" | "https" | "socks5" | "socks5h"
+  ) {
+    return None;
+  }
+  let authority = rest.split('/').next().unwrap_or(rest);
+  let host = match authority.strip_prefix('[') {
+    Some(v6) => v6.split(']').next().unwrap_or(v6),
+    None => authority
+      .rsplit_once(':')
+      .map_or(authority, |(host, _)| host),
+  };
+  let mut rules = String::from("MAP * ~NOTFOUND , EXCLUDE localhost , EXCLUDE 127.0.0.1");
+  let loopback = host.is_empty() || host.eq_ignore_ascii_case("localhost") || host == "127.0.0.1";
+  if !loopback {
+    if host.contains(',') || host.contains(' ') {
+      return None;
+    }
+    rules.push_str(" , EXCLUDE ");
+    rules.push_str(host);
+  }
+  Some(rules)
+}
+
 /// The full argument list, executable excluded.
 pub fn build(spec: &LaunchSpec, os: HostOs) -> Vec<String> {
   let mut args = vec![
@@ -218,6 +256,11 @@ pub fn build(spec: &LaunchSpec, os: HostOs) -> Vec<String> {
   }
   if let Some(proxy) = &spec.proxy_server {
     args.push(format!("--proxy-server={proxy}"));
+    if spec.lock_dns {
+      if let Some(rules) = dns_lock(proxy) {
+        args.push(format!("--host-resolver-rules={rules}"));
+      }
+    }
   }
 
   match os {
@@ -273,6 +316,33 @@ mod tests {
       webrtc_policy: "disable_non_proxied_udp".into(),
       ..Default::default()
     }
+  }
+
+  #[test]
+  fn a_routed_profile_resolves_nothing_locally() {
+    let mut routed = spec();
+    routed.lock_dns = true;
+    let args = build(&routed, HostOs::Windows);
+    assert!(args.iter().any(
+      |a| a == "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE localhost , EXCLUDE 127.0.0.1"
+    ));
+    let direct = build(&spec(), HostOs::Windows);
+    assert!(!direct
+      .iter()
+      .any(|a| a.starts_with("--host-resolver-rules")));
+  }
+
+  #[test]
+  fn the_dns_lock_spares_the_proxy_and_socks4() {
+    assert_eq!(
+      dns_lock("socks5://proxy.lan:1080").as_deref(),
+      Some("MAP * ~NOTFOUND , EXCLUDE localhost , EXCLUDE 127.0.0.1 , EXCLUDE proxy.lan")
+    );
+    assert!(dns_lock("http://[::1]:8080")
+      .unwrap()
+      .ends_with("EXCLUDE ::1"));
+    assert_eq!(dns_lock("socks4://127.0.0.1:1080"), None);
+    assert_eq!(dns_lock("127.0.0.1:1080"), None);
   }
 
   #[test]
