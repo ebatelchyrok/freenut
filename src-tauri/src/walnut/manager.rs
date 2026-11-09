@@ -117,6 +117,24 @@ fn tail(path: &Path, lines: usize) -> String {
   last.join(" | ")
 }
 
+/// The last fatal line Chromium logged, as `message (file:line)`. It names the
+/// reason a browser died; the stack trace printed after it means nothing to a
+/// user.
+fn fatal_line(path: &Path) -> Option<String> {
+  let text = std::fs::read_to_string(path).ok()?;
+  text.lines().rev().find_map(|line| {
+    let (prefix, message) = line.trim().split_once("] ")?;
+    let (_, location) = prefix.strip_prefix('[')?.split_once(":FATAL:")?;
+    let message = message.trim();
+    (!message.is_empty()).then(|| format!("{message} ({location})"))
+  })
+}
+
+/// What the browser said before it exited, for an error message.
+fn startup_failure(path: &Path) -> String {
+  fatal_line(path).unwrap_or_else(|| tail(path, 6))
+}
+
 async fn devtools_ready(port: u16) -> bool {
   let Ok(client) = reqwest::Client::builder()
     .no_proxy()
@@ -282,7 +300,7 @@ impl WalnutManager {
     let started = Instant::now();
     loop {
       if let Ok(Some(status)) = child.try_wait() {
-        let said = tail(&stderr_path, 6);
+        let said = startup_failure(&stderr_path);
         return Err(if said.is_empty() {
           format!("Walnut exited during startup ({status})")
         } else {
@@ -416,6 +434,30 @@ mod tests {
     std::fs::write(&path, "a\n\nb\nc\n\n").unwrap();
     assert_eq!(tail(&path, 2), "b | c");
     assert_eq!(tail(&dir.path().join("missing"), 2), "");
+  }
+
+  #[test]
+  fn a_fatal_check_is_reported_instead_of_the_stack() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("err.log");
+    std::fs::write(
+      &path,
+      "[1109/225621.590:ERROR:foo.cc:1] not this\r\n\
+       [1109/225621.594:FATAL:base\\feature_list.cc:196] Check failed: !feature.\r\n\
+       \tchrome!ChromeMain [0x7fff918c15bc+32c]\r\n",
+    )
+    .unwrap();
+    assert_eq!(
+      startup_failure(&path),
+      "Check failed: !feature. (base\\feature_list.cc:196)"
+    );
+
+    std::fs::write(&path, "[1109/1:ERROR:foo.cc:1] no sandbox\nlast\n").unwrap();
+    assert_eq!(fatal_line(&path), None);
+    assert_eq!(
+      startup_failure(&path),
+      "[1109/1:ERROR:foo.cc:1] no sandbox | last"
+    );
   }
 
   #[tokio::test]

@@ -4,9 +4,11 @@
 #include "third_party/walnut/walnut_fingerprint.h"
 
 #include <cstdio>
+#include <filesystem>
 #include <fstream>
 #include <iterator>
 #include <string>
+#include <utility>
 
 #include "test_util.h"
 
@@ -144,7 +146,9 @@ void TestKeyboardLayout() {
 }
 
 void TestBrowserProcessFlow() {
-  const std::string path = "/tmp/walnut_fingerprint_test.json";
+  const std::string path =
+      (std::filesystem::temp_directory_path() / "walnut_fingerprint_test.json")
+          .string();
   {
     std::ofstream out(path, std::ios::binary);
     out << kFull;
@@ -155,7 +159,7 @@ void TestBrowserProcessFlow() {
   walnut::InitializeBrowserProcess();
   EXPECT(cl->HasSwitch(walnut::switches::kWalnutFingerprintData));
   std::string decoded;
-  EXPECT(base::Base64Decode(
+  EXPECT(walnut::internal::Base64Decode(
       cl->GetSwitchValueASCII(walnut::switches::kWalnutFingerprintData), &decoded));
   EXPECT(decoded == kFull);
   const walnut::Fingerprint* fp = walnut::Get();
@@ -163,6 +167,34 @@ void TestBrowserProcessFlow() {
   EXPECT(fp && fp->timezone == "Europe/Kyiv");
   EXPECT(walnut::Get() == fp);  // parsed once
   std::remove(path.c_str());
+}
+
+// RFC 4648 section 10 vectors, a binary round trip and malformed input.
+void TestBase64() {
+  const std::pair<const char*, const char*> vectors[] = {
+      {"", ""},         {"f", "Zg=="},         {"fo", "Zm8="},
+      {"foo", "Zm9v"},   {"foob", "Zm9vYg=="},   {"fooba", "Zm9vYmE="},
+      {"foobar", "Zm9vYmFy"},
+  };
+  for (const auto& [plain, encoded] : vectors) {
+    EXPECT(walnut::internal::Base64Encode(plain) == encoded);
+    std::string decoded = "stale";
+    EXPECT(walnut::internal::Base64Decode(encoded, &decoded));
+    EXPECT(decoded == plain);
+  }
+  std::string bytes;
+  for (int i = 0; i < 256; ++i) {
+    bytes.push_back(static_cast<char>(i));
+  }
+  std::string round_trip;
+  EXPECT(walnut::internal::Base64Decode(walnut::internal::Base64Encode(bytes),
+                                        &round_trip));
+  EXPECT(round_trip == bytes);
+  std::string ignored;
+  for (const char* bad : {"Zg=", "Z===", "====", "=Zm9", "Zg==Zg==", "Zm9v!A==",
+                          "Zm 9v", "Zm9\n"}) {
+    EXPECT(!walnut::internal::Base64Decode(bad, &ignored));
+  }
 }
 
 int g_example_failures = 0;
@@ -189,6 +221,7 @@ int main(int argc, char** argv) {
   RUN(TestDefaultsAndSeeds);
   RUN(TestRejectsInvalid);
   RUN(TestKeyboardLayout);
+  RUN(TestBase64);
   RUN(TestBrowserProcessFlow);
   TestExampleFiles(argc, argv);
   std::printf("%s example profiles (%d)\n", g_example_failures ? "FAIL" : "PASS", argc - 1);
