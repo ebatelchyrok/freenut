@@ -1,0 +1,66 @@
+{
+  "_comment": "Mobile personas Walnut can emulate. CSS pixels (not physical), device-scale factor, and the hardware strings each device reports. Chromium's own touch/metrics override is applied at runtime by the manager (src-tauri/src/walnut/mobile.rs); these values only pin the fingerprint file. Window sizes stay within a 1080p host.",
+  "safari": { "ios": "18_6", "version": "26.0" },
+  "android": {
+    "chromeMajorFallback": 156,
+    "platform": "Linux armv81",
+    "platformVersions": ["14.0.0", "15.0.0", "16.0.0"],
+    "voices": [
+      { "name": "English United States", "lang": "en-US", "localService": true, "default": true },
+      { "name": "English United Kingdom", "lang": "en-GB", "localService": true },
+      { "name": "Deutsch Deutschland", "lang": "de-DE", "localService": true },
+      { "name": "Fran\u00e7ais France", "lang": "fr-FR", "localService": true },
+      { "name": "Espa\u00f1ol Estados Unidos", "lang": "es-US", "localService": true }
+    ],
+    "devices": [
+      {
+        "id": "pixel-7", "label": "Google Pixel 7", "model": "Pixel 7",
+        "width": 412, "height": 915, "deviceScaleFactor": 2.625,
+        "hardwareConcurrency": 8, "deviceMemory": 8, "androidVersion": "15.0.0",
+        "webgl": { "vendor": "Google Inc. (ARM)", "renderer": "ANGLE (ARM, Mali-G710 MC10, OpenGL ES 3.2)" },
+        "webgpu": { "vendor": "arm", "architecture": "valhall" }
+      },
+      {
+        "id": "pixel-8", "label": "Google Pixel 8", "model": "Pixel 8",
+        "width": 412, "height": 915, "deviceScaleFactor": 2.625,
+        "hardwareConcurrency": 9, "deviceMemory": 8, "androidVersion": "15.0.0",
+        "webgl": { "vendor": "Google Inc. (ARM)", "renderer": "ANGLE (ARM, Mali-G715 MC10, OpenGL ES 3.2)" },
+        "webgpu": { "vendor": "arm", "architecture": "valhall" }
+      },
+      {
+        "id": "galaxy-s23", "label": "Samsung Galaxy S23", "model": "SM-S911B",
+        "width": 360, "height": 780, "deviceScaleFactor": 3,
+        "hardwareConcurrency": 8, "deviceMemory": 8, "androidVersion": "15.0.0",
+        "webgl": { "vendor": "Google Inc. (Qualcomm)", "renderer": "ANGLE (Qualcomm, Adreno (TM) 740, OpenGL ES 3.2)" },
+        "webgpu": { "vendor": "qualcomm", "architecture": "adreno-7xx" }
+      },
+      {
+        "id": "galaxy-s24", "label": "Samsung Galaxy S24", "model": "SM-S921B",
+        "width": 360, "height": 780, "deviceScaleFactor": 3,
+        "hardwareConcurrency": 8, "deviceMemory": 8, "androidVersion": "15.0.0",
+        "webgl": { "vendor": "Google Inc. (Qualcomm)", "renderer": "ANGLE (Qualcomm, Adreno (TM) 750, OpenGL ES 3.2)" },
+        "webgpu": { "vendor": "qualcomm", "architecture": "adreno-7xx" }
+      }
+    ]
+  },
+  "iphone": {
+    "platform": "iPhone",
+    "vendor": "Apple Computer, Inc.",
+    "fonts": ["Arial", "Courier New", "Georgia", "Helvetica", "Times New Roman", "Trebuchet MS", "Verdana"],
+    "voices": [
+      { "name": "Samantha", "lang": "en-US", "voiceURI": "com.apple.voice.compact.en-US.Samantha", "localService": true, "default": true },
+      { "name": "Daniel", "lang": "en-GB", "voiceURI": "com.apple.voice.compact.en-GB.Daniel", "localService": true },
+      { "name": "Karen", "lang": "en-AU", "voiceURI": "com.apple.voice.compact.en-AU.Karen", "localService": true },
+      { "name": "Thomas", "lang": "fr-FR", "voiceURI": "com.apple.voice.compact.fr-FR.Thomas", "localService": true },
+      { "name": "Anna", "lang": "de-DE", "voiceURI": "com.apple.voice.compact.de-DE.Anna", "localService": true }
+    ],
+    "devices": [
+      { "id": "iphone-13", "label": "iPhone 13", "width": 390, "height": 844, "deviceScaleFactor": 3 },
+      { "id": "iphone-14", "label": "iPhone 14", "width": 390, "height": 844, "deviceScaleFactor": 3 },
+      { "id": "iphone-15", "label": "iPhone 15", "width": 393, "height": 852, "deviceScaleFactor": 3 },
+      { "id": "iphone-15-pro", "label": "iPhone 15 Pro", "width": 393, "height": 852, "deviceScaleFactor": 3 },
+      { "id": "iphone-16", "label": "iPhone 16", "width": 393, "height": 852, "deviceScaleFactor": 3 },
+      { "id": "iphone-16-pro", "label": "iPhone 16 Pro", "width": 402, "height": 874, "deviceScaleFactor": 3 }
+    ]
+  }
+}

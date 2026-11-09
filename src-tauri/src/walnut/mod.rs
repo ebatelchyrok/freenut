@@ -15,6 +15,7 @@ pub mod config;
 pub mod fingerprint;
 pub mod locate;
 pub mod manager;
+pub mod mobile;
 pub mod prefs;
 pub mod python;
 

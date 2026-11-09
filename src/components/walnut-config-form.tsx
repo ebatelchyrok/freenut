@@ -24,6 +24,20 @@ import type { WalnutConfig, WebRtcMode } from "@/types";
 
 const WEBRTC_MODES: WebRtcMode[] = ["auto", "tcp_only", "block"];
 
+/** Phone personas; ids match `engines/walnut/fingerprint/mobile-devices.json`. */
+const MOBILE_MODELS: { id: string; label: string }[] = [
+  { id: "iphone-13", label: "iPhone 13" },
+  { id: "iphone-14", label: "iPhone 14" },
+  { id: "iphone-15", label: "iPhone 15" },
+  { id: "iphone-15-pro", label: "iPhone 15 Pro" },
+  { id: "iphone-16", label: "iPhone 16" },
+  { id: "iphone-16-pro", label: "iPhone 16 Pro" },
+  { id: "pixel-7", label: "Google Pixel 7" },
+  { id: "pixel-8", label: "Google Pixel 8" },
+  { id: "galaxy-s23", label: "Samsung Galaxy S23" },
+  { id: "galaxy-s24", label: "Samsung Galaxy S24" },
+];
+
 /** New Walnut profiles: the backend fills in everything else. */
 export function defaultWalnutConfig(): WalnutConfig {
   return {};
@@ -326,6 +340,36 @@ export function WalnutConfigForm({
         </Select>
         <p className="text-xs text-muted-foreground">
           {t("walnut.webrtcHint")}
+        </p>
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor={`${idPrefix}-mobile`} className="text-xs">
+          {t("walnut.mobileDevice")}
+        </Label>
+        <Select
+          value={config.mobile_device ?? "off"}
+          onValueChange={(value: string) =>
+            onConfigChange("mobile_device", value === "off" ? undefined : value)
+          }
+          disabled={readOnly}
+        >
+          <SelectTrigger id={`${idPrefix}-mobile`} className="w-full">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="off">{t("walnut.mobileOff")}</SelectItem>
+            <SelectItem value="iphone">{t("walnut.mobileIphone")}</SelectItem>
+            <SelectItem value="android">{t("walnut.mobileAndroid")}</SelectItem>
+            {MOBILE_MODELS.map((model) => (
+              <SelectItem key={model.id} value={model.id}>
+                {model.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <p className="text-xs text-muted-foreground">
+          {t("walnut.mobileHint")}
         </p>
       </div>
 

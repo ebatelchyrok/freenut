@@ -2709,7 +2709,7 @@ impl BrowserRunner {
     remote_debugging_port: Option<u16>,
     headless: bool,
   ) -> Result<BrowserProfile, Box<dyn std::error::Error + Send + Sync>> {
-    use crate::walnut::{args, fingerprint, manager, prefs, WalnutManager};
+    use crate::walnut::{args, fingerprint, manager, mobile, prefs, WalnutManager};
     let launch_started = std::time::Instant::now();
     let walnut_manager = WalnutManager::instance();
     let mut config = profile.walnut_config.clone().unwrap_or_default();
@@ -2930,23 +2930,46 @@ impl BrowserRunner {
       }
     }
 
+    // A phone persona: a family (`iphone`, `android`) draws a model once and
+    // is pinned to it; a stored fingerprint of another device is replaced.
+    let launch_seed = fingerprint::new_seed();
+    let phone = config
+      .mobile_device
+      .as_deref()
+      .and_then(|choice| mobile::resolve(choice, launch_seed));
+    if let Some(phone) = &phone {
+      config.mobile_device = Some(phone.id.clone());
+    }
+    let stored_fingerprint = stored_fingerprint.filter(|fp| mobile::fits(fp, phone.as_ref()));
     let fingerprint_generated = stored_fingerprint.is_none();
-    let mut device = match stored_fingerprint {
-      Some(device) => device,
-      None => fingerprint::generate(fingerprint::new_seed(), &manager::current_host(), None),
+    let chrome_major = mobile::chrome_major(&version);
+    let mut device = match (stored_fingerprint, &phone) {
+      (Some(device), _) => device,
+      (None, Some(phone)) => {
+        mobile::generate(launch_seed, phone, &manager::current_host(), chrome_major)
+      }
+      (None, None) => fingerprint::generate(launch_seed, &manager::current_host(), None),
     };
+    if phone.is_some() {
+      mobile::sync_chrome_version(&mut device, chrome_major);
+    }
     fingerprint::set_timezone(&mut device, timezone.as_deref());
     config.fingerprint = Some(device.to_string());
 
     // Headless Chromium has an 800x600 screen; a device without its own
-    // screen gets a common one for this launch only.
+    // screen gets a common one for this launch only. A phone gets a window
+    // that fits its viewport.
     let mut window_size = None;
     let mut launch_device = device;
-    if headless && launch_device.get("screen").is_none() {
+    if phone.is_none() && headless && launch_device.get("screen").is_none() {
       let taskbar = if cfg!(target_os = "windows") { 48 } else { 0 };
       fingerprint::set_screen(&mut launch_device, 1920, 1080, taskbar);
       window_size = Some((1920, 1080 - taskbar));
     }
+    let phone_emulation = phone.as_ref().map(|phone| {
+      window_size = Some(mobile::window_size(phone));
+      mobile::emulation(phone, &launch_device)
+    });
 
     let languages = if config.languages.is_empty() {
       config.geo_languages.clone()
@@ -3058,6 +3081,13 @@ impl BrowserRunner {
         .map(str::to_string)
         .collect(),
     };
+    // A phone's start pages are opened by the emulation keeper once every tab
+    // is switched over, so the first request already leaves as the phone.
+    let (urls, phone_urls) = if phone_emulation.is_some() {
+      (Vec::new(), urls)
+    } else {
+      (urls, Vec::new())
+    };
     let profile_path_str = profile_data_path.to_string_lossy().to_string();
     let spec = args::LaunchSpec {
       user_data_dir: profile_path_str.clone(),
@@ -3120,6 +3150,14 @@ impl BrowserRunner {
     xray_launch_guard.worker_id = None;
     if let Some(guard) = vpn_launch_guard.as_mut() {
       guard.worker_id = None;
+    }
+    if let Some(emulation) = phone_emulation {
+      log::info!(
+        "Walnut phone persona profile={} device={}",
+        updated_profile.id,
+        config.mobile_device.as_deref().unwrap_or("?")
+      );
+      tokio::spawn(mobile::keep_emulating(debug_port, emulation, phone_urls));
     }
 
     log::info!(

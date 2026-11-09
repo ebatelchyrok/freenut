@@ -51,6 +51,11 @@ pub struct WalnutConfig {
   /// `chrome-sandbox`) and turns it off only when it can't.
   #[serde(skip_serializing_if = "Option::is_none")]
   pub disable_sandbox: Option<bool>,
+  /// Be a phone instead of a desktop: `android` or `iphone` (a model is drawn
+  /// at the next launch and pinned here) or a device id from
+  /// `engines/walnut/fingerprint/mobile-devices.json`. Off when unset.
+  #[serde(skip_serializing_if = "Option::is_none")]
+  pub mobile_device: Option<String>,
 }
 
 /// At most this many languages; Chrome users rarely list more than a few.
@@ -116,6 +121,19 @@ impl WalnutConfig {
       None => None,
     };
     self.launch_args = super::args::check_extra_args(&self.launch_args)?;
+    self.mobile_device = match self.mobile_device.take() {
+      Some(choice) => {
+        let choice = choice.trim().to_ascii_lowercase();
+        if choice.is_empty() || choice == "off" || choice == "desktop" {
+          None
+        } else if super::mobile::is_valid_choice(&choice) {
+          Some(choice)
+        } else {
+          return Err(format!("unknown mobile device: {choice:.30}"));
+        }
+      }
+      None => None,
+    };
     Ok(self)
   }
 
@@ -177,10 +195,19 @@ mod tests {
       ],
       webrtc_mode: Some("TCP-only".into()),
       launch_args: vec!["--force-dark-mode".into()],
+      mobile_device: Some(" iPhone ".into()),
       ..Default::default()
     }
     .checked()
     .unwrap();
+    assert_eq!(config.mobile_device.as_deref(), Some("iphone"));
+    for off in ["", "off", "desktop"] {
+      let config = WalnutConfig {
+        mobile_device: Some(off.into()),
+        ..Default::default()
+      };
+      assert!(config.checked().unwrap().mobile_device.is_none());
+    }
     assert!(config.fingerprint.is_none());
     assert_eq!(config.languages, ["de-DE", "de", "es-419"]);
     assert_eq!(config.webrtc_mode.as_deref(), Some("tcp_only"));
@@ -201,6 +228,10 @@ mod tests {
       },
       WalnutConfig {
         fingerprint: Some("{not json".into()),
+        ..Default::default()
+      },
+      WalnutConfig {
+        mobile_device: Some("nokia-3310".into()),
         ..Default::default()
       },
     ] {

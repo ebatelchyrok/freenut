@@ -87,8 +87,12 @@
       "additionalProperties": false,
       "properties": {
         "platform": {
-          "description": "navigator.platform: 'Win32', 'MacIntel', 'Linux x86_64'.",
+          "description": "navigator.platform: 'Win32', 'MacIntel', 'Linux x86_64'; phones: 'iPhone', 'Linux armv81'.",
           "type": "string"
+        },
+        "vendor": {
+          "description": "navigator.vendor. Chrome reports 'Google Inc.', Safari 'Apple Computer, Inc.'. Absent: the engine's own.",
+          "enum": ["Google Inc.", "Apple Computer, Inc.", ""]
         },
         "hardwareConcurrency": {
           "type": "integer",

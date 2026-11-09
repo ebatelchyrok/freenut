@@ -6160,6 +6160,11 @@
     "blockImages": "Block images (saves traffic)",
     "restoreSession": "Reopen the last session's tabs",
     "restoreSessionHint": "Off opens only the start pages.",
+    "mobileDevice": "Device type",
+    "mobileOff": "Desktop (this computer's OS)",
+    "mobileIphone": "iPhone (random model, then kept)",
+    "mobileAndroid": "Android (random model, then kept)",
+    "mobileHint": "A phone gets its own fingerprint: user agent, client hints, screen, touch, platform. Switching to or from a phone replaces the device. The window is sized like the phone.",
     "launchArgs": "Extra Chromium switches",
     "launchArgsHint": "One per line, e.g. --force-dark-mode. Switches FreeNut sets itself (profile, proxy, fingerprint, debugging port) can't be changed.",
     "audit": {

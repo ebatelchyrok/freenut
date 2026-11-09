@@ -479,12 +479,136 @@ fn ua_os(user_agent: &str) -> Option<HostOs> {
   }
 }
 
+/// The audit of a phone persona. The desktop checks (OS, screen sizes, fonts)
+/// would all fire on a phone, so this checks the phone's own story.
+fn audit_mobile(fingerprint: &Value, host: &Host) -> Vec<Finding> {
+  let mut out = Vec::new();
+  let text = |path: &[&str]| text_at(fingerprint, path);
+  let number = |path: &[&str]| number_at(fingerprint, path);
+  let ua = text(&["userAgent"]).unwrap_or("");
+  let iphone = ua.contains("iPhone");
+  if !ua.contains(" Mobile") {
+    out.push(finding(
+      "warning",
+      "MOBILE_UA",
+      "$.userAgent",
+      "a phone's user agent says Mobile",
+    ));
+  }
+  let platform = text(&["navigator", "platform"]).unwrap_or("");
+  let platform_ok = if iphone {
+    platform == "iPhone"
+  } else {
+    matches!(platform, "Linux armv81" | "Linux aarch64")
+  };
+  if !platform_ok {
+    out.push(finding(
+      "warning",
+      "PLATFORM_MISMATCH",
+      "$.navigator.platform",
+      format!("{platform:?} disagrees with the phone in the user agent"),
+    ));
+  }
+  if iphone {
+    if fingerprint.get("uaData").is_some() {
+      out.push(finding(
+        "warning",
+        "SAFARI_CLIENT_HINTS",
+        "$.uaData",
+        "Safari has no navigator.userAgentData and sends no Client Hints",
+      ));
+    }
+    if text(&["navigator", "vendor"]) != Some("Apple Computer, Inc.") {
+      out.push(finding(
+        "warning",
+        "VENDOR_MISMATCH",
+        "$.navigator.vendor",
+        "Safari reports \"Apple Computer, Inc.\"",
+      ));
+    }
+  } else {
+    if text(&["uaData", "platform"]) != Some("Android") {
+      out.push(finding(
+        "warning",
+        "CLIENT_HINTS_PLATFORM",
+        "$.uaData.platform",
+        "Chrome on Android reports the platform \"Android\"",
+      ));
+    }
+    if fingerprint
+      .pointer("/uaData/mobile")
+      .and_then(Value::as_bool)
+      != Some(true)
+    {
+      out.push(finding(
+        "warning",
+        "CLIENT_HINTS_MOBILE",
+        "$.uaData.mobile",
+        "Chrome on a phone reports mobile: true",
+      ));
+    }
+  }
+  if number(&["navigator", "maxTouchPoints"]).unwrap_or(0.0) < 1.0 {
+    out.push(finding(
+      "warning",
+      "NO_TOUCH",
+      "$.navigator.maxTouchPoints",
+      "phones have a touch screen",
+    ));
+  }
+  if number(&["screen", "width"]).is_some_and(|w| w > 600.0) {
+    out.push(finding(
+      "warning",
+      "MOBILE_SCREEN",
+      "$.screen.width",
+      "phone screens are under 600 CSS pixels wide",
+    ));
+  }
+  if let Some(cpus) = number(&["navigator", "hardwareConcurrency"]) {
+    if cpus > f64::from(host.logical_cpus) {
+      out.push(finding(
+        "warning",
+        "CPU_EXCEEDS_HOST",
+        "$.navigator.hardwareConcurrency",
+        format!(
+          "claims {cpus} cores, this machine has {}",
+          host.logical_cpus
+        ),
+      ));
+    }
+  }
+  if let Some(memory) = number(&["navigator", "deviceMemory"]) {
+    if memory > f64::from(approximated_device_memory_gb(host.memory_mib)) {
+      out.push(finding(
+        "warning",
+        "MEMORY_EXCEEDS_HOST",
+        "$.navigator.deviceMemory",
+        format!("claims {memory} GiB, more than this machine has"),
+      ));
+    }
+  }
+  out.push(finding(
+    "info",
+    "MOBILE_EMULATION",
+    "$",
+    if iphone {
+      "a Safari persona on Chromium: the JavaScript engine is V8, and the GPU and fonts that render are this machine's; a site that probes engine internals can tell"
+    } else {
+      "an Android persona on desktop Chromium: the GPU and fonts that render are this machine's; deep GPU or font probes can tell"
+    },
+  ));
+  out
+}
+
 /// Cross-checks a fingerprint for the inconsistencies detectors look for
 /// (CreepJS-style lie detection): claims the host cannot back, an OS story that
 /// disagrees between the UA, `navigator.platform`, Client Hints, WebGL, fonts
 /// and voices, and values no real device reports. Never fails; it only
 /// reports. An empty list means nothing suspicious was found.
 pub fn audit(fingerprint: &Value, host: &Host) -> Vec<Finding> {
+  if super::mobile::is_mobile(fingerprint) {
+    return audit_mobile(fingerprint, host);
+  }
   let mut out = Vec::new();
   let text = |path: &[&str]| text_at(fingerprint, path);
   let number = |path: &[&str]| number_at(fingerprint, path);

@@ -622,6 +622,11 @@ export interface WalnutConfig {
   /** Internal: languages of the exit IP at the last successful lookup. */
   geo_languages?: string[];
   webrtc_mode?: WebRtcMode;
+  /**
+   * Pose as a phone: a model id (`iphone-15`, `pixel-8`, …) or a family
+   * (`iphone`, `android`) that draws a model once. Unset: desktop.
+   */
+  mobile_device?: string;
   block_images?: boolean;
   /** Reopen the last session's tabs (off unless true). */
   restore_session?: boolean;
