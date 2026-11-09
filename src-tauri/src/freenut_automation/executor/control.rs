@@ -59,7 +59,10 @@ pub(crate) fn drop_gates(run_id: &str) {
 /// `a|b|c` matches any of the listed values; spaces around them are ignored.
 pub(super) fn case_matches(pattern: &str, value: &str) -> bool {
   let value = value.trim();
-  pattern.split('|').map(str::trim).any(|option| option == value)
+  pattern
+    .split('|')
+    .map(str::trim)
+    .any(|option| option == value)
 }
 
 /// An empty case or `*` runs when no other case matched.
@@ -133,11 +136,20 @@ impl Executor {
   }
 
   /// Run one block, failing it when it takes longer than its own time limit.
-  pub(super) async fn run_action_timed(&mut self, step: &Step, depth: usize) -> Result<Flow, String> {
+  pub(super) async fn run_action_timed(
+    &mut self,
+    step: &Step,
+    depth: usize,
+  ) -> Result<Flow, String> {
     match step.step_timeout_ms.filter(|ms| *ms > 0) {
       Some(ms) => {
         let ms = ms.min(MAX_STEP_TIMEOUT_MS);
-        match tokio::time::timeout(Duration::from_millis(ms), self.run_action(&step.action, depth)).await {
+        match tokio::time::timeout(
+          Duration::from_millis(ms),
+          self.run_action(&step.action, depth),
+        )
+        .await
+        {
           Ok(result) => result,
           Err(_) => Err(format!("Took longer than {ms} ms")),
         }
@@ -185,13 +197,21 @@ impl Executor {
     }
     self.reporter.log(
       "info",
-      format!("Saved a screenshot of the failed block \"{}\"", short(&step_name(step), 60)),
+      format!(
+        "Saved a screenshot of the failed block \"{}\"",
+        short(&step_name(step), 60)
+      ),
     );
     self.reporter.screenshot(path.to_string_lossy().to_string());
   }
 
   /// Run the first matching `case` child, or the default one.
-  pub(super) async fn run_switch(&mut self, value: &str, cases: &[Step], depth: usize) -> Result<Flow, String> {
+  pub(super) async fn run_switch(
+    &mut self,
+    value: &str,
+    cases: &[Step],
+    depth: usize,
+  ) -> Result<Flow, String> {
     let actual = self.t(value);
     let mut chosen: Option<&Step> = None;
     let mut fallback: Option<&Step> = None;
@@ -223,7 +243,9 @@ impl Executor {
       .filter(|label| !label.trim().is_empty())
       .or_else(|| equals.clone().filter(|e| !is_default_case(e)))
       .unwrap_or_else(|| "*".to_string());
-    self.reporter.log("info", format!("Case \"{}\"", short(&title, 60)));
+    self
+      .reporter
+      .log("info", format!("Case \"{}\"", short(&title, 60)));
     self.reporter.step(case, depth + 1);
     let flow = self.run_steps(steps, depth + 2).await?;
     self.reporter.step_done();

@@ -344,7 +344,9 @@ fn describe_step(step: &Step) -> String {
       None => format!("→ {save_as}"),
     },
     SetCookies { site, .. } => site.clone().unwrap_or_default(),
-    GetCookies { domain, save_as, .. } => match domain.as_deref().filter(|d| !d.is_empty()) {
+    GetCookies {
+      domain, save_as, ..
+    } => match domain.as_deref().filter(|d| !d.is_empty()) {
       Some(domain) => format!("{domain} → {save_as}"),
       None => format!("→ {save_as}"),
     },
@@ -356,7 +358,9 @@ fn describe_step(step: &Step) -> String {
       .join(" · "),
     WaitForResponse { url_contains, .. } => url_contains.clone(),
     WaitForDownload { click_selector, .. } => click_selector.clone().unwrap_or_default(),
-    DragAndDrop { selector, target, .. } => format!("{selector} → {target}"),
+    DragAndDrop {
+      selector, target, ..
+    } => format!("{selector} → {target}"),
     ClipboardPaste { selector, .. } => selector.clone().unwrap_or_default(),
     _ => String::new(),
   };
@@ -743,7 +747,11 @@ async fn run_on_profile(
     p.status = status.to_string();
     p.error = error;
     // The block that was running when the scenario failed, for the AI report.
-    p.failed_step = if status == "failed" { p.current_step.clone() } else { None };
+    p.failed_step = if status == "failed" {
+      p.current_step.clone()
+    } else {
+      None
+    };
     p.current_step = None;
     if !variables.is_empty() {
       p.variables = variables;

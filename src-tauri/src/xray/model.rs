@@ -790,6 +790,25 @@ fn validate_spider_x(spider_x: &str) -> XrayResult<()> {
   Ok(())
 }
 
+/// Loopback, private-range and link-local servers, which Xray-core still lets
+/// speak unencrypted VLESS and Trojan.
+fn is_local_address(address: &str) -> bool {
+  use std::net::IpAddr;
+  let host = address.trim_matches(['[', ']']);
+  if host.eq_ignore_ascii_case("localhost") {
+    return true;
+  }
+  match host.parse::<IpAddr>() {
+    Ok(IpAddr::V4(ip)) => ip.is_loopback() || ip.is_private() || ip.is_link_local(),
+    Ok(IpAddr::V6(ip)) => {
+      ip.is_loopback()
+        || (ip.segments()[0] & 0xfe00) == 0xfc00
+        || (ip.segments()[0] & 0xffc0) == 0xfe80
+    }
+    Err(_) => false,
+  }
+}
+
 #[cfg(test)]
 mod tests {
   use super::*;
@@ -1202,24 +1221,5 @@ mod tests {
         ..
       })
     ));
-  }
-}
-
-/// Loopback, private-range and link-local servers, which Xray-core still lets
-/// speak unencrypted VLESS and Trojan.
-fn is_local_address(address: &str) -> bool {
-  use std::net::IpAddr;
-  let host = address.trim_matches(['[', ']']);
-  if host.eq_ignore_ascii_case("localhost") {
-    return true;
-  }
-  match host.parse::<IpAddr>() {
-    Ok(IpAddr::V4(ip)) => ip.is_loopback() || ip.is_private() || ip.is_link_local(),
-    Ok(IpAddr::V6(ip)) => {
-      ip.is_loopback()
-        || (ip.segments()[0] & 0xfe00) == 0xfc00
-        || (ip.segments()[0] & 0xffc0) == 0xfe80
-    }
-    Err(_) => false,
   }
 }

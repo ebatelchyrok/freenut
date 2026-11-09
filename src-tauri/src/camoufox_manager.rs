@@ -1107,6 +1107,10 @@ impl CamoufoxManager {
   }
 }
 
+// Global singleton instance
+static CAMOUFOX_LAUNCHER: std::sync::LazyLock<CamoufoxManager> =
+  std::sync::LazyLock::new(CamoufoxManager::new);
+
 #[cfg(test)]
 mod tests {
   use super::*;
@@ -1123,7 +1127,3 @@ mod tests {
     assert_eq!(default_config.os, None);
   }
 }
-
-// Global singleton instance
-static CAMOUFOX_LAUNCHER: std::sync::LazyLock<CamoufoxManager> =
-  std::sync::LazyLock::new(CamoufoxManager::new);

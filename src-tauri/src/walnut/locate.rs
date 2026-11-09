@@ -331,7 +331,10 @@ fn search_roots() -> Vec<(PathBuf, usize)> {
   let user = directories::UserDirs::new();
   let base = directories::BaseDirs::new();
   if let Some(user) = &user {
-    for dir in [user.download_dir(), user.desktop_dir()].into_iter().flatten() {
+    for dir in [user.download_dir(), user.desktop_dir()]
+      .into_iter()
+      .flatten()
+    {
       roots.push((dir.to_path_buf(), 4));
     }
   }
@@ -555,7 +558,10 @@ mod tests {
   fn direct_means_right_in_the_folder() {
     let dir = Path::new("/w");
     assert!(is_direct(dir, Path::new("/w/chrome.exe")));
-    assert!(is_direct(dir, Path::new("/w/Walnut.app/Contents/MacOS/Walnut")));
+    assert!(is_direct(
+      dir,
+      Path::new("/w/Walnut.app/Contents/MacOS/Walnut")
+    ));
     assert!(!is_direct(dir, Path::new("/w/156/chrome.exe")));
     assert!(!is_direct(dir, Path::new("/other/chrome.exe")));
   }

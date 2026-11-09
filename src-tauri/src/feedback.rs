@@ -247,6 +247,7 @@ pub fn feedback_dir() -> PathBuf {
 
 /// One feedback note as Markdown: what happened, where, and (when asked for)
 /// the log excerpt, ready to paste into an issue or a chat.
+#[cfg_attr(feature = "e2e", allow(dead_code))]
 fn render_note(feedback: &Feedback, info: &crate::settings_manager::SystemInfo) -> String {
   let mut note = String::new();
   note.push_str(&format!(
@@ -292,6 +293,7 @@ fn render_note(feedback: &Feedback, info: &crate::settings_manager::SystemInfo) 
   note
 }
 
+#[cfg_attr(feature = "e2e", allow(dead_code))]
 fn save_note(dir: &std::path::Path, note: &str) -> Result<FeedbackReceipt, String> {
   std::fs::create_dir_all(dir)
     .map_err(|e| crate::backend_error_with_detail("INTERNAL_ERROR", e))?;

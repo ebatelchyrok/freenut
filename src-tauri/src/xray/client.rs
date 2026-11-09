@@ -423,7 +423,10 @@ mod tests {
     assert_eq!(xhttp["path"], "/api/checkout/sync");
     assert_eq!(xhttp["xmux"]["maxConnections"], 3);
     assert_eq!(xhttp["xmux"]["hMaxRequestTimes"], "600-900");
-    assert_eq!(outbound["streamSettings"]["realitySettings"]["fingerprint"], "firefox");
+    assert_eq!(
+      outbound["streamSettings"]["realitySettings"]["fingerprint"],
+      "firefox"
+    );
   }
 
   #[test]

@@ -457,7 +457,10 @@ impl Executor {
         _ => {}
       }
       for frame in self.frames().await {
-        if let Ok(found) = self.js_in(&frame, CONSENT_JS, json!(["click"]), false).await {
+        if let Ok(found) = self
+          .js_in(&frame, CONSENT_JS, json!(["click"]), false)
+          .await
+        {
           if found.is_object() {
             let label = found.get("text").and_then(Value::as_str).unwrap_or("");
             self.reporter.log(
@@ -1099,7 +1102,7 @@ impl Executor {
           ));
         }
         "scroll" => {
-          let up = text_of("direction").to_ascii_lowercase() == "up";
+          let up = text_of("direction").eq_ignore_ascii_case("up");
           let distance = self.viewport.1 * 0.8;
           self
             .wheel(0.0, if up { -distance } else { distance })

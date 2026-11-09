@@ -7015,6 +7015,7 @@ impl McpServer {
     ]
   }
 
+  #[allow(clippy::result_large_err)]
   async fn handle_initialize(
     &self,
     request: McpRequest,

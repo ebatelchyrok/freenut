@@ -58,8 +58,7 @@ fn split_renderer(renderer: &str) -> (String, Vec<String>) {
     .to_lowercase()
     .replace("(r)", "")
     .replace("(tm)", "")
-    .replace('®', "")
-    .replace('™', "");
+    .replace(['®', '™'], "");
   let text = lower.split_whitespace().collect::<Vec<_>>().join(" ");
   let words = text
     .split(|c: char| !c.is_ascii_alphanumeric())
@@ -144,9 +143,9 @@ fn is_other_discrete(text: &str, words: &[String]) -> bool {
         || n.starts_with("pro")
         || (n.starts_with('r') && n[1..].starts_with(|c: char| c.is_ascii_digit()))
     })
-    || words.windows(3).any(|w| {
-      w[0] == "radeon" && w[1] == "hd" && w[2].starts_with(|c: char| c.is_ascii_digit())
-    })
+    || words
+      .windows(3)
+      .any(|w| w[0] == "radeon" && w[1] == "hd" && w[2].starts_with(|c: char| c.is_ascii_digit()))
 }
 
 /// The model in "<brand> graphics 620" or "<brand> graphics p630".
@@ -218,7 +217,10 @@ pub fn core_rule(renderer: &str) -> Option<CoreRule> {
     return Some(CoreRule::range(None, Some(24)));
   }
   // Vega-branded APUs: Ryzen 2000 to 4000.
-  if after(&words, "vega").into_iter().any(|n| is_number(n, 1, 3)) {
+  if after(&words, "vega")
+    .into_iter()
+    .any(|n| is_number(n, 1, 3))
+  {
     return Some(CoreRule::range(None, Some(16)));
   }
   None
@@ -254,12 +256,30 @@ mod tests {
 
   #[test]
   fn integrated_and_discrete_gpus() {
-    assert!(cores_conflict(&d3d("Intel", "Intel(R) Iris(R) Xe Graphics"), Some(4)));
-    assert!(!cores_conflict(&d3d("Intel", "Intel(R) UHD Graphics 620"), Some(8)));
-    assert!(cores_conflict(&d3d("Intel", "Intel(R) UHD Graphics 620"), Some(16)));
-    assert!(cores_conflict(&d3d("NVIDIA", "NVIDIA GeForce RTX 4090 (0x00002684)"), Some(2)));
-    assert!(!cores_conflict(&d3d("NVIDIA", "NVIDIA GeForce RTX 3060 (0x00002504)"), Some(4)));
-    assert!(!cores_conflict(&d3d("NVIDIA", "NVIDIA GeForce GTX 980"), Some(2)));
+    assert!(cores_conflict(
+      &d3d("Intel", "Intel(R) Iris(R) Xe Graphics"),
+      Some(4)
+    ));
+    assert!(!cores_conflict(
+      &d3d("Intel", "Intel(R) UHD Graphics 620"),
+      Some(8)
+    ));
+    assert!(cores_conflict(
+      &d3d("Intel", "Intel(R) UHD Graphics 620"),
+      Some(16)
+    ));
+    assert!(cores_conflict(
+      &d3d("NVIDIA", "NVIDIA GeForce RTX 4090 (0x00002684)"),
+      Some(2)
+    ));
+    assert!(!cores_conflict(
+      &d3d("NVIDIA", "NVIDIA GeForce RTX 3060 (0x00002504)"),
+      Some(4)
+    ));
+    assert!(!cores_conflict(
+      &d3d("NVIDIA", "NVIDIA GeForce GTX 980"),
+      Some(2)
+    ));
   }
 
   #[test]
@@ -268,7 +288,13 @@ mod tests {
     let swiftshader =
       "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)), SwiftShader driver)";
     assert!(!cores_conflict(swiftshader, Some(64)));
-    assert!(!cores_conflict(&d3d("AMD", "AMD Radeon(TM) Graphics"), Some(32)));
-    assert!(!cores_conflict(&d3d("Intel", "Intel(R) Iris(R) Xe Graphics"), None));
+    assert!(!cores_conflict(
+      &d3d("AMD", "AMD Radeon(TM) Graphics"),
+      Some(32)
+    ));
+    assert!(!cores_conflict(
+      &d3d("Intel", "Intel(R) Iris(R) Xe Graphics"),
+      None
+    ));
   }
 }

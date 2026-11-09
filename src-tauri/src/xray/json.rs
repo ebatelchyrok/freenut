@@ -252,7 +252,9 @@ fn stream_query(stream: &Value, query: &mut Vec<(String, String)>) {
         _ => serde_json::Map::new(),
       };
       if let Some(xmux) = xh.get("xmux") {
-        extra.entry("xmux".to_string()).or_insert_with(|| xmux.clone());
+        extra
+          .entry("xmux".to_string())
+          .or_insert_with(|| xmux.clone());
       }
       if !extra.is_empty() {
         put("extra", Some(Value::Object(extra).to_string()));

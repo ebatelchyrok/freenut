@@ -7,9 +7,9 @@
 //! sandbox realm, so page scripts can't see or tamper with the helpers.
 
 mod behaviors;
+mod control;
 mod object_vars;
 mod steps_ext;
-mod control;
 
 pub(crate) use control::{drop_gates, resume_run};
 
@@ -219,7 +219,9 @@ struct FrameTransform {
 impl FrameTransform {
   /// Rewrites `{x, y, w, h, vw, vh}` results in place; other values pass.
   fn apply(&self, value: &mut Value) {
-    let Some(obj) = value.as_object_mut() else { return };
+    let Some(obj) = value.as_object_mut() else {
+      return;
+    };
     if !obj.contains_key("vw") {
       return;
     }
@@ -368,12 +370,18 @@ const DOM_SNAPSHOT_JS: &str = r#"(limit) => {
 
 /// Flatten child browsing contexts (frames) below the given tree, with URLs.
 fn collect_child_contexts(contexts: &Value, out: &mut Vec<(String, String)>, depth: usize) {
-  let Some(list) = contexts.as_array() else { return };
+  let Some(list) = contexts.as_array() else {
+    return;
+  };
   for ctx in list {
     if let Some(children) = ctx.get("children").and_then(Value::as_array) {
       for child in children {
         if let Some(id) = child.get("context").and_then(Value::as_str) {
-          let url = child.get("url").and_then(Value::as_str).unwrap_or("").to_string();
+          let url = child
+            .get("url")
+            .and_then(Value::as_str)
+            .unwrap_or("")
+            .to_string();
           out.push((id.to_string(), url));
         }
       }
@@ -704,7 +712,9 @@ pub fn resolve_automation_path(relative: &str) -> Result<std::path::PathBuf, Str
   // A leading slash (or "\\server\share") is the root of a drive or a
   // network share, never a place inside the automation folder.
   if relative.starts_with('/') {
-    return Err(format!("\"{relative}\" must stay inside the automation folder"));
+    return Err(format!(
+      "\"{relative}\" must stay inside the automation folder"
+    ));
   }
   let mut out = automation_files_dir();
   for part in relative.split('/').filter(|p| !p.is_empty()) {
@@ -1238,12 +1248,17 @@ impl Executor {
   /// Snapshot before closing; raw DOM may contain secrets, so it stays in memory.
   pub async fn diagnostic_dom(&self) -> Result<String, String> {
     let data = self
-      .call_function_in(&self.context, &format!(
-        "function(__fnArgs) {{
+      .call_function_in(
+        &self.context,
+        &format!(
+          "function(__fnArgs) {{
 const __fnSnapshot = ({DOM_SNAPSHOT_JS});
 return JSON.stringify(__fnSnapshot(150000));
 }}"
-      ), json!([]), false)
+        ),
+        json!([]),
+        false,
+      )
       .await?;
     let mut text = data
       .get("value")
@@ -1273,7 +1288,10 @@ const __fnSnapshot = ({DOM_SNAPSHOT_JS});
 return JSON.stringify(__fnSnapshot(40000));
 }}"
         );
-        let body = match self.call_function_in(&context, &declaration, json!([]), false).await {
+        let body = match self
+          .call_function_in(&context, &declaration, json!([]), false)
+          .await
+        {
           Ok(v) => v
             .get("value")
             .and_then(Value::as_str)
@@ -1626,7 +1644,10 @@ return JSON.stringify(__fnSnapshot(40000));
         .map(|list| list.iter().filter_map(Value::as_i64).collect())
         .unwrap_or_default();
       if indices.is_empty() || indices.iter().any(|i| *i < 0) {
-        return Err("FRAME_INACCESSIBLE: could not map the cross-origin frame to a browsing context".to_string());
+        return Err(
+          "FRAME_INACCESSIBLE: could not map the cross-origin frame to a browsing context"
+            .to_string(),
+        );
       }
       let tree = self
         .bidi_timeout(
@@ -1641,7 +1662,9 @@ return JSON.stringify(__fnSnapshot(40000));
           .get(*index as usize)
           .cloned()
           .ok_or_else(|| {
-            format!("FRAME_INACCESSIBLE: frame #{index} has no browsing context yet (still loading?)")
+            format!(
+              "FRAME_INACCESSIBLE: frame #{index} has no browsing context yet (still loading?)"
+            )
           })?;
       }
       let child = node["context"]
@@ -3402,7 +3425,9 @@ return JSON.stringify(__fnSnapshot(40000));
           .filter(|s| !s.trim().is_empty());
         let (set, refused) = self.import_cookies(&text, site.as_deref()).await?;
         if set == 0 && refused > 0 {
-          return Err(format!("The browser accepted none of the {refused} cookies"));
+          return Err(format!(
+            "The browser accepted none of the {refused} cookies"
+          ));
         }
         self.reporter.log(
           "info",
@@ -3564,7 +3589,11 @@ return JSON.stringify(__fnSnapshot(40000));
           .filter(|s| !s.trim().is_empty());
         let text = text.as_deref().map(|t| self.t(t)).filter(|t| !t.is_empty());
         self
-          .clipboard_paste(selector.as_deref().map(|s| (s, *selector_type)), text, *keyboard)
+          .clipboard_paste(
+            selector.as_deref().map(|s| (s, *selector_type)),
+            text,
+            *keyboard,
+          )
           .await?;
         self.human_pause(120, 300).await?;
       }
@@ -3939,10 +3968,20 @@ mod tests {
 
   #[test]
   fn frame_transform_maps_rects_to_the_top_viewport() {
-    let t = FrameTransform { ox: 100.0, oy: 50.0, sx: 0.5, sy: 0.5, vw: 1000.0, vh: 800.0 };
+    let t = FrameTransform {
+      ox: 100.0,
+      oy: 50.0,
+      sx: 0.5,
+      sy: 0.5,
+      vw: 1000.0,
+      vh: 800.0,
+    };
     let mut rect = json!({ "x": 10.0, "y": 20.0, "w": 40.0, "h": 30.0, "vw": 300.0, "vh": 200.0 });
     t.apply(&mut rect);
-    assert_eq!(rect, json!({ "x": 105.0, "y": 60.0, "w": 20.0, "h": 15.0, "vw": 1000.0, "vh": 800.0 }));
+    assert_eq!(
+      rect,
+      json!({ "x": 105.0, "y": 60.0, "w": 20.0, "h": 15.0, "vw": 1000.0, "vh": 800.0 })
+    );
     let mut other = json!({ "count": 2 });
     t.apply(&mut other);
     assert_eq!(other, json!({ "count": 2 }));

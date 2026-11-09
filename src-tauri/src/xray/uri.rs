@@ -576,12 +576,14 @@ fn parse_stream_shape(query: &Query, default_security: &str) -> XrayResult<Strea
       },
       extra: match query.get("extra") {
         None => None,
-        Some(raw) => Some(serde_json::from_str::<Value>(raw).map_err(|_| {
-          XrayError::InvalidField {
-            field: "extra",
-            reason: "must be a JSON object with supported XHTTP tuning keys, at most 4096 bytes",
-          }
-        })?),
+        Some(raw) => {
+          Some(
+            serde_json::from_str::<Value>(raw).map_err(|_| XrayError::InvalidField {
+              field: "extra",
+              reason: "must be a JSON object with supported XHTTP tuning keys, at most 4096 bytes",
+            })?,
+          )
+        }
       },
     },
     Some(_) => {

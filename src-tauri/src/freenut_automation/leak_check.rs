@@ -479,8 +479,8 @@ pub fn assess(
         .unwrap_or_default()
         .trim();
       if !header_first.is_empty()
-        && crate::geolocation::primary_subtag(header_first).to_ascii_lowercase()
-          != crate::geolocation::primary_subtag(language).to_ascii_lowercase()
+        && !crate::geolocation::primary_subtag(header_first)
+          .eq_ignore_ascii_case(crate::geolocation::primary_subtag(language))
       {
         items.push(
           item("accept_language", Status::Fail)

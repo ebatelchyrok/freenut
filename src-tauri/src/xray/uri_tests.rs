@@ -589,12 +589,14 @@ fn share_link_host_names_the_server_even_for_links_freenut_refuses() {
   assert_eq!(share_link_host("not-a-share-link"), None);
 }
 
-
 #[test]
 fn xhttp_reality_link_with_xmux_extra_is_supported() {
   let link = "vless://41920b4a-074d-4810-97a6-7837fdbc77f9@kite.relocate.digital:443?encryption=none&type=xhttp&path=%2Fapi%2Fcheckout%2Fsync&host=kite.relocate.digital&mode=stream-one&extra=%7B%22xmux%22%3A%7B%22cMaxReuseTimes%22%3A0%2C%22maxConcurrency%22%3A0%2C%22maxConnections%22%3A3%2C%22hKeepAlivePeriod%22%3A0%2C%22hMaxRequestTimes%22%3A%22600-900%22%2C%22hMaxReusableSecs%22%3A%221800-3000%22%7D%7D&security=reality&sni=kite.relocate.digital&fp=firefox&pbk=XlKTk82kuJevI3b62RIUCHID3kL1h7Ai-glVGsSrdU0#%F0%9F%87%AB%F0%9F%87%AE%20%D0%A4%D0%B8%D0%BD%D0%BB%D1%8F%D0%BD%D0%B4%D0%B8%D1%8F";
   let parsed = assert_round_trip(link);
-  assert_eq!(parsed.name.as_deref(), Some("\u{1F1EB}\u{1F1EE} \u{424}\u{438}\u{43D}\u{43B}\u{44F}\u{43D}\u{434}\u{438}\u{44F}"));
+  assert_eq!(
+    parsed.name.as_deref(),
+    Some("\u{1F1EB}\u{1F1EE} \u{424}\u{438}\u{43D}\u{43B}\u{44F}\u{43D}\u{434}\u{438}\u{44F}")
+  );
   assert_eq!(parsed.config.address, "kite.relocate.digital");
   assert_eq!(parsed.config.port, 443);
 }
@@ -602,7 +604,15 @@ fn xhttp_reality_link_with_xmux_extra_is_supported() {
 #[test]
 fn xhttp_extra_must_be_a_safe_json_object() {
   let base = "vless://6d6e21a1-4829-4d2b-bc7f-1b25707b61e4@x.example.com:443?encryption=none&security=reality&type=xhttp&sni=a.com&pbk=".to_string() + &public_key();
-  for extra in ["%5B1%5D", "not-json", "%7B%22downloadSettings%22%3A%7B%7D%7D", "%7B%22xmux%22%3A%7B%22bad%22%3A1%7D%7D"] {
-    assert!(parse_share_link(&format!("{base}&extra={extra}")).is_err(), "{extra}");
+  for extra in [
+    "%5B1%5D",
+    "not-json",
+    "%7B%22downloadSettings%22%3A%7B%7D%7D",
+    "%7B%22xmux%22%3A%7B%22bad%22%3A1%7D%7D",
+  ] {
+    assert!(
+      parse_share_link(&format!("{base}&extra={extra}")).is_err(),
+      "{extra}"
+    );
   }
 }

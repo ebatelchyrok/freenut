@@ -412,9 +412,7 @@ mod tests {
   #[test]
   fn every_app_language_has_its_own_words_and_others_get_english() {
     let english = labels_for("en");
-    for code in ["ru"] {
-      assert_ne!(labels_for(code).running, english.running, "{code}");
-    }
+    assert_ne!(labels_for("ru").running, english.running);
     assert_eq!(labels_for("ru-RU"), labels_for("ru"));
     assert_eq!(labels_for("de"), english);
     assert_eq!(labels_for("xx"), english);

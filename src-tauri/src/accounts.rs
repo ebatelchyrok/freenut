@@ -794,8 +794,14 @@ const EXT_FILES: &[(&str, &str)] = &[
   ("compat.js", include_str!("accounts_ext/compat.js")),
   ("selectors.js", include_str!("accounts_ext/selectors.js")),
   ("pick.js", include_str!("accounts_ext/pick.js")),
-  ("frame-diagnostics.js", include_str!("accounts_ext/frame-diagnostics.js")),
-  ("frame-report.js", include_str!("accounts_ext/frame-report.js")),
+  (
+    "frame-diagnostics.js",
+    include_str!("accounts_ext/frame-diagnostics.js"),
+  ),
+  (
+    "frame-report.js",
+    include_str!("accounts_ext/frame-report.js"),
+  ),
   ("sw.js", include_str!("accounts_ext/sw.js")),
   ("totp.js", include_str!("accounts_ext/totp.js")),
   ("fill.js", include_str!("accounts_ext/fill.js")),
@@ -1543,7 +1549,10 @@ mod tests {
     let listed = view(&a);
     assert!(listed.has_seed);
     let json = serde_json::to_value(&listed).expect("the list entry serializes");
-    assert!(json.get("seed").is_none(), "the list never carries the phrase");
+    assert!(
+      json.get("seed").is_none(),
+      "the list never carries the phrase"
+    );
     assert_eq!(json.get("has_seed"), Some(&serde_json::Value::Bool(true)));
     assert!(!view(&Account::default()).has_seed);
     // Files saved before the field existed still load.
@@ -1574,8 +1583,8 @@ mod tests {
             "{locale}: {p:?}"
           );
         }
-        let birth = chrono::NaiveDate::parse_from_str(&p.birth_date, "%Y-%m-%d")
-          .expect("an ISO birthday");
+        let birth =
+          chrono::NaiveDate::parse_from_str(&p.birth_date, "%Y-%m-%d").expect("an ISO birthday");
         assert!(birth < limit && birth.year() > 1900, "{locale}: {p:?}");
         assert_eq!(p.female, person.female);
         assert_eq!(p.username, person.username);
@@ -1847,7 +1856,10 @@ mod tests {
     assert_eq!(accounts[0].seed, "alpha beta");
     apply_run_account(&mut accounts, "p1", &run(""), 2).unwrap();
     assert_eq!(accounts.len(), 1);
-    assert_eq!(accounts[0].seed, "alpha beta", "an empty seed keeps the saved one");
+    assert_eq!(
+      accounts[0].seed, "alpha beta",
+      "an empty seed keeps the saved one"
+    );
     apply_run_account(&mut accounts, "p1", &run("gamma"), 3).unwrap();
     assert_eq!(accounts[0].seed, "gamma");
   }

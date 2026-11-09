@@ -36,7 +36,9 @@ fn cookie_bool(c: &Value, key: &str) -> bool {
 }
 
 fn cookie_value(c: &Value) -> &str {
-  c.pointer("/value/value").and_then(Value::as_str).unwrap_or("")
+  c.pointer("/value/value")
+    .and_then(Value::as_str)
+    .unwrap_or("")
 }
 
 /// Cookies from `storage.getCookies` kept by site and (exact) name.
@@ -66,14 +68,26 @@ pub(super) fn filter_cookies(
 /// One cookie as a Netscape cookies.txt line.
 fn netscape_line(c: &Value) -> String {
   let domain = cookie_str(c, "domain");
-  let include_subdomains = if domain.starts_with('.') { "TRUE" } else { "FALSE" };
+  let include_subdomains = if domain.starts_with('.') {
+    "TRUE"
+  } else {
+    "FALSE"
+  };
   let path = match cookie_str(c, "path") {
     "" => "/",
     p => p,
   };
-  let secure = if cookie_bool(c, "secure") { "TRUE" } else { "FALSE" };
+  let secure = if cookie_bool(c, "secure") {
+    "TRUE"
+  } else {
+    "FALSE"
+  };
   let expiry = c.get("expiry").and_then(Value::as_i64).unwrap_or(0);
-  let prefix = if cookie_bool(c, "httpOnly") { "#HttpOnly_" } else { "" };
+  let prefix = if cookie_bool(c, "httpOnly") {
+    "#HttpOnly_"
+  } else {
+    ""
+  };
   format!(
     "{prefix}{domain}\t{include_subdomains}\t{path}\t{secure}\t{expiry}\t{}\t{}",
     cookie_str(c, "name"),
@@ -101,7 +115,12 @@ pub(super) fn export_cookies(list: &[Value], format: &str) -> Result<String, Str
         .collect::<Vec<_>>()
         .join("; "),
     ),
-    "value" => Ok(list.first().map(|c| cookie_value(c).to_string()).unwrap_or_default()),
+    "value" => Ok(
+      list
+        .first()
+        .map(|c| cookie_value(c).to_string())
+        .unwrap_or_default(),
+    ),
     _ => {
       let rows: Vec<Value> = list
         .iter()
@@ -309,7 +328,11 @@ impl Executor {
       if c.expires != 0 && c.expires <= now {
         continue;
       }
-      let path = if c.path.is_empty() { "/" } else { c.path.as_str() };
+      let path = if c.path.is_empty() {
+        "/"
+      } else {
+        c.path.as_str()
+      };
       let mut cookie = json!({
         "name": c.name,
         "value": { "type": "string", "value": c.value },
@@ -327,7 +350,10 @@ impl Executor {
       if c.expires > 0 {
         cookie["expiry"] = json!(c.expires);
       }
-      match self.bidi("storage.setCookie", json!({ "cookie": cookie })).await {
+      match self
+        .bidi("storage.setCookie", json!({ "cookie": cookie }))
+        .await
+      {
         Ok(_) => set += 1,
         Err(error) if error == "Cancelled" => return Err(error),
         Err(error) => {
@@ -377,7 +403,11 @@ impl Executor {
     Ok(list.len())
   }
 
-  async fn click_selector(&mut self, selector: &str, selector_type: SelectorType) -> Result<(), String> {
+  async fn click_selector(
+    &mut self,
+    selector: &str,
+    selector_type: SelectorType,
+  ) -> Result<(), String> {
     self.approach(selector, selector_type, None, None).await?;
     self.click_here(0, false).await
   }
@@ -385,7 +415,9 @@ impl Executor {
   /// `session.subscribe`, returning the subscription id when the browser
   /// hands one out (needed to unsubscribe precisely).
   async fn subscribe_events(&self, events: &[&str]) -> Result<Option<String>, String> {
-    let result = self.bidi("session.subscribe", json!({ "events": events })).await?;
+    let result = self
+      .bidi("session.subscribe", json!({ "events": events }))
+      .await?;
     Ok(
       result
         .get("subscription")
@@ -440,7 +472,11 @@ impl Executor {
         .ok()
         .filter(|v| v.is_object());
       if let Some(hit) = recent {
-        let url = hit.get("url").and_then(Value::as_str).unwrap_or("").to_string();
+        let url = hit
+          .get("url")
+          .and_then(Value::as_str)
+          .unwrap_or("")
+          .to_string();
         let code = hit.get("status").and_then(Value::as_u64).unwrap_or(0) as u16;
         if save_body {
           self.reporter.log(
@@ -476,7 +512,8 @@ impl Executor {
         Err(_) => {
           self.reporter.log(
             "info",
-            "This browser does not hand out response bodies: only the address and status are saved".to_string(),
+            "This browser does not hand out response bodies: only the address and status are saved"
+              .to_string(),
           );
           None
         }
@@ -564,7 +601,10 @@ impl Executor {
     if let Some(collector) = collector {
       let _ = self
         .client
-        .send("network.removeDataCollector", json!({ "collector": collector }))
+        .send(
+          "network.removeDataCollector",
+          json!({ "collector": collector }),
+        )
         .await;
     }
     self.unsubscribe_events(subscription, &names).await;
@@ -585,12 +625,16 @@ impl Executor {
       "browsingContext.downloadEnd",
     ];
     let mut events = self.client.events();
-    let (subscription, names): (Option<String>, &[&str]) = match self.subscribe_events(&both).await {
+    let (subscription, names): (Option<String>, &[&str]) = match self.subscribe_events(&both).await
+    {
       Ok(id) => (id, &both[..]),
       Err(error) if error == "Cancelled" => return Err(error),
       Err(_) => {
         let id = self.subscribe_events(&both[..1]).await.map_err(|e| {
-          format!("This browser does not report downloads ({})", short(&e, 160))
+          format!(
+            "This browser does not report downloads ({})",
+            short(&e, 160)
+          )
         })?;
         (id, &both[..1])
       }
@@ -618,14 +662,20 @@ impl Executor {
                 .and_then(Value::as_str)
                 .unwrap_or("")
                 .to_string();
-              let url = params.get("url").and_then(Value::as_str).unwrap_or("").to_string();
+              let url = params
+                .get("url")
+                .and_then(Value::as_str)
+                .unwrap_or("")
+                .to_string();
               if method == "browsingContext.downloadWillBegin" {
                 let name = params
                   .get("suggestedFilename")
                   .and_then(Value::as_str)
                   .unwrap_or("")
                   .to_string();
-                self.reporter.log("info", format!("Download started: {name}"));
+                self
+                  .reporter
+                  .log("info", format!("Download started: {name}"));
                 if !end_reported {
                   break Ok((name, url));
                 }
@@ -647,7 +697,10 @@ impl Executor {
                   .or_else(|| started.as_ref().map(|(_, name, _)| name.clone()))
                   .unwrap_or_default();
                 let url = if url.is_empty() {
-                  started.as_ref().map(|(_, _, u)| u.clone()).unwrap_or_default()
+                  started
+                    .as_ref()
+                    .map(|(_, _, u)| u.clone())
+                    .unwrap_or_default()
                 } else {
                   url
                 };
@@ -881,14 +934,23 @@ mod tests {
       cookie("b", "shop.example.com", false),
       cookie("a", "other.org", false),
     ];
-    assert_eq!(filter_cookies(list.clone(), Some("https://example.com/x"), None).len(), 2);
+    assert_eq!(
+      filter_cookies(list.clone(), Some("https://example.com/x"), None).len(),
+      2
+    );
     assert_eq!(filter_cookies(list.clone(), None, Some("a")).len(), 2);
-    assert_eq!(filter_cookies(list, Some("example.com"), Some("a")).len(), 1);
+    assert_eq!(
+      filter_cookies(list, Some("example.com"), Some("a")).len(),
+      1
+    );
   }
 
   #[test]
   fn exports_every_format() {
-    let list = vec![cookie("a", ".example.com", true), cookie("b", "example.com", false)];
+    let list = vec![
+      cookie("a", ".example.com", true),
+      cookie("b", "example.com", false),
+    ];
     assert_eq!(export_cookies(&list, "header").unwrap(), "a=v; b=v");
     assert_eq!(export_cookies(&list, "value").unwrap(), "v");
     let txt = export_cookies(&list, "netscape").unwrap();
@@ -901,7 +963,13 @@ mod tests {
 
   #[test]
   fn decodes_response_bytes() {
-    assert_eq!(decode_bytes(&json!({ "type": "string", "value": "ok" })).as_deref(), Some("ok"));
-    assert_eq!(decode_bytes(&json!({ "type": "base64", "value": "b2s=" })).as_deref(), Some("ok"));
+    assert_eq!(
+      decode_bytes(&json!({ "type": "string", "value": "ok" })).as_deref(),
+      Some("ok")
+    );
+    assert_eq!(
+      decode_bytes(&json!({ "type": "base64", "value": "b2s=" })).as_deref(),
+      Some("ok")
+    );
   }
 }
