@@ -1329,8 +1329,10 @@ mod tests {
   // every host: the key file's format and the record's tag choose the cipher.
   const SYNTHETIC_COOKIE_HOST: &str = ".example.test";
   const SYNTHETIC_COOKIE_VALUE: &str = "synthetic-cookie-value";
-  /// A password key file, the format Chromium uses on macOS and Linux.
-  const SYNTHETIC_OS_CRYPT_PASSWORD: &[u8] = b"freenut-synthetic-cookie-key";
+  /// A password key file, the format Chromium uses on macOS and Linux. The
+  /// vectors below were sealed under this exact password; it must not follow
+  /// the product name.
+  const SYNTHETIC_OS_CRYPT_PASSWORD: &[u8] = b"donut-synthetic-cookie-key";
   /// A raw 32-byte key file (0x40..0x5f), the format Chromium uses on Windows.
   const SYNTHETIC_OS_CRYPT_RAW_KEY_HEX: &str =
     "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f";
