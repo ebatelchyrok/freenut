@@ -480,15 +480,6 @@ pub async fn send_feedback(
   Ok(receipt)
 }
 
-/// Where saved feedback notes live, so the community dialog can open it.
-#[tauri::command]
-pub async fn get_feedback_folder() -> Result<String, String> {
-  let dir = feedback_dir();
-  std::fs::create_dir_all(&dir)
-    .map_err(|e| crate::backend_error_with_detail("INTERNAL_ERROR", e))?;
-  Ok(dir.to_string_lossy().into_owned())
-}
-
 /// Open the folder with the saved reports in the file manager.
 #[tauri::command]
 pub async fn open_feedback_folder() -> Result<(), String> {

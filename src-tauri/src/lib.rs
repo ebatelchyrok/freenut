@@ -4045,7 +4045,6 @@ pub fn run_with_builder(
       cookie_bot::update_cookie_bot_user_template,
       cookie_bot::delete_cookie_bot_user_template,
       feedback::send_feedback,
-      feedback::get_feedback_folder,
       feedback::open_feedback_folder,
       freenut_audit::freenut_audit_profiles,
       feedback::preview_feedback_logs,
