@@ -15,6 +15,7 @@ walnut/0010-font-allowlist.patch
 walnut/0011-speech-voices.patch
 walnut/0012-battery-keyboard-quota.patch
 walnut/0013-inspector-hardening.patch
+walnut/0014-navigator-vendor.patch
 
 # Ported from Cromite (GPL-3.0-only / GPL-2.0-or-later, see each patch and NOTICE).
 cromite/override-navigator-language.patch

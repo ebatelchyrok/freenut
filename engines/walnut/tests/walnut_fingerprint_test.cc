@@ -214,6 +214,21 @@ void TestExampleFiles(int argc, char** argv) {
   }
 }
 
+void TestMobilePersona() {
+  std::optional<walnut::Fingerprint> fp = walnut::Parse(R"({
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1",
+    "navigator": {"platform": "iPhone", "vendor": "Apple Computer, Inc.", "maxTouchPoints": 5}
+  })");
+  EXPECT(fp.has_value());
+  if (!fp) return;
+  EXPECT(fp->vendor == "Apple Computer, Inc.");
+  EXPECT(fp->platform == "iPhone");
+  EXPECT(fp->max_touch_points == 5);
+  EXPECT(!fp->ua_platform);
+  std::optional<walnut::Fingerprint> plain = walnut::Parse("{}");
+  EXPECT(plain && !plain->vendor);
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -223,6 +238,7 @@ int main(int argc, char** argv) {
   RUN(TestKeyboardLayout);
   RUN(TestBase64);
   RUN(TestBrowserProcessFlow);
+  RUN(TestMobilePersona);
   TestExampleFiles(argc, argv);
   std::printf("%s example profiles (%d)\n", g_example_failures ? "FAIL" : "PASS", argc - 1);
   return FailureCount() == 0 ? 0 : 1;

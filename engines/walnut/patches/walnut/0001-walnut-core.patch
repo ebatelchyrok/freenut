@@ -777,7 +777,7 @@ diff --git a/third_party/walnut/walnut_fingerprint.h b/third_party/walnut/walnut
 new file mode 100644
 --- /dev/null
 +++ b/third_party/walnut/walnut_fingerprint.h
-@@ -0,0 +1,503 @@
+@@ -0,0 +1,505 @@
 +// Copyright 2026 The FreeNut Authors
 +// SPDX-License-Identifier: AGPL-3.0-or-later
 +//
@@ -950,6 +950,7 @@ new file mode 100644
 +
 +  // Navigator.
 +  std::optional<std::string> platform;  // navigator.platform
++  std::optional<std::string> vendor;  // navigator.vendor
 +  std::optional<int> hardware_concurrency;
 +  std::optional<float> device_memory;
 +  std::optional<int> max_touch_points;
@@ -1120,6 +1121,7 @@ new file mode 100644
 +
 +  const base::DictValue& nav = GetDictOrEmpty(*root, "navigator");
 +  fp.platform = GetString(nav, "platform");
++  fp.vendor = GetString(nav, "vendor");
 +  fp.hardware_concurrency = GetInt(nav, "hardwareConcurrency");
 +  if (std::optional<double> memory = nav.FindDouble("deviceMemory")) {
 +    fp.device_memory = static_cast<float>(*memory);

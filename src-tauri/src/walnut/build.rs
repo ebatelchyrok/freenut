@@ -54,6 +54,7 @@ const FILES: &[(&str, &[u8])] = embed![
   "patches/walnut/0011-speech-voices.patch",
   "patches/walnut/0012-battery-keyboard-quota.patch",
   "patches/walnut/0013-inspector-hardening.patch",
+  "patches/walnut/0014-navigator-vendor.patch",
   "patches/cromite/override-navigator-language.patch",
   "patches/cromite/svg-text-metrics-noise.patch",
   "patches/cromite/windows-wheel-and-text-tuner.patch",

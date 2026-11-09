@@ -1,0 +1,15 @@
+diff --git a/third_party/blink/renderer/core/frame/navigator.cc b/third_party/blink/renderer/core/frame/navigator.cc
+--- a/third_party/blink/renderer/core/frame/navigator.cc
++++ b/third_party/blink/renderer/core/frame/navigator.cc
+@@ -45,6 +45,11 @@
+ }
+ 
+ String Navigator::vendor() const {
++  // A Safari persona reports Safari's vendor string.
++  if (const walnut::Fingerprint* wfp = walnut::Get(); wfp && wfp->vendor) {
++    return String::FromUtf8(*wfp->vendor);
++  }
++
+   // Do not change without good cause. History:
+   // https://code.google.com/p/chromium/issues/detail?id=276813
+   // https://www.w3.org/Bugs/Public/show_bug.cgi?id=27786
